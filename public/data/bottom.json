@@ -1,43 +1,43 @@
 {
- "generatedAt": "2026-11-29T18:00:20.735Z",
- "dataDate": "2026-11-27",
+ "generatedAt": "2026-11-30T00:28:34.292Z",
+ "dataDate": "2026-11-30",
  "cycle": {
-  "prob": 45.2,
+  "prob": 49.1,
   "ci": [
-   27.1,
-   60.3
+   22.4,
+   70.5
   ],
-  "probUnweighted": 32.8,
-  "ess": 137,
-  "bin": 1,
-  "n": 360,
+  "probUnweighted": 35.7,
+  "ess": 107,
+  "bin": 0,
+  "n": 255,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,2%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -19% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -17,2% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
-    "score": 1,
-    "explanation": "RSI ngày = 38,9: đà giảm cạn dần.",
+    "score": 0,
+    "explanation": "RSI ngày = 41,7: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": -1,
-    "explanation": "MACD histogram -23,98: chưa có dấu đảo chiều.",
+    "explanation": "MACD histogram -12,78: chưa có dấu đảo chiều.",
     "available": true
    },
    {
@@ -51,7 +51,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 1,
-    "explanation": "XAU -11,4% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -10,9% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -71,42 +71,42 @@
   ]
  },
  "swing": {
-  "prob": 44.7,
+  "prob": 32.8,
   "ci": [
-   33.1,
-   56.9
+   20.1,
+   44.4
   ],
-  "probUnweighted": 42.8,
-  "ess": 134,
-  "bin": 1,
-  "n": 367,
+  "probUnweighted": 33.8,
+  "ess": 99,
+  "bin": 0,
+  "n": 260,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,2%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -19% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -17,2% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
-    "score": 1,
-    "explanation": "RSI ngày = 38,9: đà giảm cạn dần.",
+    "score": 0,
+    "explanation": "RSI ngày = 41,7: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": -1,
-    "explanation": "MACD histogram -23,98: chưa có dấu đảo chiều.",
+    "explanation": "MACD histogram -12,78: chưa có dấu đảo chiều.",
     "available": true
    },
    {
@@ -120,7 +120,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 1,
-    "explanation": "XAU -11,4% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -10,9% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -22686,6 +22686,11 @@
    "date": "2026-11-27",
    "cycleBin": 1,
    "swingBin": 1
+  },
+  {
+   "date": "2026-11-30",
+   "cycleBin": 0,
+   "swingBin": 0
   }
  ],
  "bottomHistory": [
@@ -55201,26 +55206,26 @@
    }
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "cycle": {
-    "bin": 1,
-    "prob": 45.2,
+    "bin": 0,
+    "prob": 49.1,
     "ci": [
-     27.1,
-     60.3
+     22.4,
+     70.5
     ],
-    "probUnweighted": 32.8,
-    "n": 360
+    "probUnweighted": 35.7,
+    "n": 255
    },
    "swing": {
-    "bin": 1,
-    "prob": 44.7,
+    "bin": 0,
+    "prob": 32.8,
     "ci": [
-     33.1,
-     56.9
+     20.1,
+     44.4
     ],
-    "probUnweighted": 42.8,
-    "n": 367
+    "probUnweighted": 33.8,
+    "n": 260
    }
   }
  ],
@@ -55244,8 +55249,8 @@
     "lo": 40,
     "hi": 60,
     "pred": 48.2,
-    "real": 44,
-    "n": 366
+    "real": 43.9,
+    "n": 367
    },
    {
     "lo": 60,
@@ -55275,7 +55280,7 @@
     "hi": 40,
     "pred": 32.7,
     "real": 39,
-    "n": 602
+    "n": 603
    },
    {
     "lo": 40,
@@ -55339,9 +55344,9 @@
      "clusters": 19
     },
     "test": {
-     "favPct": 41.8,
+     "favPct": 41.6,
      "basePct": 48.6,
-     "n": 273,
+     "n": 274,
      "clusters": 16
     }
    }
@@ -55356,7 +55361,7 @@
     },
     "test": {
      "favPct": 63.6,
-     "basePct": 48.4,
+     "basePct": 48.3,
      "n": 55,
      "clusters": 16
     }
@@ -55370,7 +55375,7 @@
     },
     "test": {
      "favPct": 52.9,
-     "basePct": 48.4,
+     "basePct": 48.3,
      "n": 314,
      "clusters": 60
     }
@@ -55383,10 +55388,10 @@
      "clusters": 66
     },
     "test": {
-     "favPct": 40.5,
-     "basePct": 48.4,
-     "n": 284,
-     "clusters": 52
+     "favPct": 40.4,
+     "basePct": 48.3,
+     "n": 285,
+     "clusters": 53
     }
    }
   }

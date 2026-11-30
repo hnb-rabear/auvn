@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-11-29T18:00:29.391Z",
+ "generatedAt": "2026-11-30T00:28:43.407Z",
  "items": [
   {
    "H": "21",
    "status": "ok",
    "clusters": 24,
    "endIn50": 32,
-   "dipBeyond10": 21
+   "dipBeyond10": 22
   },
   {
    "H": "63",
    "status": "ok",
    "clusters": 8,
    "endIn50": 27,
-   "dipBeyond10": 25
+   "dipBeyond10": 26
   },
   {
    "H": "126",
