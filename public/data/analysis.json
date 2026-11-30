@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T00:26:47.111Z",
+ "generatedAt": "2026-11-30T02:01:39.234Z",
  "dataDate": "2026-11-30",
  "stale": false,
  "staleDays": 0,
@@ -8,8 +8,8 @@
   "sjcSell": 136000000,
   "ringBuy": 129500000,
   "ringSell": 134500000,
-  "ringDate": "2026-11-29",
-  "xauUsd": 3709.699951171875,
+  "ringDate": null,
+  "xauUsd": 3698.60009765625,
   "usdVnd": 26030,
   "worldVndPerLuong": 114222107,
   "premiumPct": 19.07,
@@ -24,28 +24,28 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 41,7: trung tính.",
+     "explanation": "RSI ngày = 41: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 38: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 37,7: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 15,9%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 16,1%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 2,
-     "explanation": "Giá ở mức 11% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
+     "explanation": "Giá ở mức 10% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
      "available": true
     },
     {
@@ -80,12 +80,12 @@
     {
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
-     "score": 0,
-     "explanation": "Không có dữ liệu.",
-     "available": false
+     "score": 1,
+     "explanation": "Nhẫn rẻ hơn miếng 1,1% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
+     "available": true
     }
    ],
-   "score": -1.5,
+   "score": -0.6666666666666666,
    "available": true,
    "provisional": false
   },
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 104,1 (trên MA50, +2% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 104,2 (trên MA50, +2,1% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Chế độ biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 31,6%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (annualized) = 31,4%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -10,9% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -11,2% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": -8.7,
+ "composite": 1.7,
  "zone": "neutral",
  "vnHistoryDays": 659,
  "warnings": [
@@ -2835,11 +2835,11 @@
   "p80": 15.02
  },
  "sourceTimes": {
-  "world": "2026-11-30T00:15:36.000Z",
-  "dxy": "2026-11-30T00:15:44.000Z",
+  "world": "2026-11-30T01:50:32.000Z",
+  "dxy": "2026-11-30T01:50:37.000Z",
   "yield10y": "2026-11-27T15:30:00.000Z",
-  "vnGold": "2026-11-30T00:26:47.111Z",
-  "usdVnd": "2026-11-30T00:26:47.111Z",
+  "vnGold": "2026-11-30T02:01:39.234Z",
+  "usdVnd": "2026-11-30T02:01:39.234Z",
   "fed": null
  },
  "inputDates": {
@@ -2864,7 +2864,7 @@
    "source": "cafef"
   },
   "ring": {
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "source": "history"
   },
   "usdVnd": {
@@ -2874,7 +2874,7 @@
  },
  "runDate": "2026-11-30",
  "macroLevels": {
-  "dxy": 104.0790023803711,
+  "dxy": 104.23300170898438,
   "us10y": 4.935999870300293,
   "fedFunds": 3.88,
   "fedAsOf": "2026-11-01"
