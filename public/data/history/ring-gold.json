@@ -223,5 +223,18 @@
         "fetchedAt": "2026-11-28T06:30:11.879Z"
       }
     }
+  },
+  {
+    "date": "2026-11-30",
+    "quotes": {
+      "btmc": {
+        "buy": 129500000,
+        "sell": 134500000,
+        "product": "NHẪN TRÒN TRƠN (Vàng Rồng Thăng Long)",
+        "source": "https://api.btmc.vn/api/BTMCAPI/getpricebtmc?key=3kd8ub1llcg9t45hnoh8hmn7t5kc2v",
+        "publishedAt": "2026-11-30T09:00:00+07:00",
+        "fetchedAt": "2026-11-30T06:30:07.843Z"
+      }
+    }
   }
 ]
