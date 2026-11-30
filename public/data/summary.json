@@ -1,26 +1,26 @@
 {
  "schemaVersion": "1.7",
- "generatedAt": "2026-11-30T02:04:17.486Z",
+ "generatedAt": "2026-11-30T06:34:58.945Z",
  "dataDate": "2026-11-30",
  "stale": false,
  "staleDays": 0,
  "market": {
-  "xauUsd": 3698.60009765625,
-  "sjcBuy": 131000000,
-  "sjcSell": 136000000,
+  "xauUsd": 3692.300048828125,
+  "sjcBuy": 131199999.99999999,
+  "sjcSell": 135700000,
   "ringBuy": 129500000,
   "ringSell": 134500000,
   "ringDate": null,
   "usdVnd": 26030,
   "worldVndPerLuong": 114222107,
-  "vnPremiumPct": 19.07,
-  "vnPremiumVnd": 21777893,
+  "vnPremiumPct": 18.8,
+  "vnPremiumVnd": 21477893,
   "changes": {
    "prevDate": "2026-11-29",
-   "xauUsd": 59,
-   "sjcSell": 0,
+   "xauUsd": 52.7,
+   "sjcSell": -300000,
    "ringSell": 0,
-   "vnPremiumPct": 0
+   "vnPremiumPct": -0.27
   }
  },
  "changed": {
@@ -132,7 +132,7 @@
   },
   "premiumGate": {
    "expensiveVsWorld": true,
-   "premiumPct": 19.07,
+   "premiumPct": 18.8,
    "premiumP80": 15.02,
    "note": "Chênh VN ≥ p80 lịch sử tự thu thập = đang mua đắt hơn giá thế giới quy đổi. Đây là CHI PHÍ, không phải tín hiệu đợi: đo ở kỳ hạn quyết định thật (H=5 phiên, 40 cụm độc lập) cho thấy đợi khi chênh cao KHÔNG mua được rẻ hơn (−5,2pt, sai dấu). Đừng dịch thành 'hoãn mua'."
   }
@@ -142,17 +142,17 @@
   "effectiveBuyMultiplierSource": "bear-dca",
   "pricePercentile2y": 0.4107,
   "bearDca": {
-   "generatedAt": "2026-11-30T02:03:16.573Z",
+   "generatedAt": "2026-11-30T06:33:43.880Z",
    "dataDate": "2026-11-30",
    "isBear": true,
-   "ddFromAth": 0.3046,
-   "ddChange": 0.0626,
+   "ddFromAth": 0.3057,
+   "ddChange": 0.0638,
    "phase": "acute",
    "pricePct2y": 0.4107,
-   "dd42Pct": 12.278538054692511,
+   "dd42Pct": 12.427958162369846,
    "mult": 1,
    "recoveryRisk": false,
-   "note": "Giá đang sụp cấp tính (đáy sâu thêm +6 điểm %/tháng). Cách đỉnh 30% — dùng độ sâu để tính khối lượng."
+   "note": "Giá đang sụp cấp tính (đáy sâu thêm +6 điểm %/tháng). Cách đỉnh 31% — dùng độ sâu để tính khối lượng."
   },
   "twoYearBrake": {
    "multiplier": 1,
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-11-30T02:04:16.864Z",
+   "generatedAt": "2026-11-30T06:34:58.078Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-11-30T02:04:16.399Z",
+   "generatedAt": "2026-11-30T06:34:57.409Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-11-30T02:03:16.572Z",
+   "generatedAt": "2026-11-30T06:33:43.878Z",
    "recentImprPct": -2.6,
    "recentBrakedMonths": 21,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-11-30T02:03:24.618Z",
+   "generatedAt": "2026-11-30T06:33:54.828Z",
    "recentImprPct": -0.3,
    "recentAssetImprPct": 0.5,
    "recentBearCycles": 6,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-11-30T02:04:17.220Z",
+   "generatedAt": "2026-11-30T06:34:58.574Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -276,11 +276,11 @@
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "sourceFreshness": {
-  "world": "2026-11-30T01:50:32.000Z",
-  "dxy": "2026-11-30T01:50:37.000Z",
+  "world": "2026-11-30T05:00:00.000Z",
+  "dxy": "2026-11-30T05:00:00.000Z",
   "yield10y": "2026-11-27T15:30:00.000Z",
-  "vnGold": "2026-11-30T02:01:39.234Z",
-  "usdVnd": "2026-11-30T02:01:39.234Z",
+  "vnGold": "2026-11-30T06:31:42.128Z",
+  "usdVnd": "2026-11-30T06:31:42.128Z",
   "fed": null
  },
  "dataQuality": {
@@ -336,7 +336,7 @@
  },
  "macro": {
   "levels": {
-   "dxy": 104.23300170898438,
+   "dxy": 104.18299865722656,
    "us10y": 4.935999870300293,
    "fedFunds": 3.88,
    "fedAsOf": "2026-11-01"
