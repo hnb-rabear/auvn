@@ -1,11 +1,11 @@
 {
  "schemaVersion": "1.7",
- "generatedAt": "2026-12-01T06:33:57.182Z",
+ "generatedAt": "2026-12-01T16:17:40.473Z",
  "dataDate": "2026-12-01",
  "stale": false,
  "staleDays": 0,
  "market": {
-  "xauUsd": 3660.39990234375,
+  "xauUsd": 3626.89990234375,
   "sjcBuy": 130800000.00000001,
   "sjcSell": 135300000,
   "ringBuy": 129500000,
@@ -17,7 +17,7 @@
   "vnPremiumVnd": 20255656,
   "changes": {
    "prevDate": "2026-11-30",
-   "xauUsd": 20.8,
+   "xauUsd": -12.7,
    "sjcSell": -400000,
    "ringSell": 0,
    "vnPremiumPct": -1.19
@@ -140,19 +140,19 @@
  "accumulation": {
   "effectiveBuyMultiplier": 1,
   "effectiveBuyMultiplierSource": "bear-dca",
-  "pricePercentile2y": 0.3948,
+  "pricePercentile2y": 0.3869,
   "bearDca": {
-   "generatedAt": "2026-12-01T06:33:04.057Z",
+   "generatedAt": "2026-12-01T16:16:47.339Z",
    "dataDate": "2026-12-01",
    "isBear": true,
-   "ddFromAth": 0.3117,
-   "ddChange": 0.0448,
+   "ddFromAth": 0.318,
+   "ddChange": 0.0511,
    "phase": "acute",
-   "pricePct2y": 0.3948,
-   "dd42Pct": 13.184545691720228,
+   "pricePct2y": 0.3869,
+   "dd42Pct": 13.979081184925167,
    "mult": 1,
    "recoveryRisk": false,
-   "note": "Giá đang sụp cấp tính (đáy sâu thêm +4 điểm %/tháng). Cách đỉnh 31% — dùng độ sâu để tính khối lượng."
+   "note": "Giá đang sụp cấp tính (đáy sâu thêm +5 điểm %/tháng). Cách đỉnh 32% — dùng độ sâu để tính khối lượng."
   },
   "twoYearBrake": {
    "multiplier": 1,
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-01T06:33:56.624Z",
+   "generatedAt": "2026-12-01T16:17:39.872Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-01T06:33:56.142Z",
+   "generatedAt": "2026-12-01T16:17:39.424Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-01T06:33:04.056Z",
+   "generatedAt": "2026-12-01T16:16:47.339Z",
    "recentImprPct": -2.6,
    "recentBrakedMonths": 21,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-01T06:33:11.079Z",
+   "generatedAt": "2026-12-01T16:16:54.325Z",
    "recentImprPct": -0.3,
-   "recentAssetImprPct": 0.5,
+   "recentAssetImprPct": 0.6,
    "recentBearCycles": 6,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-01T06:33:56.944Z",
+   "generatedAt": "2026-12-01T16:17:40.215Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -278,9 +278,9 @@
  "sourceFreshness": {
   "world": "2026-12-01T05:00:00.000Z",
   "dxy": "2026-12-01T05:00:00.000Z",
-  "yield10y": "2026-11-30T13:20:00.000Z",
-  "vnGold": "2026-12-01T06:31:38.493Z",
-  "usdVnd": "2026-12-01T06:31:38.493Z",
+  "yield10y": "2026-12-01T13:20:00.000Z",
+  "vnGold": "2026-12-01T16:15:24.832Z",
+  "usdVnd": "2026-12-01T16:15:24.832Z",
   "fed": null
  },
  "dataQuality": {
@@ -299,9 +299,9 @@
    "status": "ok"
   },
   "yield10y": {
-   "asOfDate": "2026-11-30",
+   "asOfDate": "2026-12-01",
    "source": "yahoo:^TNX",
-   "ageDays": 1,
+   "ageDays": 0,
    "maxAgeDays": 5,
    "status": "ok"
   },
@@ -336,8 +336,8 @@
  },
  "macro": {
   "levels": {
-   "dxy": 104.40499877929688,
-   "us10y": 4.922999858856201,
+   "dxy": 104.56300354003906,
+   "us10y": 5.043999671936035,
    "fedFunds": 3.88,
    "fedAsOf": "2026-11-01"
   },
@@ -346,7 +346,7 @@
     "id": "dxy",
     "label": "Chỉ số USD (DXY)",
     "score": -2,
-    "explanation": "DXY = 104,4 (trên MA50, +2,5% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+    "explanation": "DXY = 104,6 (trên MA50, +2,6% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
     "available": true
    },
    {
@@ -360,7 +360,7 @@
     "id": "yield10y",
     "label": "Lợi suất Mỹ 10 năm",
     "score": -1,
-    "explanation": "Lợi suất danh nghĩa 10 năm = 4,92%, thay đổi 3 tháng +0,16 điểm: lợi suất nhích lên — bất lợi nhẹ cho vàng.",
+    "explanation": "Lợi suất danh nghĩa 10 năm = 5,04%, thay đổi 3 tháng +0,25 điểm: lợi suất nhích lên — bất lợi nhẹ cho vàng.",
     "available": true
    },
    {
