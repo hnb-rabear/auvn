@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-01T02:01:42.668Z",
+ "generatedAt": "2026-12-01T06:31:38.493Z",
  "dataDate": "2026-12-01",
  "stale": false,
  "staleDays": 0,
  "prices": {
-  "sjcBuy": 130400000,
-  "sjcSell": 134900000,
+  "sjcBuy": 130800000.00000001,
+  "sjcSell": 135300000,
   "ringBuy": 129500000,
   "ringSell": 134500000,
   "ringDate": null,
-  "xauUsd": 3623,
+  "xauUsd": 3660.39990234375,
   "usdVnd": 26030,
-  "worldVndPerLuong": 114222107,
-  "premiumPct": 18.1,
-  "premiumVnd": 20677893
+  "worldVndPerLuong": 115044344,
+  "premiumPct": 17.61,
+  "premiumVnd": 20255656
  },
  "criteria": [
   {
@@ -24,28 +24,28 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 1,
-     "explanation": "RSI ngày = 36,3: yếu — nghiêng về mua.",
+     "explanation": "RSI ngày = 38,6: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 35,3: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 34: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 17,8%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 16,9%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 2,
-     "explanation": "Giá ở mức 6% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
+     "explanation": "Giá ở mức 8% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
      "available": true
     },
     {
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 18,1%, ở percentile 96 so với lịch sử tự thu thập (660 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,6%, ở percentile 95 so với lịch sử tự thu thập (660 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -80,12 +80,12 @@
     {
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
-     "score": 0,
-     "explanation": "Nhẫn và miếng ở tương quan bình thường (thường nhẫn đắt hơn miếng 0–2%).",
+     "score": 1,
+     "explanation": "Nhẫn rẻ hơn miếng 0,6% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
      "available": true
     }
    ],
-   "score": -1,
+   "score": -0.6666666666666666,
    "available": true,
    "provisional": false
   },
@@ -133,14 +133,14 @@
      "id": "pct1y",
      "label": "Percentile giá so với 1 năm",
      "score": 2,
-     "explanation": "Giá hiện tại cao hơn 1% số phiên trong 1 năm qua: vùng giá thấp lịch sử — thuận mua.",
+     "explanation": "Giá hiện tại cao hơn 2% số phiên trong 1 năm qua: vùng giá thấp lịch sử — thuận mua.",
      "available": true
     },
     {
      "id": "pct3y",
      "label": "Percentile giá so với 3 năm",
      "score": 0,
-     "explanation": "Giá hiện tại cao hơn 59% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
+     "explanation": "Giá hiện tại cao hơn 60% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Chế độ biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 30,9%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (annualized) = 31,1%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -13% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -14% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": 1,
+ "composite": 5.2,
  "zone": "neutral",
  "vnHistoryDays": 660,
  "warnings": [
@@ -2830,7 +2830,7 @@
   },
   {
    "date": "2026-12-01",
-   "value": 18.1
+   "value": 17.61
   }
  ],
  "premiumPercentiles": {
@@ -2839,11 +2839,11 @@
   "p80": 15.04
  },
  "sourceTimes": {
-  "world": "2026-12-01T01:50:39.000Z",
-  "dxy": "2026-12-01T01:50:40.000Z",
+  "world": "2026-12-01T05:00:00.000Z",
+  "dxy": "2026-12-01T05:00:00.000Z",
   "yield10y": "2026-11-30T13:20:00.000Z",
-  "vnGold": "2026-12-01T02:01:42.668Z",
-  "usdVnd": "2026-12-01T02:01:42.668Z",
+  "vnGold": "2026-12-01T06:31:38.493Z",
+  "usdVnd": "2026-12-01T06:31:38.493Z",
   "fed": null
  },
  "inputDates": {
@@ -2878,7 +2878,7 @@
  },
  "runDate": "2026-12-01",
  "macroLevels": {
-  "dxy": 104.37899780273438,
+  "dxy": 104.40499877929688,
   "us10y": 4.922999858856201,
   "fedFunds": 3.88,
   "fedAsOf": "2026-11-01"

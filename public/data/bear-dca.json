@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-01T02:03:13.994Z",
+ "generatedAt": "2026-12-01T06:33:04.057Z",
  "dataDate": "2026-12-01",
  "isBear": true,
- "ddFromAth": 0.31878008423586035,
- "ddChange": 0.07679001203369434,
+ "ddFromAth": 0.3117478941034897,
+ "ddChange": 0.044844314079422354,
  "phase": "acute",
- "pricePct2y": 0.3888888888888889,
- "dd42Pct": 14.071579346820673,
+ "pricePct2y": 0.3948412698412698,
+ "dd42Pct": 13.184545691720228,
  "mult": 1,
  "recoveryRisk": false,
- "note": "Giá đang sụp cấp tính (đáy sâu thêm +8 điểm %/tháng). Cách đỉnh 32% — dùng độ sâu để tính khối lượng."
+ "note": "Giá đang sụp cấp tính (đáy sâu thêm +4 điểm %/tháng). Cách đỉnh 31% — dùng độ sâu để tính khối lượng."
 }
