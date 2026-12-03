@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T06:31:42.829Z",
+ "generatedAt": "2026-12-03T16:41:04.629Z",
  "dataDate": "2026-12-03",
  "stale": false,
  "staleDays": 0,
@@ -9,7 +9,7 @@
   "ringBuy": 129500000,
   "ringSell": 134500000,
   "ringDate": null,
-  "xauUsd": 3685,
+  "xauUsd": 3776.39990234375,
   "usdVnd": 26490,
   "worldVndPerLuong": 117514943,
   "premiumPct": 15.73,
@@ -24,28 +24,28 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 41,3: trung tính.",
+     "explanation": "RSI ngày = 47,3: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 34,9: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 38,3: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 16%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 14%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 2,
-     "explanation": "Giá ở mức 9% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
+     "explanation": "Giá ở mức 14% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
      "available": true
     },
     {
@@ -111,7 +111,7 @@
      "id": "yield10y",
      "label": "Lợi suất Mỹ 10 năm",
      "score": -1,
-     "explanation": "Lợi suất danh nghĩa 10 năm = 5,08%, thay đổi 3 tháng +0,28 điểm: lợi suất nhích lên — bất lợi nhẹ cho vàng.",
+     "explanation": "Lợi suất danh nghĩa 10 năm = 5,09%, thay đổi 3 tháng +0,33 điểm: lợi suất nhích lên — bất lợi nhẹ cho vàng.",
      "available": true
     },
     {
@@ -133,14 +133,14 @@
      "id": "pct1y",
      "label": "Percentile giá so với 1 năm",
      "score": 2,
-     "explanation": "Giá hiện tại cao hơn 3% số phiên trong 1 năm qua: vùng giá thấp lịch sử — thuận mua.",
+     "explanation": "Giá hiện tại cao hơn 4% số phiên trong 1 năm qua: vùng giá thấp lịch sử — thuận mua.",
      "available": true
     },
     {
      "id": "pct3y",
      "label": "Percentile giá so với 3 năm",
      "score": 0,
-     "explanation": "Giá hiện tại cao hơn 60% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
+     "explanation": "Giá hiện tại cao hơn 62% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Chế độ biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 31,6%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (annualized) = 32,7%, percentile 97 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -12,7% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -10,5% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -2849,9 +2849,9 @@
  "sourceTimes": {
   "world": "2026-12-03T05:00:00.000Z",
   "dxy": "2026-12-03T05:00:00.000Z",
-  "yield10y": "2026-12-02T13:20:00.000Z",
-  "vnGold": "2026-12-03T06:31:42.829Z",
-  "usdVnd": "2026-12-03T06:31:42.829Z",
+  "yield10y": "2026-12-03T13:20:00.000Z",
+  "vnGold": "2026-12-03T16:41:04.629Z",
+  "usdVnd": "2026-12-03T16:41:04.629Z",
   "fed": null
  },
  "inputDates": {
@@ -2864,7 +2864,7 @@
    "source": "yahoo:DX-Y.NYB"
   },
   "yield10y": {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "source": "yahoo:^TNX"
   },
   "fed": {
@@ -2886,8 +2886,8 @@
  },
  "runDate": "2026-12-03",
  "macroLevels": {
-  "dxy": 105.03199768066406,
-  "us10y": 5.076000213623047,
+  "dxy": 105.04299926757812,
+  "us10y": 5.0889997482299805,
   "fedFunds": 3.88,
   "fedAsOf": "2026-11-01"
  }

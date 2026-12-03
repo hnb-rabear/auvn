@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-03T06:33:45.306Z",
+ "generatedAt": "2026-12-03T16:42:53.266Z",
  "dataDate": "2026-12-03",
- "currentPrice": 3685,
- "currentDdPct": 30.7,
- "currentBucketIdx": 3,
+ "currentPrice": 3776.4,
+ "currentDdPct": 29,
+ "currentBucketIdx": 2,
  "conditioningWorks": false,
  "shownSource": "unconditional",
  "shown": [
@@ -259,7 +259,7 @@
       -1
      ],
      "endMedian": -1.4,
-     "endP25": -4.4,
+     "endP25": -4.2,
      "endP75": 6.4,
      "pUp": 44.7,
      "pUpCi": [
