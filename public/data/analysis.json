@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-04T02:01:51.418Z",
+ "generatedAt": "2026-12-04T06:31:37.826Z",
  "dataDate": "2026-12-04",
  "stale": false,
  "staleDays": 0,
  "prices": {
-  "sjcBuy": 133500000,
-  "sjcSell": 137500000,
-  "ringBuy": 129700000,
-  "ringSell": 134700000,
+  "sjcBuy": 131500000,
+  "sjcSell": 135500000,
+  "ringBuy": 130700000,
+  "ringSell": 135700000,
   "ringDate": null,
-  "xauUsd": 3754.39990234375,
+  "xauUsd": 3669.699951171875,
   "usdVnd": 26500,
-  "worldVndPerLuong": 117559305,
-  "premiumPct": 16.96,
-  "premiumVnd": 19940695
+  "worldVndPerLuong": 120479514,
+  "premiumPct": 12.47,
+  "premiumVnd": 15020486
  },
  "criteria": [
   {
@@ -24,28 +24,28 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 46: trung tính.",
+     "explanation": "RSI ngày = 41,8: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 37,5: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 32,1: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 14,5%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 16,3%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 2,
-     "explanation": "Giá ở mức 13% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
+     "explanation": "Giá ở mức 9% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
      "available": true
     },
     {
@@ -66,26 +66,26 @@
     {
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
-     "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17%, ở percentile 93 so với lịch sử tự thu thập (663 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "score": 0,
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 12,5%, ở percentile 51 so với lịch sử tự thu thập (663 ngày): chênh ở mức bình thường.",
      "available": true
     },
     {
      "id": "spread",
      "label": "Độ rộng chênh mua–bán SJC",
      "score": -1,
-     "explanation": "Chênh mua–bán SJC = 2,9% giá bán: spread giãn rộng — thị trường biến động/khan hàng, giao dịch bất lợi.",
+     "explanation": "Chênh mua–bán SJC = 3% giá bán: spread giãn rộng — thị trường biến động/khan hàng, giao dịch bất lợi.",
      "available": true
     },
     {
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
-     "score": 1,
-     "explanation": "Nhẫn rẻ hơn miếng 2% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
+     "score": 0,
+     "explanation": "Nhẫn và miếng ở tương quan bình thường (thường nhẫn đắt hơn miếng 0–2%).",
      "available": true
     }
    ],
-   "score": -0.6666666666666666,
+   "score": -0.3333333333333333,
    "available": true,
    "provisional": false
   },
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 105,1 (trên MA50, +3,2% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 105,1 (trên MA50, +3,5% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -133,14 +133,14 @@
      "id": "pct1y",
      "label": "Percentile giá so với 1 năm",
      "score": 2,
-     "explanation": "Giá hiện tại cao hơn 4% số phiên trong 1 năm qua: vùng giá thấp lịch sử — thuận mua.",
+     "explanation": "Giá hiện tại cao hơn 3% số phiên trong 1 năm qua: vùng giá thấp lịch sử — thuận mua.",
      "available": true
     },
     {
      "id": "pct3y",
      "label": "Percentile giá so với 3 năm",
      "score": 0,
-     "explanation": "Giá hiện tại cao hơn 61% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
+     "explanation": "Giá hiện tại cao hơn 59% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Chế độ biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 32,3%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (annualized) = 32,9%, percentile 97 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -11,1% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -13,3% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": 4.2,
+ "composite": 8.3,
  "zone": "neutral",
  "vnHistoryDays": 663,
  "warnings": [
@@ -2842,20 +2842,20 @@
   },
   {
    "date": "2026-12-04",
-   "value": 16.96
+   "value": 12.47
   }
  ],
  "premiumPercentiles": {
   "p20": 8.08,
   "p50": 12.43,
-  "p80": 15.06
+  "p80": 15.04
  },
  "sourceTimes": {
-  "world": "2026-12-04T01:50:46.000Z",
-  "dxy": "2026-12-04T01:50:49.000Z",
+  "world": "2026-12-04T05:00:00.000Z",
+  "dxy": "2026-12-04T05:00:00.000Z",
   "yield10y": "2026-12-03T13:20:00.000Z",
-  "vnGold": "2026-12-04T02:01:51.418Z",
-  "usdVnd": "2026-12-04T02:01:51.418Z",
+  "vnGold": "2026-12-04T06:31:37.826Z",
+  "usdVnd": "2026-12-04T06:31:37.826Z",
   "fed": null
  },
  "inputDates": {
@@ -2890,8 +2890,8 @@
  },
  "runDate": "2026-12-04",
  "macroLevels": {
-  "dxy": 105.0979995727539,
-  "us10y": 5.075999736785889,
+  "dxy": 105.0790023803711,
+  "us10y": 5.076000213623047,
   "fedFunds": 3.88,
   "fedAsOf": "2026-11-01"
  }
