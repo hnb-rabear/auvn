@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T18:09:23.665Z",
+ "generatedAt": "2026-12-06T00:14:50.670Z",
  "dataDate": "2026-12-04",
  "stale": false,
  "staleDays": 0,
@@ -188,7 +188,7 @@
  "zone": "neutral",
  "vnHistoryDays": 665,
  "warnings": [
-  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-11-01, cũ 35 ngày).",
+  "FRED không phản hồi — Fed lấy từ NY Fed EFFR (trung bình tháng).",
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "premiumSeries": [
@@ -2862,8 +2862,8 @@
   "world": "2026-12-04T05:00:00.000Z",
   "dxy": "2026-12-04T05:00:00.000Z",
   "yield10y": "2026-12-04T13:20:00.000Z",
-  "vnGold": "2026-12-05T18:09:23.665Z",
-  "usdVnd": "2026-12-05T18:09:23.665Z",
+  "vnGold": "2026-12-06T00:14:50.670Z",
+  "usdVnd": "2026-12-06T00:14:50.670Z",
   "fed": null
  },
  "inputDates": {
@@ -2880,8 +2880,8 @@
    "source": "yahoo:^TNX"
   },
   "fed": {
-   "date": "2026-11-01",
-   "source": "cache"
+   "date": "2026-12-01",
+   "source": "nyfed:effr"
   },
   "sjc": {
    "date": "2026-12-06",
@@ -2901,6 +2901,6 @@
   "dxy": 104.9000015258789,
   "us10y": 5.021999835968018,
   "fedFunds": 3.88,
-  "fedAsOf": "2026-11-01"
+  "fedAsOf": "2026-12-01"
  }
 }

@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.7",
- "generatedAt": "2026-12-05T18:13:01.002Z",
+ "generatedAt": "2026-12-06T00:17:48.780Z",
  "dataDate": "2026-12-04",
  "stale": false,
  "staleDays": 0,
@@ -142,7 +142,7 @@
   "effectiveBuyMultiplierSource": "bear-dca",
   "pricePercentile2y": 0.4266,
   "bearDca": {
-   "generatedAt": "2026-12-05T18:11:36.672Z",
+   "generatedAt": "2026-12-06T00:16:40.636Z",
    "dataDate": "2026-12-04",
    "isBear": true,
    "ddFromAth": 0.2886,
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-05T18:13:00.128Z",
+   "generatedAt": "2026-12-06T00:17:48.155Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-05T18:12:59.453Z",
+   "generatedAt": "2026-12-06T00:17:47.686Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-05T18:11:36.671Z",
+   "generatedAt": "2026-12-06T00:16:40.635Z",
    "recentImprPct": -2.6,
    "recentBrakedMonths": 21,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-05T18:11:48.224Z",
+   "generatedAt": "2026-12-06T00:16:48.974Z",
    "recentImprPct": -0.3,
    "recentAssetImprPct": 0.4,
    "recentBearCycles": 6,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-05T18:13:00.633Z",
+   "generatedAt": "2026-12-06T00:17:48.507Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -272,15 +272,15 @@
   }
  },
  "warnings": [
-  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-11-01, cũ 35 ngày).",
+  "FRED không phản hồi — Fed lấy từ NY Fed EFFR (trung bình tháng).",
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "sourceFreshness": {
   "world": "2026-12-04T05:00:00.000Z",
   "dxy": "2026-12-04T05:00:00.000Z",
   "yield10y": "2026-12-04T13:20:00.000Z",
-  "vnGold": "2026-12-05T18:09:23.665Z",
-  "usdVnd": "2026-12-05T18:09:23.665Z",
+  "vnGold": "2026-12-06T00:14:50.670Z",
+  "usdVnd": "2026-12-06T00:14:50.670Z",
   "fed": null
  },
  "dataQuality": {
@@ -306,9 +306,9 @@
    "status": "ok"
   },
   "fed": {
-   "asOfDate": "2026-11-01",
-   "source": "cache",
-   "ageDays": 35,
+   "asOfDate": "2026-12-01",
+   "source": "nyfed:effr",
+   "ageDays": 5,
    "maxAgeDays": 45,
    "status": "ok"
   },
@@ -339,7 +339,7 @@
    "dxy": 104.9000015258789,
    "us10y": 5.021999835968018,
    "fedFunds": 3.88,
-   "fedAsOf": "2026-11-01"
+   "fedAsOf": "2026-12-01"
   },
   "signals": [
    {
