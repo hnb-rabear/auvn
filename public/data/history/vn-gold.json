@@ -7163,5 +7163,15 @@
   "usdVnd": 26280,
   "xauUsd": 3783.300048828125,
   "premiumPct": 15.12
+ },
+ {
+  "date": "2026-12-07",
+  "sjcBuy": 134000000,
+  "sjcSell": 138000000,
+  "ringBuy": null,
+  "ringSell": null,
+  "usdVnd": 26280,
+  "xauUsd": 3783.300048828125,
+  "premiumPct": 15.12
  }
 ]

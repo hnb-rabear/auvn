@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T07:47:18.368Z",
+ "generatedAt": "2026-12-06T17:15:57.196Z",
  "dataDate": "2026-12-04",
  "stale": false,
  "staleDays": 0,
@@ -8,7 +8,7 @@
   "sjcSell": 138000000,
   "ringBuy": 133200000,
   "ringSell": 137700000,
-  "ringDate": null,
+  "ringDate": "2026-12-06",
   "xauUsd": 3783.300048828125,
   "usdVnd": 26280,
   "worldVndPerLuong": 119872200,
@@ -66,8 +66,8 @@
     {
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
-     "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 15,1%, ở percentile 80 so với lịch sử tự thu thập (665 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "score": -1,
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 15,1%, ở percentile 80 so với lịch sử tự thu thập (666 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -81,8 +81,8 @@
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
      "score": 0,
-     "explanation": "Nhẫn và miếng ở tương quan bình thường (thường nhẫn đắt hơn miếng 0–2%).",
-     "available": true
+     "explanation": "Không có dữ liệu.",
+     "available": false
     }
    ],
    "score": -1,
@@ -186,9 +186,9 @@
  },
  "composite": 0,
  "zone": "neutral",
- "vnHistoryDays": 665,
+ "vnHistoryDays": 666,
  "warnings": [
-  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 5 ngày).",
+  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 6 ngày).",
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "premiumSeries": [
@@ -2851,19 +2851,23 @@
   {
    "date": "2026-12-06",
    "value": 15.12
+  },
+  {
+   "date": "2026-12-07",
+   "value": 15.12
   }
  ],
  "premiumPercentiles": {
-  "p20": 8.08,
+  "p20": 8.11,
   "p50": 12.43,
-  "p80": 15.08
+  "p80": 15.12
  },
  "sourceTimes": {
   "world": "2026-12-04T05:00:00.000Z",
   "dxy": "2026-12-04T05:00:00.000Z",
   "yield10y": "2026-12-04T13:20:00.000Z",
-  "vnGold": "2026-12-06T07:47:18.368Z",
-  "usdVnd": "2026-12-06T07:47:18.368Z",
+  "vnGold": "2026-12-06T17:15:57.196Z",
+  "usdVnd": "2026-12-06T17:15:57.196Z",
   "fed": null
  },
  "inputDates": {
@@ -2884,7 +2888,7 @@
    "source": "cache"
   },
   "sjc": {
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "source": "cafef"
   },
   "ring": {
@@ -2892,11 +2896,11 @@
    "source": "history"
   },
   "usdVnd": {
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "source": "vietcombank"
   }
  },
- "runDate": "2026-12-06",
+ "runDate": "2026-12-07",
  "macroLevels": {
   "dxy": 104.9000015258789,
   "us10y": 5.021999835968018,
