@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T00:14:50.670Z",
+ "generatedAt": "2026-12-06T02:01:33.010Z",
  "dataDate": "2026-12-04",
  "stale": false,
  "staleDays": 0,
@@ -8,7 +8,7 @@
   "sjcSell": 138000000,
   "ringBuy": 133200000,
   "ringSell": 137700000,
-  "ringDate": "2026-12-05",
+  "ringDate": null,
   "xauUsd": 3783.300048828125,
   "usdVnd": 26280,
   "worldVndPerLuong": 119872200,
@@ -81,11 +81,11 @@
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
      "score": 0,
-     "explanation": "Không có dữ liệu.",
-     "available": false
+     "explanation": "Nhẫn và miếng ở tương quan bình thường (thường nhẫn đắt hơn miếng 0–2%).",
+     "available": true
     }
    ],
-   "score": -1.5,
+   "score": -1,
    "available": true,
    "provisional": false
   },
@@ -184,11 +184,11 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": -6.3,
+ "composite": 0,
  "zone": "neutral",
  "vnHistoryDays": 665,
  "warnings": [
-  "FRED không phản hồi — Fed lấy từ NY Fed EFFR (trung bình tháng).",
+  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 5 ngày).",
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "premiumSeries": [
@@ -2862,8 +2862,8 @@
   "world": "2026-12-04T05:00:00.000Z",
   "dxy": "2026-12-04T05:00:00.000Z",
   "yield10y": "2026-12-04T13:20:00.000Z",
-  "vnGold": "2026-12-06T00:14:50.670Z",
-  "usdVnd": "2026-12-06T00:14:50.670Z",
+  "vnGold": "2026-12-06T02:01:33.010Z",
+  "usdVnd": "2026-12-06T02:01:33.010Z",
   "fed": null
  },
  "inputDates": {
@@ -2881,14 +2881,14 @@
   },
   "fed": {
    "date": "2026-12-01",
-   "source": "nyfed:effr"
+   "source": "cache"
   },
   "sjc": {
    "date": "2026-12-06",
    "source": "cafef"
   },
   "ring": {
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "source": "history"
   },
   "usdVnd": {

@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.7",
- "generatedAt": "2026-12-06T00:17:48.780Z",
+ "generatedAt": "2026-12-06T02:04:16.252Z",
  "dataDate": "2026-12-04",
  "stale": false,
  "staleDays": 0,
@@ -10,7 +10,7 @@
   "sjcSell": 138000000,
   "ringBuy": 133200000,
   "ringSell": 137700000,
-  "ringDate": "2026-12-05",
+  "ringDate": null,
   "usdVnd": 26280,
   "worldVndPerLuong": 119872200,
   "vnPremiumPct": 15.12,
@@ -125,7 +125,7 @@
    "summary": "Chưa có preset nào vào vùng mua. Giữ quan sát hoặc tích sản định kỳ theo Bear DCA."
   },
   "radarContext": {
-   "composite": -6.3,
+   "composite": 0,
    "zone": "neutral",
    "isHeadwind": false,
    "note": "Radar composite chỉ dùng làm ngữ cảnh tham khảo / nhận diện gió ngược (<= -40), không dùng làm tín hiệu mua."
@@ -142,7 +142,7 @@
   "effectiveBuyMultiplierSource": "bear-dca",
   "pricePercentile2y": 0.4266,
   "bearDca": {
-   "generatedAt": "2026-12-06T00:16:40.636Z",
+   "generatedAt": "2026-12-06T02:03:12.912Z",
    "dataDate": "2026-12-04",
    "isBear": true,
    "ddFromAth": 0.2886,
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-06T00:17:48.155Z",
+   "generatedAt": "2026-12-06T02:04:15.571Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-06T00:17:47.686Z",
+   "generatedAt": "2026-12-06T02:04:15.062Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-06T00:16:40.635Z",
+   "generatedAt": "2026-12-06T02:03:12.911Z",
    "recentImprPct": -2.6,
    "recentBrakedMonths": 21,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-06T00:16:48.974Z",
+   "generatedAt": "2026-12-06T02:03:21.818Z",
    "recentImprPct": -0.3,
    "recentAssetImprPct": 0.4,
    "recentBearCycles": 6,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-06T00:17:48.507Z",
+   "generatedAt": "2026-12-06T02:04:15.966Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -272,15 +272,15 @@
   }
  },
  "warnings": [
-  "FRED không phản hồi — Fed lấy từ NY Fed EFFR (trung bình tháng).",
+  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 5 ngày).",
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "sourceFreshness": {
   "world": "2026-12-04T05:00:00.000Z",
   "dxy": "2026-12-04T05:00:00.000Z",
   "yield10y": "2026-12-04T13:20:00.000Z",
-  "vnGold": "2026-12-06T00:14:50.670Z",
-  "usdVnd": "2026-12-06T00:14:50.670Z",
+  "vnGold": "2026-12-06T02:01:33.010Z",
+  "usdVnd": "2026-12-06T02:01:33.010Z",
   "fed": null
  },
  "dataQuality": {
@@ -307,7 +307,7 @@
   },
   "fed": {
    "asOfDate": "2026-12-01",
-   "source": "nyfed:effr",
+   "source": "cache",
    "ageDays": 5,
    "maxAgeDays": 45,
    "status": "ok"
@@ -320,9 +320,9 @@
    "status": "ok"
   },
   "ring": {
-   "asOfDate": "2026-12-05",
+   "asOfDate": "2026-12-06",
    "source": "history",
-   "ageDays": 1,
+   "ageDays": 0,
    "maxAgeDays": 2,
    "status": "ok"
   },
