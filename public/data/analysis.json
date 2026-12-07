@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T06:31:34.590Z",
+ "generatedAt": "2026-12-07T08:31:39.429Z",
  "dataDate": "2026-12-07",
  "stale": false,
  "staleDays": 0,
@@ -9,7 +9,7 @@
   "ringBuy": 133200000,
   "ringSell": 137700000,
   "ringDate": null,
-  "xauUsd": 3796.5,
+  "xauUsd": 3819.300048828125,
   "usdVnd": 26280,
   "worldVndPerLuong": 119872200,
   "premiumPct": 15.12,
@@ -24,28 +24,28 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 48,6: trung tính.",
+     "explanation": "RSI ngày = 50: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 0,
-     "explanation": "RSI tuần = 40,8: trung tính.",
+     "explanation": "RSI tuần = 41,4: trung tính.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 13,3%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 12,8%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 1,
-     "explanation": "Giá ở mức 16% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): vùng thấp của biên độ năm.",
+     "explanation": "Giá ở mức 17% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): vùng thấp của biên độ năm.",
      "available": true
     },
     {
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 105 (trên MA50, +3,4% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 104,8 (trên MA50, +3,2% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Chế độ biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 32%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (annualized) = 32,2%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -168,12 +168,12 @@
     {
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
-     "score": -1,
-     "explanation": "XAU/USD thay đổi -10,5% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "score": 0,
+     "explanation": "XAU/USD thay đổi -10% so với 12 tháng trước: không có xu hướng rõ 12 tháng.",
      "available": true
     }
    ],
-   "score": -1,
+   "score": 0,
    "available": true
   }
  ],
@@ -2866,8 +2866,8 @@
   "world": "2026-12-07T05:00:00.000Z",
   "dxy": "2026-12-07T05:00:00.000Z",
   "yield10y": "2026-12-04T13:20:00.000Z",
-  "vnGold": "2026-12-07T06:31:34.590Z",
-  "usdVnd": "2026-12-07T06:31:34.590Z",
+  "vnGold": "2026-12-07T08:31:39.429Z",
+  "usdVnd": "2026-12-07T08:31:39.429Z",
   "fed": null
  },
  "inputDates": {
@@ -2902,7 +2902,7 @@
  },
  "runDate": "2026-12-07",
  "macroLevels": {
-  "dxy": 104.9530029296875,
+  "dxy": 104.80000305175781,
   "us10y": 5.021999835968018,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
