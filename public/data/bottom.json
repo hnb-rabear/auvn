@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-07T23:01:44.396Z",
- "dataDate": "2026-12-07",
+ "generatedAt": "2026-12-08T02:03:43.744Z",
+ "dataDate": "2026-12-08",
  "cycle": {
   "prob": 49.1,
   "ci": [
@@ -23,21 +23,21 @@
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 1,
-    "explanation": "XAU thay đổi -14,3% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -14,2% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 49,2: trung tính.",
+    "explanation": "RSI ngày = 49,3: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +27,48: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +27,56: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -92,21 +92,21 @@
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 1,
-    "explanation": "XAU thay đổi -14,3% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -14,2% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 49,2: trung tính.",
+    "explanation": "RSI ngày = 49,3: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +27,48: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +27,56: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -22713,7 +22713,7 @@
    "swingBin": 0
   },
   {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "cycleBin": 0,
    "swingBin": 0
   }
@@ -55277,7 +55277,7 @@
    }
   },
   {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "cycle": {
     "bin": 0,
     "prob": 49.1,
