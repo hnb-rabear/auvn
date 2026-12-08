@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T06:31:40.230Z",
+ "generatedAt": "2026-12-08T08:18:14.704Z",
  "dataDate": "2026-12-08",
  "stale": false,
  "staleDays": 0,
@@ -9,7 +9,7 @@
   "ringBuy": 132500000,
   "ringSell": 136500000,
   "ringDate": null,
-  "xauUsd": 3807.60009765625,
+  "xauUsd": 3803,
   "usdVnd": 26230,
   "worldVndPerLuong": 119691569,
   "premiumPct": 14.04,
@@ -24,21 +24,21 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 49,4: trung tính.",
+     "explanation": "RSI ngày = 49,1: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 40: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 39,8: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 12,9%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 13%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 104,7 (trên MA50, +2,3% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 104,7 (trên MA50, +2,4% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -10,3% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -10,4% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -2870,8 +2870,8 @@
   "world": "2026-12-08T05:00:00.000Z",
   "dxy": "2026-12-08T05:00:00.000Z",
   "yield10y": "2026-12-07T13:20:00.000Z",
-  "vnGold": "2026-12-08T06:31:40.230Z",
-  "usdVnd": "2026-12-08T06:31:40.230Z",
+  "vnGold": "2026-12-08T08:18:14.704Z",
+  "usdVnd": "2026-12-08T08:18:14.704Z",
   "fed": null
  },
  "inputDates": {
@@ -2906,7 +2906,7 @@
  },
  "runDate": "2026-12-08",
  "macroLevels": {
-  "dxy": 104.66400146484375,
+  "dxy": 104.74600219726562,
   "us10y": 5.004000186920166,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
