@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T02:03:43.744Z",
+ "generatedAt": "2026-12-08T06:33:21.132Z",
  "dataDate": "2026-12-08",
  "cycle": {
   "prob": 49.1,
@@ -23,21 +23,21 @@
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 1,
-    "explanation": "XAU thay đổi -14,2% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -14,6% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 49,3: trung tính.",
+    "explanation": "RSI ngày = 49,4: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +27,56: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +30,82: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -92,21 +92,21 @@
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 1,
-    "explanation": "XAU thay đổi -14,2% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -14,6% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 49,3: trung tính.",
+    "explanation": "RSI ngày = 49,4: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +27,56: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +30,82: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -22709,6 +22709,11 @@
   },
   {
    "date": "2026-12-04",
+   "cycleBin": 0,
+   "swingBin": 0
+  },
+  {
+   "date": "2026-12-07",
    "cycleBin": 0,
    "swingBin": 0
   },
@@ -55326,9 +55331,9 @@
    {
     "lo": 60,
     "hi": 80,
-    "pred": 69.1,
-    "real": 24,
-    "n": 75
+    "pred": 69,
+    "real": 23.7,
+    "n": 76
    },
    {
     "lo": 80,
@@ -55357,8 +55362,8 @@
     "lo": 40,
     "hi": 60,
     "pred": 49.1,
-    "real": 47.3,
-    "n": 683
+    "real": 47.2,
+    "n": 684
    },
    {
     "lo": 60,
@@ -55388,7 +55393,7 @@
     },
     "test": {
      "favPct": 69.8,
-     "basePct": 48.5,
+     "basePct": 48.4,
      "n": 53,
      "clusters": 9
     }
@@ -55401,9 +55406,9 @@
      "clusters": 19
     },
     "test": {
-     "favPct": 51.2,
-     "basePct": 48.5,
-     "n": 295,
+     "favPct": 51,
+     "basePct": 48.4,
+     "n": 296,
      "clusters": 16
     }
    },
@@ -55416,7 +55421,7 @@
     },
     "test": {
      "favPct": 41.5,
-     "basePct": 48.5,
+     "basePct": 48.4,
      "n": 275,
      "clusters": 16
     }
@@ -55459,9 +55464,9 @@
      "clusters": 66
     },
     "test": {
-     "favPct": 40.2,
+     "favPct": 40.1,
      "basePct": 48.2,
-     "n": 286,
+     "n": 287,
      "clusters": 53
     }
    }
