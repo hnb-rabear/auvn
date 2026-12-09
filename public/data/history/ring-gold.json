@@ -383,5 +383,18 @@
         "fetchedAt": "2026-12-08T06:30:06.531Z"
       }
     }
+  },
+  {
+    "date": "2026-12-09",
+    "quotes": {
+      "btmh": {
+        "buy": 132000000,
+        "sell": 136000000,
+        "product": "Kim Gia Bảo 24K",
+        "source": "https://baotinmanhhai.vn/bang-gia-vang",
+        "publishedAt": "2026-12-09T08:31:50+07:00",
+        "fetchedAt": "2026-12-09T02:00:06.420Z"
+      }
+    }
   }
 ]
