@@ -7198,10 +7198,10 @@
   "date": "2026-12-10",
   "sjcBuy": 132500000,
   "sjcSell": 136500000,
-  "ringBuy": null,
-  "ringSell": null,
+  "ringBuy": 132500000,
+  "ringSell": 136500000,
   "usdVnd": 26140,
-  "xauUsd": 3865.300048828125,
-  "premiumPct": 12.05
+  "xauUsd": 3797.10009765625,
+  "premiumPct": 14.07
  }
 ]
