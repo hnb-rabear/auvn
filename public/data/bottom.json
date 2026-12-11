@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T03:38:07.284Z",
+ "generatedAt": "2026-12-11T06:33:22.682Z",
  "dataDate": "2026-12-11",
  "cycle": {
   "prob": 49.1,
@@ -37,7 +37,7 @@
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +21,69: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +21,7: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -106,7 +106,7 @@
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +21,69: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +21,7: động lượng đang đảo lên.",
     "available": true
    },
    {
