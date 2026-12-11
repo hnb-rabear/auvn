@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T02:03:22.781Z",
+ "generatedAt": "2026-12-11T03:38:07.284Z",
  "dataDate": "2026-12-11",
  "cycle": {
   "prob": 49.1,
@@ -16,28 +16,28 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,8%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -16,5% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -15,7% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 41,3: trung tính.",
+    "explanation": "RSI ngày = 40,4: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +25,06: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +21,69: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -85,28 +85,28 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,8%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -16,5% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -15,7% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 41,3: trung tính.",
+    "explanation": "RSI ngày = 40,4: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +25,06: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +21,69: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -22724,6 +22724,11 @@
   },
   {
    "date": "2026-12-09",
+   "cycleBin": 0,
+   "swingBin": 0
+  },
+  {
+   "date": "2026-12-10",
    "cycleBin": 0,
    "swingBin": 0
   },
@@ -55364,9 +55369,9 @@
    {
     "lo": 60,
     "hi": 80,
-    "pred": 69,
-    "real": 23.7,
-    "n": 76
+    "pred": 68.9,
+    "real": 23.4,
+    "n": 77
    },
    {
     "lo": 80,
@@ -55396,7 +55401,7 @@
     "hi": 60,
     "pred": 49.1,
     "real": 47.2,
-    "n": 684
+    "n": 685
    },
    {
     "lo": 60,
@@ -55426,7 +55431,7 @@
     },
     "test": {
      "favPct": 69.8,
-     "basePct": 48.4,
+     "basePct": 48.3,
      "n": 53,
      "clusters": 9
     }
@@ -55439,9 +55444,9 @@
      "clusters": 19
     },
     "test": {
-     "favPct": 51,
-     "basePct": 48.4,
-     "n": 296,
+     "favPct": 50.8,
+     "basePct": 48.3,
+     "n": 297,
      "clusters": 16
     }
    },
@@ -55454,7 +55459,7 @@
     },
     "test": {
      "favPct": 41.5,
-     "basePct": 48.4,
+     "basePct": 48.3,
      "n": 275,
      "clusters": 16
     }
@@ -55470,7 +55475,7 @@
     },
     "test": {
      "favPct": 63.6,
-     "basePct": 48.2,
+     "basePct": 48.1,
      "n": 55,
      "clusters": 16
     }
@@ -55484,7 +55489,7 @@
     },
     "test": {
      "favPct": 52.9,
-     "basePct": 48.2,
+     "basePct": 48.1,
      "n": 314,
      "clusters": 60
     }
@@ -55497,9 +55502,9 @@
      "clusters": 66
     },
     "test": {
-     "favPct": 40.1,
-     "basePct": 48.2,
-     "n": 287,
+     "favPct": 39.9,
+     "basePct": 48.1,
+     "n": 288,
      "clusters": 53
     }
    }

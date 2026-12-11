@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-11T02:03:26.326Z",
+ "generatedAt": "2026-12-11T03:38:10.329Z",
  "dataDate": "2026-12-11",
- "currentPrice": 3680.9,
- "currentDdPct": 30.8,
+ "currentPrice": 3670.2,
+ "currentDdPct": 31,
  "currentBucketIdx": 3,
  "conditioningWorks": false,
  "shownSource": "unconditional",
@@ -10,9 +10,9 @@
   {
    "horizonDays": 21,
    "median": -1.9,
-   "p10": -7.6,
+   "p10": -7.8,
    "p90": 0.3,
-   "pBottomBehind": 13.6,
+   "pBottomBehind": 13.5,
    "pCi": [
     10,
     17.6
@@ -24,17 +24,17 @@
    "endMedian": 0.9,
    "endP25": -2.4,
    "endP75": 4.8,
-   "pUp": 56.7,
+   "pUp": 56.5,
    "pUpCi": [
-    47.3,
+    47.2,
     66.1
    ],
-   "n": 1688
+   "n": 1689
   },
   {
    "horizonDays": 63,
    "median": -2.8,
-   "p10": -12.6,
+   "p10": -12.8,
    "p90": 0.1,
    "pBottomBehind": 11,
    "pCi": [
@@ -42,42 +42,42 @@
     15.5
    ],
    "medianCi": [
-    -4.7,
+    -4.8,
     -1.8
    ],
    "endMedian": 4,
-   "endP25": -2,
-   "endP75": 11.1,
-   "pUp": 67.7,
+   "endP25": -2.1,
+   "endP75": 11,
+   "pUp": 67.5,
    "pUpCi": [
-    53.1,
-    80.9
+    52.7,
+    80.6
    ],
-   "n": 1674
+   "n": 1675
   },
   {
    "horizonDays": 126,
    "median": -3.2,
-   "p10": -16,
+   "p10": -16.6,
    "p90": 0,
    "pBottomBehind": 9.9,
    "pCi": [
-    5.2,
-    13.7
+    5.1,
+    13.8
    ],
    "medianCi": [
-    -7.1,
+    -7.4,
     -1.8
    ],
-   "endMedian": 10.7,
-   "endP25": -1.5,
+   "endMedian": 10.5,
+   "endP25": -1.9,
    "endP75": 20.2,
-   "pUp": 72.1,
+   "pUp": 71.8,
    "pUpCi": [
-    49.5,
-    89.5
+    48.8,
+    89.6
    ],
-   "n": 1653
+   "n": 1654
   }
  ],
  "buckets": [
@@ -192,26 +192,26 @@
     {
      "horizonDays": 63,
      "median": -6.9,
-     "p10": -16,
+     "p10": -19.2,
      "p90": -0.5,
-     "pBottomBehind": 4.8,
+     "pBottomBehind": 4.7,
      "pCi": [
       1.3,
       9.6
      ],
      "medianCi": [
-      -11.4,
+      -11.8,
       -2.4
      ],
-     "endMedian": -0.8,
+     "endMedian": -1.1,
      "endP25": -7.8,
      "endP75": 4.6,
-     "pUp": 46.2,
+     "pUp": 45.5,
      "pUpCi": [
-      30.7,
+      29.7,
       70.5
      ],
-     "n": 351
+     "n": 352
     },
     {
      "horizonDays": 126,
@@ -246,27 +246,27 @@
    "horizons": [
     {
      "horizonDays": 21,
-     "median": -3.6,
+     "median": -3.8,
      "p10": -12.8,
      "p90": -0.1,
-     "pBottomBehind": 9.2,
+     "pBottomBehind": 8.9,
      "pCi": [
-      3.4,
-      19.2
+      3.1,
+      18.8
      ],
      "medianCi": [
-      -7.8,
-      -1
+      -10.8,
+      -1.4
      ],
-     "endMedian": -1.7,
-     "endP25": -4.4,
-     "endP75": 6.3,
-     "pUp": 43,
+     "endMedian": -2,
+     "endP25": -5.2,
+     "endP75": 6,
+     "pUp": 41.4,
      "pUpCi": [
-      16.6,
-      73.2
+      15.9,
+      72
      ],
-     "n": 167
+     "n": 168
     },
     {
      "horizonDays": 63,
@@ -294,27 +294,27 @@
     },
     {
      "horizonDays": 126,
-     "median": -2.1,
-     "p10": -13,
+     "median": -2.8,
+     "p10": -17.1,
      "p90": 0.3,
-     "pBottomBehind": 19.7,
+     "pBottomBehind": 17.5,
      "pCi": [
-      0.4,
-      28.1
+      0.3,
+      23.5
      ],
      "medianCi": [
-      -11.8,
-      -0.6
+      -12.7,
+      -1
      ],
-     "endMedian": 10.2,
-     "endP25": -5.3,
-     "endP75": 17.6,
-     "pUp": 68.2,
+     "endMedian": 9.4,
+     "endP25": -9,
+     "endP75": 17,
+     "pUp": 60.5,
      "pUpCi": [
-      3.3,
-      93.4
+      2.9,
+      83
      ],
-     "n": 146
+     "n": 147
     }
    ]
   },
@@ -402,9 +402,9 @@
   {
    "horizonDays": 21,
    "median": -1.9,
-   "p10": -7.6,
+   "p10": -7.8,
    "p90": 0.3,
-   "pBottomBehind": 13.6,
+   "pBottomBehind": 13.5,
    "pCi": [
     10,
     17.6
@@ -416,17 +416,17 @@
    "endMedian": 0.9,
    "endP25": -2.4,
    "endP75": 4.8,
-   "pUp": 56.7,
+   "pUp": 56.5,
    "pUpCi": [
-    47.3,
+    47.2,
     66.1
    ],
-   "n": 1688
+   "n": 1689
   },
   {
    "horizonDays": 63,
    "median": -2.8,
-   "p10": -12.6,
+   "p10": -12.8,
    "p90": 0.1,
    "pBottomBehind": 11,
    "pCi": [
@@ -434,42 +434,42 @@
     15.5
    ],
    "medianCi": [
-    -4.7,
+    -4.8,
     -1.8
    ],
    "endMedian": 4,
-   "endP25": -2,
-   "endP75": 11.1,
-   "pUp": 67.7,
+   "endP25": -2.1,
+   "endP75": 11,
+   "pUp": 67.5,
    "pUpCi": [
-    53.1,
-    80.9
+    52.7,
+    80.6
    ],
-   "n": 1674
+   "n": 1675
   },
   {
    "horizonDays": 126,
    "median": -3.2,
-   "p10": -16,
+   "p10": -16.6,
    "p90": 0,
    "pBottomBehind": 9.9,
    "pCi": [
-    5.2,
-    13.7
+    5.1,
+    13.8
    ],
    "medianCi": [
-    -7.1,
+    -7.4,
     -1.8
    ],
-   "endMedian": 10.7,
-   "endP25": -1.5,
+   "endMedian": 10.5,
+   "endP25": -1.9,
    "endP75": 20.2,
-   "pUp": 72.1,
+   "pUp": 71.8,
    "pUpCi": [
-    49.5,
-    89.5
+    48.8,
+    89.6
    ],
-   "n": 1653
+   "n": 1654
   }
  ],
  "note": "Độ sâu drawdown không tiên lượng được mức rơi thêm — đây là phân phối lịch sử chung mọi thời điểm."
