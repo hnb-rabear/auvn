@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-10T09:48:45.614Z",
- "dataDate": "2026-12-10",
+ "generatedAt": "2026-12-11T02:03:22.781Z",
+ "dataDate": "2026-12-11",
  "cycle": {
   "prob": 49.1,
   "ci": [
@@ -16,42 +16,42 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 28,8%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,8%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
-    "score": 1,
-    "explanation": "XAU thay đổi -14,1% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "score": 2,
+    "explanation": "XAU thay đổi -16,5% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 47,9: trung tính.",
+    "explanation": "RSI ngày = 41,3: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +31,83: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +25,06: động lượng đang đảo lên.",
     "available": true
    },
    {
     "id": "macro",
     "label": "Vĩ mô đảo chiều",
     "score": -2,
-    "explanation": "USD trên MA50, lợi suất -0,01đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
+    "explanation": "USD trên MA50, lợi suất -0,05đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
     "available": true
    },
    {
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 1,
-    "explanation": "XAU -10,6% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -13,1% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -85,42 +85,42 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 28,8%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,8%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
-    "score": 1,
-    "explanation": "XAU thay đổi -14,1% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "score": 2,
+    "explanation": "XAU thay đổi -16,5% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 47,9: trung tính.",
+    "explanation": "RSI ngày = 41,3: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +31,83: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +25,06: động lượng đang đảo lên.",
     "available": true
    },
    {
     "id": "macro",
     "label": "Vĩ mô đảo chiều",
     "score": -2,
-    "explanation": "USD trên MA50, lợi suất -0,01đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
+    "explanation": "USD trên MA50, lợi suất -0,05đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
     "available": true
    },
    {
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 1,
-    "explanation": "XAU -10,6% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -13,1% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -22728,7 +22728,7 @@
    "swingBin": 0
   },
   {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "cycleBin": 0,
    "swingBin": 0
   }
@@ -55315,7 +55315,7 @@
    }
   },
   {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "cycle": {
     "bin": 0,
     "prob": 49.1,

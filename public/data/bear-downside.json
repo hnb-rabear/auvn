@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-10T09:48:50.029Z",
- "dataDate": "2026-12-10",
- "currentPrice": 3786.9,
- "currentDdPct": 28.8,
- "currentBucketIdx": 2,
+ "generatedAt": "2026-12-11T02:03:26.326Z",
+ "dataDate": "2026-12-11",
+ "currentPrice": 3680.9,
+ "currentDdPct": 30.8,
+ "currentBucketIdx": 3,
  "conditioningWorks": false,
  "shownSource": "unconditional",
  "shown": [
