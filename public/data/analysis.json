@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-11T21:01:52.899Z",
+ "generatedAt": "2026-12-12T02:01:39.962Z",
  "dataDate": "2026-12-11",
  "stale": false,
  "staleDays": 0,
  "prices": {
-  "sjcBuy": 131300000.00000001,
-  "sjcSell": 135300000,
-  "ringBuy": 131100000,
-  "ringSell": 135100000,
-  "ringDate": "2026-12-11",
-  "xauUsd": 3742.39990234375,
+  "sjcBuy": 132000000,
+  "sjcSell": 136000000,
+  "ringBuy": 131000000,
+  "ringSell": 135000000,
+  "ringDate": null,
+  "xauUsd": 3753.39990234375,
   "usdVnd": 26250,
-  "worldVndPerLuong": 118440936,
-  "premiumPct": 14.23,
-  "premiumVnd": 16859064
+  "worldVndPerLuong": 118789068,
+  "premiumPct": 14.49,
+  "premiumVnd": 17210932
  },
  "criteria": [
   {
@@ -24,21 +24,21 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 44,9: trung tính.",
+     "explanation": "RSI ngày = 45,7: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 36: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 36,3: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 13,9%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 13,7%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
@@ -67,25 +67,25 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -1,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 14,2%, ở percentile 72 so với lịch sử tự thu thập (671 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 14,5%, ở percentile 75 so với lịch sử tự thu thập (671 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
      "id": "spread",
      "label": "Độ rộng chênh mua–bán SJC",
      "score": -1,
-     "explanation": "Chênh mua–bán SJC = 3% giá bán: spread giãn rộng — thị trường biến động/khan hàng, giao dịch bất lợi.",
+     "explanation": "Chênh mua–bán SJC = 2,9% giá bán: spread giãn rộng — thị trường biến động/khan hàng, giao dịch bất lợi.",
      "available": true
     },
     {
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
-     "score": 0,
-     "explanation": "Không có dữ liệu.",
-     "available": false
+     "score": 1,
+     "explanation": "Nhẫn rẻ hơn miếng 0,7% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
+     "available": true
     }
    ],
-   "score": -1,
+   "score": -0.3333333333333333,
    "available": true,
    "provisional": false
   },
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -11,4% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -11,2% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": 2.5,
+ "composite": 10.8,
  "zone": "neutral",
  "vnHistoryDays": 671,
  "warnings": [
@@ -2874,7 +2874,7 @@
   },
   {
    "date": "2026-12-12",
-   "value": 14.23
+   "value": 14.49
   }
  ],
  "premiumPercentiles": {
@@ -2886,8 +2886,8 @@
   "world": "2026-12-11T05:00:00.000Z",
   "dxy": "2026-12-11T05:00:00.000Z",
   "yield10y": "2026-12-11T13:20:00.000Z",
-  "vnGold": "2026-12-11T21:01:52.899Z",
-  "usdVnd": "2026-12-11T21:01:52.899Z",
+  "vnGold": "2026-12-12T02:01:39.962Z",
+  "usdVnd": "2026-12-12T02:01:39.962Z",
   "fed": null
  },
  "inputDates": {
@@ -2912,7 +2912,7 @@
    "source": "cafef"
   },
   "ring": {
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "source": "history"
   },
   "usdVnd": {
@@ -2922,7 +2922,7 @@
  },
  "runDate": "2026-12-12",
  "macroLevels": {
-  "dxy": 105.49400329589844,
+  "dxy": 105.49299621582031,
   "us10y": 4.883000373840332,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
