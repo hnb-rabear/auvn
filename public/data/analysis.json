@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T11:14:18.294Z",
+ "generatedAt": "2026-12-13T02:01:41.857Z",
  "dataDate": "2026-12-11",
  "stale": false,
  "staleDays": 0,
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -1,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 14,8%, ở percentile 77 so với lịch sử tự thu thập (671 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 14,8%, ở percentile 77 so với lịch sử tự thu thập (672 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -118,7 +118,7 @@
      "id": "usdvnd",
      "label": "Tỷ giá USD/VND",
      "score": 1,
-     "explanation": "USD/VND 26.250, nhịp +1,6%/tháng: tỷ giá tăng nhanh — giá vàng VN được đẩy thêm, lợi cho người đang giữ vàng.",
+     "explanation": "USD/VND 26.250, nhịp +1,5%/tháng: tỷ giá tăng nhanh — giá vàng VN được đẩy thêm, lợi cho người đang giữ vàng.",
      "available": true
     }
    ],
@@ -186,9 +186,9 @@
  },
  "composite": 6.7,
  "zone": "neutral",
- "vnHistoryDays": 671,
+ "vnHistoryDays": 672,
  "warnings": [
-  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 11 ngày).",
+  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 12 ngày).",
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "premiumSeries": [
@@ -2875,19 +2875,23 @@
   {
    "date": "2026-12-12",
    "value": 14.79
+  },
+  {
+   "date": "2026-12-13",
+   "value": 14.79
   }
  ],
  "premiumPercentiles": {
   "p20": 8.17,
   "p50": 12.47,
-  "p80": 15.08
+  "p80": 15.06
  },
  "sourceTimes": {
   "world": "2026-12-11T05:00:00.000Z",
   "dxy": "2026-12-11T05:00:00.000Z",
   "yield10y": "2026-12-11T13:20:00.000Z",
-  "vnGold": "2026-12-12T11:14:18.294Z",
-  "usdVnd": "2026-12-12T11:14:18.294Z",
+  "vnGold": "2026-12-13T02:01:41.857Z",
+  "usdVnd": "2026-12-13T02:01:41.857Z",
   "fed": null
  },
  "inputDates": {
@@ -2908,19 +2912,19 @@
    "source": "cache"
   },
   "sjc": {
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "source": "cafef"
   },
   "ring": {
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "source": "history"
   },
   "usdVnd": {
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "source": "vietcombank"
   }
  },
- "runDate": "2026-12-12",
+ "runDate": "2026-12-13",
  "macroLevels": {
   "dxy": 105.51000213623047,
   "us10y": 4.882999897003174,
