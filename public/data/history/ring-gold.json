@@ -464,12 +464,20 @@
     "date": "2026-12-14",
     "quotes": {
       "btmc": {
-        "buy": 132000000,
-        "sell": 136000000,
+        "buy": 131000000,
+        "sell": 135000000,
         "product": "NHẪN TRÒN TRƠN (Vàng Rồng Thăng Long)",
         "source": "https://api.btmc.vn/api/BTMCAPI/getpricebtmc?key=3kd8ub1llcg9t45hnoh8hmn7t5kc2v",
-        "publishedAt": "2026-12-14T08:57:00+07:00",
-        "fetchedAt": "2026-12-14T02:00:07.738Z"
+        "publishedAt": "2026-12-14T12:11:00+07:00",
+        "fetchedAt": "2026-12-14T06:30:07.430Z"
+      },
+      "btmh": {
+        "buy": 131000000,
+        "sell": 135000000,
+        "product": "Kim Gia Bảo 24K",
+        "source": "https://baotinmanhhai.vn/bang-gia-vang",
+        "publishedAt": "2026-12-14T13:08:53+07:00",
+        "fetchedAt": "2026-12-14T06:30:07.205Z"
       }
     }
   }
