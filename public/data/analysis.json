@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T05:19:06.957Z",
+ "generatedAt": "2026-12-15T06:31:38.908Z",
  "dataDate": "2026-12-15",
  "stale": false,
  "staleDays": 0,
@@ -9,7 +9,7 @@
   "ringBuy": 131000000,
   "ringSell": 135000000,
   "ringDate": null,
-  "xauUsd": 3728.199951171875,
+  "xauUsd": 3715.699951171875,
   "usdVnd": 26180,
   "worldVndPerLuong": 116458521,
   "premiumPct": 16.35,
@@ -24,28 +24,28 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 44,8: trung tính.",
+     "explanation": "RSI ngày = 43,7: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 38: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 37,7: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 14%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 14,2%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 2,
-     "explanation": "Giá ở mức 12% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
+     "explanation": "Giá ở mức 11% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Chế độ biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 30,5%, percentile 95 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (annualized) = 30,4%, percentile 95 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -13,9% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -14,2% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -2898,8 +2898,8 @@
   "world": "2026-12-15T05:00:00.000Z",
   "dxy": "2026-12-15T05:00:00.000Z",
   "yield10y": "2026-12-14T13:20:00.000Z",
-  "vnGold": "2026-12-15T05:19:06.957Z",
-  "usdVnd": "2026-12-15T05:19:06.957Z",
+  "vnGold": "2026-12-15T06:31:38.908Z",
+  "usdVnd": "2026-12-15T06:31:38.908Z",
   "fed": null
  },
  "inputDates": {
@@ -2934,7 +2934,7 @@
  },
  "runDate": "2026-12-15",
  "macroLevels": {
-  "dxy": 105.97699737548828,
+  "dxy": 106.0250015258789,
   "us10y": 4.859000205993652,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"

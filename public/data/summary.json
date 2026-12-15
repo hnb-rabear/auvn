@@ -1,11 +1,11 @@
 {
  "schemaVersion": "1.7",
- "generatedAt": "2026-12-15T05:22:22.594Z",
+ "generatedAt": "2026-12-15T06:34:31.436Z",
  "dataDate": "2026-12-15",
  "stale": false,
  "staleDays": 0,
  "market": {
-  "xauUsd": 3728.199951171875,
+  "xauUsd": 3715.699951171875,
   "sjcBuy": 131500000,
   "sjcSell": 135500000,
   "ringBuy": 131000000,
@@ -17,7 +17,7 @@
   "vnPremiumVnd": 19041479,
   "changes": {
    "prevDate": "2026-12-14",
-   "xauUsd": -15.5,
+   "xauUsd": -28,
    "sjcSell": -500000,
    "ringSell": 0,
    "vnPremiumPct": 1.56
@@ -140,19 +140,19 @@
  "accumulation": {
   "effectiveBuyMultiplier": 1,
   "effectiveBuyMultiplierSource": "bear-dca",
-  "pricePercentile2y": 0.4048,
+  "pricePercentile2y": 0.3988,
   "bearDca": {
-   "generatedAt": "2026-12-15T05:21:06.619Z",
+   "generatedAt": "2026-12-15T06:33:24.670Z",
    "dataDate": "2026-12-15",
    "isBear": true,
-   "ddFromAth": 0.299,
-   "ddChange": 0.0297,
-   "phase": "grind",
-   "pricePct2y": 0.4048,
-   "dd42Pct": 10.832077682906426,
+   "ddFromAth": 0.3014,
+   "ddChange": 0.0321,
+   "phase": "acute",
+   "pricePct2y": 0.3988,
+   "dd42Pct": 11.131042070268604,
    "mult": 1,
    "recoveryRisk": false,
-   "note": "Bear rỉ máu. Giá ở percentile 40% của 2 năm gần — dùng vị trí giá để tính khối lượng."
+   "note": "Giá đang sụp cấp tính (đáy sâu thêm +3 điểm %/tháng). Cách đỉnh 30% — dùng độ sâu để tính khối lượng."
   },
   "twoYearBrake": {
    "multiplier": 1,
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-15T05:22:21.735Z",
+   "generatedAt": "2026-12-15T06:34:30.733Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-15T05:22:21.077Z",
+   "generatedAt": "2026-12-15T06:34:30.207Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-15T05:21:06.618Z",
+   "generatedAt": "2026-12-15T06:33:24.669Z",
    "recentImprPct": -1.9,
    "recentBrakedMonths": 20,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-15T05:21:17.504Z",
+   "generatedAt": "2026-12-15T06:33:33.810Z",
    "recentImprPct": 0,
    "recentAssetImprPct": 0.5,
    "recentBearCycles": 7,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-15T05:22:22.230Z",
+   "generatedAt": "2026-12-15T06:34:31.135Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -279,8 +279,8 @@
   "world": "2026-12-15T05:00:00.000Z",
   "dxy": "2026-12-15T05:00:00.000Z",
   "yield10y": "2026-12-14T13:20:00.000Z",
-  "vnGold": "2026-12-15T05:19:06.957Z",
-  "usdVnd": "2026-12-15T05:19:06.957Z",
+  "vnGold": "2026-12-15T06:31:38.908Z",
+  "usdVnd": "2026-12-15T06:31:38.908Z",
   "fed": null
  },
  "dataQuality": {
@@ -336,7 +336,7 @@
  },
  "macro": {
   "levels": {
-   "dxy": 105.97699737548828,
+   "dxy": 106.0250015258789,
    "us10y": 4.859000205993652,
    "fedFunds": 3.88,
    "fedAsOf": "2026-12-01"
