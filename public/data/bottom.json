@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-15T06:33:24.658Z",
- "dataDate": "2026-12-15",
+ "generatedAt": "2026-12-16T01:23:10.397Z",
+ "dataDate": "2026-12-16",
  "cycle": {
   "prob": 49.1,
   "ci": [
@@ -30,21 +30,21 @@
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 43,7: trung tính.",
+    "explanation": "RSI ngày = 43,6: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +18,06: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +18,04: động lượng đang đảo lên.",
     "available": true
    },
    {
     "id": "macro",
     "label": "Vĩ mô đảo chiều",
     "score": -2,
-    "explanation": "USD trên MA50, lợi suất -0,14đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
+    "explanation": "USD trên MA50, lợi suất -0,17đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
     "available": true
    },
    {
@@ -99,21 +99,21 @@
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 43,7: trung tính.",
+    "explanation": "RSI ngày = 43,6: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +18,06: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +18,04: động lượng đang đảo lên.",
     "available": true
    },
    {
     "id": "macro",
     "label": "Vĩ mô đảo chiều",
     "score": -2,
-    "explanation": "USD trên MA50, lợi suất -0,14đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
+    "explanation": "USD trên MA50, lợi suất -0,17đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
     "available": true
    },
    {
@@ -22743,7 +22743,7 @@
    "swingBin": 0
   },
   {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "cycleBin": 0,
    "swingBin": 0
   }
@@ -55353,7 +55353,7 @@
    }
   },
   {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "cycle": {
     "bin": 0,
     "prob": 49.1,
