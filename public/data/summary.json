@@ -1,30 +1,30 @@
 {
  "schemaVersion": "1.7",
- "generatedAt": "2026-12-16T01:24:34.785Z",
+ "generatedAt": "2026-12-16T02:04:54.668Z",
  "dataDate": "2026-12-16",
  "stale": false,
  "staleDays": 0,
  "market": {
-  "xauUsd": 3715.39990234375,
+  "xauUsd": 3706.5,
   "sjcBuy": 131500000,
   "sjcSell": 135500000,
   "ringBuy": 131000000,
   "ringSell": 135000000,
-  "ringDate": "2026-12-15",
+  "ringDate": null,
   "usdVnd": 26220,
   "worldVndPerLuong": 116636456,
   "vnPremiumPct": 16.17,
   "vnPremiumVnd": 18863544,
   "changes": {
    "prevDate": "2026-12-15",
-   "xauUsd": 25.8,
+   "xauUsd": 16.9,
    "sjcSell": 0,
    "ringSell": 0,
    "vnPremiumPct": -0.18
   }
  },
  "changed": {
-  "sincePrevRun": true,
+  "sincePrevRun": false,
   "newBuySignals": [],
   "lostBuySignals": [],
   "bottomStartToday": false,
@@ -125,7 +125,7 @@
    "summary": "Chưa có preset nào vào vùng mua. Giữ quan sát hoặc tích sản định kỳ theo Bear DCA."
   },
   "radarContext": {
-   "composite": -1.3,
+   "composite": 5,
    "zone": "neutral",
    "isHeadwind": false,
    "note": "Radar composite chỉ dùng làm ngữ cảnh tham khảo / nhận diện gió ngược (<= -40), không dùng làm tín hiệu mua."
@@ -142,14 +142,14 @@
   "effectiveBuyMultiplierSource": "bear-dca",
   "pricePercentile2y": 0.3988,
   "bearDca": {
-   "generatedAt": "2026-12-16T01:23:10.412Z",
+   "generatedAt": "2026-12-16T02:03:40.756Z",
    "dataDate": "2026-12-16",
    "isBear": true,
-   "ddFromAth": 0.3014,
-   "ddChange": 0.0321,
+   "ddFromAth": 0.3031,
+   "ddChange": 0.0338,
    "phase": "acute",
    "pricePct2y": 0.3988,
-   "dd42Pct": 11.138217215565282,
+   "dd42Pct": 11.351079859367164,
    "mult": 1,
    "recoveryRisk": false,
    "note": "Giá đang sụp cấp tính (đáy sâu thêm +3 điểm %/tháng). Cách đỉnh 30% — dùng độ sâu để tính khối lượng."
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-16T01:24:33.920Z",
+   "generatedAt": "2026-12-16T02:04:53.830Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-16T01:24:33.272Z",
+   "generatedAt": "2026-12-16T02:04:53.198Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-16T01:23:10.410Z",
+   "generatedAt": "2026-12-16T02:03:40.755Z",
    "recentImprPct": -1.9,
    "recentBrakedMonths": 20,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-16T01:23:22.158Z",
+   "generatedAt": "2026-12-16T02:03:51.577Z",
    "recentImprPct": 0,
    "recentAssetImprPct": 0.5,
    "recentBearCycles": 7,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-16T01:24:34.416Z",
+   "generatedAt": "2026-12-16T02:04:54.303Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -276,11 +276,11 @@
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "sourceFreshness": {
-  "world": "2026-12-16T01:09:38.000Z",
-  "dxy": "2026-12-16T01:09:55.000Z",
+  "world": "2026-12-16T01:50:29.000Z",
+  "dxy": "2026-12-16T01:50:40.000Z",
   "yield10y": "2026-12-15T13:20:00.000Z",
-  "vnGold": "2026-12-16T01:20:58.015Z",
-  "usdVnd": "2026-12-16T01:20:58.015Z",
+  "vnGold": "2026-12-16T02:01:43.620Z",
+  "usdVnd": "2026-12-16T02:01:43.620Z",
   "fed": null
  },
  "dataQuality": {
@@ -320,9 +320,9 @@
    "status": "ok"
   },
   "ring": {
-   "asOfDate": "2026-12-15",
+   "asOfDate": "2026-12-16",
    "source": "history",
-   "ageDays": 1,
+   "ageDays": 0,
    "maxAgeDays": 2,
    "status": "ok"
   },
@@ -336,7 +336,7 @@
  },
  "macro": {
   "levels": {
-   "dxy": 105.81400299072266,
+   "dxy": 105.81600189208984,
    "us10y": 4.8389997482299805,
    "fedFunds": 3.88,
    "fedAsOf": "2026-12-01"

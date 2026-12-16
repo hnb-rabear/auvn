@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T01:20:58.015Z",
+ "generatedAt": "2026-12-16T02:01:43.620Z",
  "dataDate": "2026-12-16",
  "stale": false,
  "staleDays": 0,
@@ -8,8 +8,8 @@
   "sjcSell": 135500000,
   "ringBuy": 131000000,
   "ringSell": 135000000,
-  "ringDate": "2026-12-15",
-  "xauUsd": 3715.39990234375,
+  "ringDate": null,
+  "xauUsd": 3706.5,
   "usdVnd": 26220,
   "worldVndPerLuong": 116636456,
   "premiumPct": 16.17,
@@ -24,21 +24,21 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 43,6: trung tính.",
+     "explanation": "RSI ngày = 42,8: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 37,7: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 37,5: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 14,3%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 14,5%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
@@ -81,11 +81,11 @@
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
      "score": 0,
-     "explanation": "Không có dữ liệu.",
-     "available": false
+     "explanation": "Nhẫn và miếng ở tương quan bình thường (thường nhẫn đắt hơn miếng 0–2%).",
+     "available": true
     }
    ],
-   "score": -1.5,
+   "score": -1,
    "available": true,
    "provisional": false
   },
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Chế độ biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 30,4%, percentile 95 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (annualized) = 30,3%, percentile 95 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -14,2% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -14,4% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": -1.3,
+ "composite": 5,
  "zone": "neutral",
  "vnHistoryDays": 675,
  "warnings": [
@@ -2899,11 +2899,11 @@
   "p80": 15.12
  },
  "sourceTimes": {
-  "world": "2026-12-16T01:09:38.000Z",
-  "dxy": "2026-12-16T01:09:55.000Z",
+  "world": "2026-12-16T01:50:29.000Z",
+  "dxy": "2026-12-16T01:50:40.000Z",
   "yield10y": "2026-12-15T13:20:00.000Z",
-  "vnGold": "2026-12-16T01:20:58.015Z",
-  "usdVnd": "2026-12-16T01:20:58.015Z",
+  "vnGold": "2026-12-16T02:01:43.620Z",
+  "usdVnd": "2026-12-16T02:01:43.620Z",
   "fed": null
  },
  "inputDates": {
@@ -2928,7 +2928,7 @@
    "source": "cafef"
   },
   "ring": {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "source": "history"
   },
   "usdVnd": {
@@ -2938,7 +2938,7 @@
  },
  "runDate": "2026-12-16",
  "macroLevels": {
-  "dxy": 105.81400299072266,
+  "dxy": 105.81600189208984,
   "us10y": 4.8389997482299805,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
