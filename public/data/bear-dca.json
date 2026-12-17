@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-17T16:43:17.530Z",
+ "generatedAt": "2026-12-17T21:21:08.594Z",
  "dataDate": "2026-12-17",
  "isBear": true,
- "ddFromAth": 0.30544900722021656,
- "ddChange": 0.03202090854392298,
- "phase": "acute",
- "pricePct2y": 0.3948412698412698,
- "dd42Pct": 11.206461383139832,
+ "ddFromAth": 0.30065433212996384,
+ "ddChange": 0.027226233453670257,
+ "phase": "grind",
+ "pricePct2y": 0.4007936507936508,
+ "dd42Pct": 10.593495348669514,
  "mult": 1,
  "recoveryRisk": false,
- "note": "Giá đang sụp cấp tính (đáy sâu thêm +3 điểm %/tháng). Cách đỉnh 31% — dùng độ sâu để tính khối lượng."
+ "note": "Bear rỉ máu. Giá ở percentile 40% của 2 năm gần — dùng vị trí giá để tính khối lượng."
 }
