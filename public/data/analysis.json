@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T06:31:40.675Z",
+ "generatedAt": "2026-12-17T10:02:46.428Z",
  "dataDate": "2026-12-17",
  "stale": false,
  "staleDays": 0,
@@ -9,7 +9,7 @@
   "ringBuy": 130700000,
   "ringSell": 134700000,
   "ringDate": null,
-  "xauUsd": 3700.5,
+  "xauUsd": 3699.199951171875,
   "usdVnd": 26260,
   "worldVndPerLuong": 115206039,
   "premiumPct": 17.62,
@@ -24,7 +24,7 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 44,4: trung tính.",
+     "explanation": "RSI ngày = 44,3: trung tính.",
      "available": true
     },
     {
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 106,5 (trên MA50, +2,9% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 106,3 (trên MA50, +2,7% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -2906,8 +2906,8 @@
   "world": "2026-12-17T05:00:00.000Z",
   "dxy": "2026-12-17T05:00:00.000Z",
   "yield10y": "2026-12-16T13:20:00.000Z",
-  "vnGold": "2026-12-17T06:31:40.675Z",
-  "usdVnd": "2026-12-17T06:31:40.675Z",
+  "vnGold": "2026-12-17T10:02:46.428Z",
+  "usdVnd": "2026-12-17T10:02:46.428Z",
   "fed": null
  },
  "inputDates": {
@@ -2942,7 +2942,7 @@
  },
  "runDate": "2026-12-17",
  "macroLevels": {
-  "dxy": 106.46800231933594,
+  "dxy": 106.28099822998047,
   "us10y": 4.894999980926514,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
