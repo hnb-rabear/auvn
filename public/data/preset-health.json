@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-17T02:04:58.946Z",
+ "generatedAt": "2026-12-17T02:35:12.319Z",
  "items": [
   {
    "presetId": "1m",
    "minExcessNowPt": 29.8,
    "recentFavPct": 100,
-   "recentBaselinePct": 57.8,
+   "recentBaselinePct": 57.7,
    "recentN": 2,
    "testFavCi95": [
     71.8,
@@ -17,10 +17,10 @@
   },
   {
    "presetId": "3m",
-   "minExcessNowPt": 30.7,
-   "recentFavPct": 90.9,
-   "recentBaselinePct": 70,
-   "recentN": 22,
+   "minExcessNowPt": 30.8,
+   "recentFavPct": 90.5,
+   "recentBaselinePct": 69.8,
+   "recentN": 21,
    "testFavCi95": [
     88.6,
     100
@@ -33,7 +33,7 @@
    "presetId": "6m",
    "minExcessNowPt": 9.8,
    "recentFavPct": 99,
-   "recentBaselinePct": 74.6,
+   "recentBaselinePct": 74.4,
    "recentN": 101,
    "testFavCi95": [
     93.7,

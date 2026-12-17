@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-17T02:03:55.111Z",
+ "generatedAt": "2026-12-17T02:34:16.023Z",
  "items": [
   {
    "H": "21",
    "status": "degraded",
    "clusters": 24,
-   "endIn50": 30,
+   "endIn50": 29,
    "dipBeyond10": 24
   },
   {
@@ -13,7 +13,7 @@
    "status": "ok",
    "clusters": 8,
    "endIn50": 27,
-   "dipBeyond10": 28
+   "dipBeyond10": 29
   },
   {
    "H": "126",
