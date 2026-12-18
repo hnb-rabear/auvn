@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T19:02:40.734Z",
+ "generatedAt": "2026-12-18T22:54:58.227Z",
  "dataDate": "2026-12-18",
  "cycle": {
   "prob": 49.1,
@@ -30,14 +30,14 @@
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 43,1: trung tính.",
+    "explanation": "RSI ngày = 43,3: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +10,42: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +10,55: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -99,14 +99,14 @@
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 43,1: trung tính.",
+    "explanation": "RSI ngày = 43,3: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +10,42: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +10,55: động lượng đang đảo lên.",
     "available": true
    },
    {

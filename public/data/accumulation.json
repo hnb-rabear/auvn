@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-18T19:02:40.742Z",
+ "generatedAt": "2026-12-18T22:54:58.236Z",
  "dataDate": "2026-12-18",
- "pricePct2y": 0.375,
+ "pricePct2y": 0.376984126984127,
  "mult": 1,
  "brakes": [],
  "provisional": false,
@@ -21678,7 +21678,7 @@
   },
   {
    "date": "2026-12-18",
-   "pricePct2y": 0.375,
+   "pricePct2y": 0.376984126984127,
    "mult": 1
   }
  ],

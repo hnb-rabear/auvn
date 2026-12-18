@@ -1,26 +1,26 @@
 {
  "schemaVersion": "1.7",
- "generatedAt": "2026-12-18T19:03:48.140Z",
+ "generatedAt": "2026-12-18T22:55:59.591Z",
  "dataDate": "2026-12-18",
  "stale": false,
  "staleDays": 0,
  "market": {
-  "xauUsd": 3673.10009765625,
+  "xauUsd": 3675.10009765625,
   "sjcBuy": 132000000,
   "sjcSell": 136000000,
   "ringBuy": 130500000,
   "ringSell": 134500000,
   "ringDate": "2026-12-18",
   "usdVnd": 26250,
-  "worldVndPerLuong": 116247709,
-  "vnPremiumPct": 16.99,
-  "vnPremiumVnd": 19752291,
+  "worldVndPerLuong": 116311005,
+  "vnPremiumPct": 16.93,
+  "vnPremiumVnd": 19688995,
   "changes": {
    "prevDate": "2026-12-17",
-   "xauUsd": 34.3,
+   "xauUsd": 36.3,
    "sjcSell": 500000,
    "ringSell": -200000,
-   "vnPremiumPct": -0.63
+   "vnPremiumPct": -0.69
   }
  },
  "changed": {
@@ -132,7 +132,7 @@
   },
   "premiumGate": {
    "expensiveVsWorld": true,
-   "premiumPct": 16.99,
+   "premiumPct": 16.93,
    "premiumP80": 15.12,
    "note": "Chênh VN ≥ p80 lịch sử tự thu thập = đang mua đắt hơn giá thế giới quy đổi. Đây là CHI PHÍ, không phải tín hiệu đợi: đo ở kỳ hạn quyết định thật (H=5 phiên, 40 cụm độc lập) cho thấy đợi khi chênh cao KHÔNG mua được rẻ hơn (−5,2pt, sai dấu). Đừng dịch thành 'hoãn mua'."
   }
@@ -140,16 +140,16 @@
  "accumulation": {
   "effectiveBuyMultiplier": 1,
   "effectiveBuyMultiplierSource": "bear-dca",
-  "pricePercentile2y": 0.375,
+  "pricePercentile2y": 0.377,
   "bearDca": {
-   "generatedAt": "2026-12-18T19:02:40.745Z",
+   "generatedAt": "2026-12-18T22:54:58.239Z",
    "dataDate": "2026-12-18",
    "isBear": true,
-   "ddFromAth": 0.3094,
-   "ddChange": 0.0129,
+   "ddFromAth": 0.309,
+   "ddChange": 0.0126,
    "phase": "grind",
-   "pricePct2y": 0.375,
-   "dd42Pct": 11.491566265060237,
+   "pricePct2y": 0.377,
+   "dd42Pct": 11.443373493975905,
    "mult": 1,
    "recoveryRisk": false,
    "note": "Bear rỉ máu. Giá ở percentile 38% của 2 năm gần — dùng vị trí giá để tính khối lượng."
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-18T19:03:47.440Z",
+   "generatedAt": "2026-12-18T22:55:58.992Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-18T19:03:46.899Z",
+   "generatedAt": "2026-12-18T22:55:58.532Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-18T19:02:40.744Z",
+   "generatedAt": "2026-12-18T22:54:58.238Z",
    "recentImprPct": -1.9,
    "recentBrakedMonths": 20,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-18T19:02:49.931Z",
+   "generatedAt": "2026-12-18T22:55:06.352Z",
    "recentImprPct": 0,
    "recentAssetImprPct": 0.5,
    "recentBearCycles": 7,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-18T19:03:47.842Z",
+   "generatedAt": "2026-12-18T22:55:59.330Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -279,8 +279,8 @@
   "world": "2026-12-18T05:00:00.000Z",
   "dxy": "2026-12-18T05:00:00.000Z",
   "yield10y": "2026-12-18T13:20:00.000Z",
-  "vnGold": "2026-12-18T19:00:54.167Z",
-  "usdVnd": "2026-12-18T19:00:54.167Z",
+  "vnGold": "2026-12-18T22:53:20.756Z",
+  "usdVnd": "2026-12-18T22:53:20.756Z",
   "fed": null
  },
  "dataQuality": {
@@ -336,8 +336,8 @@
  },
  "macro": {
   "levels": {
-   "dxy": 106.30699920654297,
-   "us10y": 4.980999946594238,
+   "dxy": 106.44100189208984,
+   "us10y": 4.979000091552734,
    "fedFunds": 3.88,
    "fedAsOf": "2026-12-01"
   },
@@ -346,7 +346,7 @@
     "id": "dxy",
     "label": "Chỉ số USD (DXY)",
     "score": -2,
-    "explanation": "DXY = 106,3 (trên MA50, +2,4% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+    "explanation": "DXY = 106,4 (trên MA50, +2,5% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
     "available": true
    },
    {
