@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.7",
- "generatedAt": "2026-12-19T06:35:47.134Z",
+ "generatedAt": "2026-12-19T08:06:51.488Z",
  "dataDate": "2026-12-18",
  "stale": false,
  "staleDays": 0,
@@ -142,7 +142,7 @@
   "effectiveBuyMultiplierSource": "bear-dca",
   "pricePercentile2y": 0.379,
   "bearDca": {
-   "generatedAt": "2026-12-19T06:34:14.654Z",
+   "generatedAt": "2026-12-19T08:05:45.671Z",
    "dataDate": "2026-12-18",
    "isBear": true,
    "ddFromAth": 0.3085,
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-19T06:35:46.309Z",
+   "generatedAt": "2026-12-19T08:06:50.809Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-19T06:35:45.677Z",
+   "generatedAt": "2026-12-19T08:06:50.285Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-19T06:34:14.652Z",
+   "generatedAt": "2026-12-19T08:05:45.670Z",
    "recentImprPct": -1.9,
    "recentBrakedMonths": 20,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-19T06:34:25.769Z",
+   "generatedAt": "2026-12-19T08:05:54.815Z",
    "recentImprPct": 0,
    "recentAssetImprPct": 0.5,
    "recentBearCycles": 7,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-19T06:35:46.788Z",
+   "generatedAt": "2026-12-19T08:06:51.198Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -279,8 +279,8 @@
   "world": "2026-12-18T05:00:00.000Z",
   "dxy": "2026-12-18T05:00:00.000Z",
   "yield10y": "2026-12-18T13:20:00.000Z",
-  "vnGold": "2026-12-19T06:31:45.709Z",
-  "usdVnd": "2026-12-19T06:31:45.709Z",
+  "vnGold": "2026-12-19T08:04:01.370Z",
+  "usdVnd": "2026-12-19T08:04:01.370Z",
   "fed": null
  },
  "dataQuality": {
