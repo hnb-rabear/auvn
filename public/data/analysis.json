@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T14:19:19.795Z",
+ "generatedAt": "2026-12-19T18:33:58.471Z",
  "dataDate": "2026-12-18",
  "stale": false,
  "staleDays": 0,
@@ -8,7 +8,7 @@
   "sjcSell": 135500000,
   "ringBuy": 130500000,
   "ringSell": 134500000,
-  "ringDate": null,
+  "ringDate": "2026-12-19",
   "xauUsd": 3677.89990234375,
   "usdVnd": 26250,
   "worldVndPerLuong": 116399615,
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 16,4%, ở percentile 90 so với lịch sử tự thu thập (678 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 16,4%, ở percentile 90 so với lịch sử tự thu thập (679 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -80,12 +80,12 @@
     {
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
-     "score": 1,
-     "explanation": "Nhẫn rẻ hơn miếng 0,7% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
-     "available": true
+     "score": 0,
+     "explanation": "Không có dữ liệu.",
+     "available": false
     }
    ],
-   "score": -0.6666666666666666,
+   "score": -1.5,
    "available": true,
    "provisional": false
   },
@@ -118,7 +118,7 @@
      "id": "usdvnd",
      "label": "Tỷ giá USD/VND",
      "score": 1,
-     "explanation": "USD/VND 26.250, nhịp +1,4%/tháng: tỷ giá tăng nhanh — giá vàng VN được đẩy thêm, lợi cho người đang giữ vàng.",
+     "explanation": "USD/VND 26.250, nhịp +1,2%/tháng: tỷ giá tăng nhanh — giá vàng VN được đẩy thêm, lợi cho người đang giữ vàng.",
      "available": true
     }
    ],
@@ -184,11 +184,11 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": 6.7,
+ "composite": -3.8,
  "zone": "neutral",
- "vnHistoryDays": 678,
+ "vnHistoryDays": 679,
  "warnings": [
-  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 18 ngày).",
+  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 19 ngày).",
   "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
  ],
  "premiumSeries": [
@@ -2903,19 +2903,23 @@
   {
    "date": "2026-12-19",
    "value": 16.41
+  },
+  {
+   "date": "2026-12-20",
+   "value": 16.41
   }
  ],
  "premiumPercentiles": {
   "p20": 8.2,
-  "p50": 12.49,
+  "p50": 12.53,
   "p80": 15.12
  },
  "sourceTimes": {
   "world": "2026-12-18T05:00:00.000Z",
   "dxy": "2026-12-18T05:00:00.000Z",
   "yield10y": "2026-12-18T13:20:00.000Z",
-  "vnGold": "2026-12-19T14:19:19.795Z",
-  "usdVnd": "2026-12-19T14:19:19.795Z",
+  "vnGold": "2026-12-19T18:33:58.471Z",
+  "usdVnd": "2026-12-19T18:33:58.471Z",
   "fed": null
  },
  "inputDates": {
@@ -2936,7 +2940,7 @@
    "source": "cache"
   },
   "sjc": {
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "source": "cafef"
   },
   "ring": {
@@ -2944,11 +2948,11 @@
    "source": "history"
   },
   "usdVnd": {
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "source": "vietcombank"
   }
  },
- "runDate": "2026-12-19",
+ "runDate": "2026-12-20",
  "macroLevels": {
   "dxy": 106.29000091552734,
   "us10y": 4.979000091552734,
