@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-18T22:53:20.756Z",
+ "generatedAt": "2026-12-19T02:01:43.776Z",
  "dataDate": "2026-12-18",
  "stale": false,
  "staleDays": 0,
  "prices": {
-  "sjcBuy": 132000000,
-  "sjcSell": 136000000,
+  "sjcBuy": 131500000,
+  "sjcSell": 135500000,
   "ringBuy": 130500000,
   "ringSell": 134500000,
-  "ringDate": "2026-12-18",
+  "ringDate": null,
   "xauUsd": 3675.10009765625,
   "usdVnd": 26250,
   "worldVndPerLuong": 116311005,
-  "premiumPct": 16.93,
-  "premiumVnd": 19688995
+  "premiumPct": 16.5,
+  "premiumVnd": 19188995
  },
  "criteria": [
   {
@@ -67,25 +67,25 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 16,9%, ở percentile 93 so với lịch sử tự thu thập (678 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 16,5%, ở percentile 91 so với lịch sử tự thu thập (678 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
      "id": "spread",
      "label": "Độ rộng chênh mua–bán SJC",
      "score": -1,
-     "explanation": "Chênh mua–bán SJC = 2,9% giá bán: spread giãn rộng — thị trường biến động/khan hàng, giao dịch bất lợi.",
+     "explanation": "Chênh mua–bán SJC = 3% giá bán: spread giãn rộng — thị trường biến động/khan hàng, giao dịch bất lợi.",
      "available": true
     },
     {
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
-     "score": 0,
-     "explanation": "Không có dữ liệu.",
-     "available": false
+     "score": 1,
+     "explanation": "Nhẫn rẻ hơn miếng 0,7% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
+     "available": true
     }
    ],
-   "score": -1.5,
+   "score": -0.6666666666666666,
    "available": true,
    "provisional": false
   },
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": -3.8,
+ "composite": 6.7,
  "zone": "neutral",
  "vnHistoryDays": 678,
  "warnings": [
@@ -2902,7 +2902,7 @@
   },
   {
    "date": "2026-12-19",
-   "value": 16.93
+   "value": 16.5
   }
  ],
  "premiumPercentiles": {
@@ -2914,8 +2914,8 @@
   "world": "2026-12-18T05:00:00.000Z",
   "dxy": "2026-12-18T05:00:00.000Z",
   "yield10y": "2026-12-18T13:20:00.000Z",
-  "vnGold": "2026-12-18T22:53:20.756Z",
-  "usdVnd": "2026-12-18T22:53:20.756Z",
+  "vnGold": "2026-12-19T02:01:43.776Z",
+  "usdVnd": "2026-12-19T02:01:43.776Z",
   "fed": null
  },
  "inputDates": {
@@ -2940,7 +2940,7 @@
    "source": "cafef"
   },
   "ring": {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "source": "history"
   },
   "usdVnd": {
