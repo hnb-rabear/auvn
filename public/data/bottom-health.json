@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-20T22:35:57.563Z",
+ "generatedAt": "2026-12-21T02:04:23.767Z",
  "items": [
   {
    "tier": "cycle",
    "recentTopFav": 27.3,
-   "recentBaseline": 51.6,
+   "recentBaseline": 50.8,
    "n": 22,
    "status": "degraded"
   },
   {
    "tier": "swing",
    "recentTopFav": 40,
-   "recentBaseline": 48.7,
+   "recentBaseline": 48.1,
    "n": 25,
    "status": "degraded"
   }

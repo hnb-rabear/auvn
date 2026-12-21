@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-20T22:34:58.618Z",
- "dataDate": "2026-12-18",
+ "generatedAt": "2026-12-21T02:03:23.912Z",
+ "dataDate": "2026-12-21",
  "cycle": {
   "prob": 49.1,
   "ci": [
@@ -16,28 +16,28 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,8%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,6%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -16,1% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -15,7% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 43,4: trung tính.",
+    "explanation": "RSI ngày = 44,4: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +10,72: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +9,67: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -51,7 +51,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "XAU -15,9% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -15,5% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -71,42 +71,42 @@
   ]
  },
  "swing": {
-  "prob": 32,
+  "prob": 31.2,
   "ci": [
-   19.4,
+   18.9,
    44
   ],
-  "probUnweighted": 33.7,
-  "ess": 98,
+  "probUnweighted": 33.6,
+  "ess": 97,
   "bin": 0,
-  "n": 261,
+  "n": 262,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,8%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 30,6%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -16,1% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -15,7% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 43,4: trung tính.",
+    "explanation": "RSI ngày = 44,4: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +10,72: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +9,67: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -120,7 +120,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "XAU -15,9% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -15,5% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -22759,6 +22759,11 @@
   },
   {
    "date": "2026-12-18",
+   "cycleBin": 0,
+   "swingBin": 0
+  },
+  {
+   "date": "2026-12-21",
    "cycleBin": 0,
    "swingBin": 0
   }
@@ -55391,7 +55396,7 @@
    }
   },
   {
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "cycle": {
     "bin": 0,
     "prob": 49.1,
@@ -55404,13 +55409,13 @@
    },
    "swing": {
     "bin": 0,
-    "prob": 32,
+    "prob": 31.2,
     "ci": [
-     19.4,
+     18.9,
      44
     ],
-    "probUnweighted": 33.7,
-    "n": 261
+    "probUnweighted": 33.6,
+    "n": 262
    }
   }
  ],
@@ -55434,8 +55439,8 @@
     "lo": 40,
     "hi": 60,
     "pred": 48.2,
-    "real": 43.6,
-    "n": 369
+    "real": 43.5,
+    "n": 370
    },
    {
     "lo": 60,
@@ -55464,8 +55469,8 @@
     "lo": 20,
     "hi": 40,
     "pred": 32.7,
-    "real": 38.9,
-    "n": 604
+    "real": 38.8,
+    "n": 605
    },
    {
     "lo": 40,
@@ -55515,9 +55520,9 @@
      "clusters": 19
     },
     "test": {
-     "favPct": 50.8,
+     "favPct": 50.7,
      "basePct": 48.2,
-     "n": 297,
+     "n": 298,
      "clusters": 16
     }
    },
@@ -55573,9 +55578,9 @@
      "clusters": 66
     },
     "test": {
-     "favPct": 39.8,
+     "favPct": 39.7,
      "basePct": 48,
-     "n": 289,
+     "n": 290,
      "clusters": 53
     }
    }
