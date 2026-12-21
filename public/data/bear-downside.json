@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-21T02:03:27.474Z",
+ "generatedAt": "2026-12-21T02:20:36.511Z",
  "dataDate": "2026-12-21",
- "currentPrice": 3689.8,
- "currentDdPct": 30.6,
+ "currentPrice": 3680.2,
+ "currentDdPct": 30.8,
  "currentBucketIdx": 3,
  "conditioningWorks": false,
  "shownSource": "unconditional",
@@ -24,10 +24,10 @@
    "endMedian": 0.9,
    "endP25": -2.5,
    "endP75": 4.8,
-   "pUp": 56.4,
+   "pUp": 56,
    "pUpCi": [
-    47.4,
-    65.9
+    46.6,
+    65.5
    ],
    "n": 1691
   },
@@ -337,13 +337,13 @@
       -2.4,
       -1.1
      ],
-     "endMedian": 0.1,
+     "endMedian": -0.1,
      "endP25": -1.6,
      "endP75": 3.1,
-     "pUp": 56.5,
+     "pUp": 49.8,
      "pUpCi": [
-      43.8,
-      67.1
+      39.5,
+      60.3
      ],
      "n": 433
     },
@@ -416,10 +416,10 @@
    "endMedian": 0.9,
    "endP25": -2.5,
    "endP75": 4.8,
-   "pUp": 56.4,
+   "pUp": 56,
    "pUpCi": [
-    47.4,
-    65.9
+    46.6,
+    65.5
    ],
    "n": 1691
   },

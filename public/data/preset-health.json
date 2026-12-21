@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-21T02:04:24.220Z",
+ "generatedAt": "2026-12-21T02:21:32.247Z",
  "items": [
   {
    "presetId": "1m",
    "minExcessNowPt": 29.8,
    "recentFavPct": 100,
-   "recentBaselinePct": 57.5,
+   "recentBaselinePct": 57.3,
    "recentN": 2,
    "testFavCi95": [
     71.8,
