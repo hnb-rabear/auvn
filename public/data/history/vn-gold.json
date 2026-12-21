@@ -7306,10 +7306,10 @@
  },
  {
   "date": "2026-12-21",
-  "sjcBuy": 131500000,
+  "sjcBuy": 130500000,
   "sjcSell": 135500000,
-  "ringBuy": null,
-  "ringSell": null,
+  "ringBuy": 130500000,
+  "ringSell": 134500000,
   "usdVnd": 26250,
   "xauUsd": 3677.89990234375,
   "premiumPct": 16.41
