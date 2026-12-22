@@ -1,43 +1,43 @@
 {
- "generatedAt": "2026-12-22T02:03:59.084Z",
+ "generatedAt": "2026-12-22T06:33:37.013Z",
  "dataDate": "2026-12-22",
  "cycle": {
-  "prob": 49.1,
+  "prob": 43.1,
   "ci": [
-   22.4,
-   70.5
+   24.1,
+   59.9
   ],
-  "probUnweighted": 35.7,
-  "ess": 107,
-  "bin": 0,
-  "n": 255,
+  "probUnweighted": 32.5,
+  "ess": 136,
+  "bin": 1,
+  "n": 363,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,7%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 32%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -17% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -16,2% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
-    "score": 0,
-    "explanation": "RSI ngày = 40,8: trung tính.",
+    "score": 1,
+    "explanation": "RSI ngày = 40: đà giảm cạn dần.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +6,02: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +2,48: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -51,7 +51,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "XAU -16,8% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -17,5% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -71,42 +71,42 @@
   ]
  },
  "swing": {
-  "prob": 31.2,
+  "prob": 42.6,
   "ci": [
-   18.9,
-   44
+   31.3,
+   54.9
   ],
-  "probUnweighted": 33.6,
-  "ess": 97,
-  "bin": 0,
-  "n": 262,
+  "probUnweighted": 42.4,
+  "ess": 132,
+  "bin": 1,
+  "n": 370,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,7%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 32%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -17% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -16,2% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
-    "score": 0,
-    "explanation": "RSI ngày = 40,8: trung tính.",
+    "score": 1,
+    "explanation": "RSI ngày = 40: đà giảm cạn dần.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +6,02: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +2,48: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -120,7 +120,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "XAU -16,8% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -17,5% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -22763,9 +22763,14 @@
    "swingBin": 0
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-21",
    "cycleBin": 0,
    "swingBin": 0
+  },
+  {
+   "date": "2026-12-22",
+   "cycleBin": 1,
+   "swingBin": 1
   }
  ],
  "bottomHistory": [
@@ -55396,7 +55401,7 @@
    }
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-21",
    "cycle": {
     "bin": 0,
     "prob": 49.1,
@@ -55416,6 +55421,29 @@
     ],
     "probUnweighted": 33.6,
     "n": 262
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "cycle": {
+    "bin": 1,
+    "prob": 43.1,
+    "ci": [
+     24.1,
+     59.9
+    ],
+    "probUnweighted": 32.5,
+    "n": 363
+   },
+   "swing": {
+    "bin": 1,
+    "prob": 42.6,
+    "ci": [
+     31.3,
+     54.9
+    ],
+    "probUnweighted": 42.4,
+    "n": 370
    }
   }
  ],
