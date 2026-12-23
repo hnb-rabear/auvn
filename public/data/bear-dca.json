@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-23T02:04:15.007Z",
+ "generatedAt": "2026-12-23T02:35:07.167Z",
  "dataDate": "2026-12-23",
  "isBear": true,
- "ddFromAth": 0.32052873044524666,
- "ddChange": 0.007088598074608932,
+ "ddFromAth": 0.31925015042117927,
+ "ddChange": 0.005810018050541543,
  "phase": "grind",
  "pricePct2y": 0.35714285714285715,
- "dd42Pct": 12.17158828533237,
+ "dd42Pct": 12.00631911532386,
  "mult": 1,
  "recoveryRisk": false,
  "note": "Bear rỉ máu. Giá ở percentile 36% của 2 năm gần — dùng vị trí giá để tính khối lượng."

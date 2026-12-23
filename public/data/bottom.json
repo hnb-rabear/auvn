@@ -1,43 +1,43 @@
 {
- "generatedAt": "2026-12-23T02:04:14.992Z",
+ "generatedAt": "2026-12-23T02:35:07.159Z",
  "dataDate": "2026-12-23",
  "cycle": {
-  "prob": 43.1,
+  "prob": 49.1,
   "ci": [
-   24.1,
-   59.9
+   22.4,
+   70.5
   ],
-  "probUnweighted": 32.5,
-  "ess": 136,
-  "bin": 1,
-  "n": 363,
+  "probUnweighted": 35.7,
+  "ess": 107,
+  "bin": 0,
+  "n": 255,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 32,1%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,9%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -15,9% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -15,8% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
-    "score": 1,
-    "explanation": "RSI ngày = 39,9: đà giảm cạn dần.",
+    "score": 0,
+    "explanation": "RSI ngày = 40,5: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
-    "score": 0,
-    "explanation": "MACD histogram -0,15: chưa có dấu đảo chiều.",
+    "score": 2,
+    "explanation": "MACD histogram +0,28: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -51,7 +51,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "XAU -19,1% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -19% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -71,42 +71,42 @@
   ]
  },
  "swing": {
-  "prob": 42.6,
+  "prob": 31.2,
   "ci": [
-   31.3,
-   54.9
+   18.9,
+   44
   ],
-  "probUnweighted": 42.4,
-  "ess": 132,
-  "bin": 1,
-  "n": 370,
+  "probUnweighted": 33.6,
+  "ess": 97,
+  "bin": 0,
+  "n": 262,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 32,1%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,9%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -15,9% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -15,8% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
-    "score": 1,
-    "explanation": "RSI ngày = 39,9: đà giảm cạn dần.",
+    "score": 0,
+    "explanation": "RSI ngày = 40,5: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
-    "score": 0,
-    "explanation": "MACD histogram -0,15: chưa có dấu đảo chiều.",
+    "score": 2,
+    "explanation": "MACD histogram +0,28: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -120,7 +120,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "XAU -19,1% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -19% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -22774,8 +22774,8 @@
   },
   {
    "date": "2026-12-23",
-   "cycleBin": 1,
-   "swingBin": 1
+   "cycleBin": 0,
+   "swingBin": 0
   }
  ],
  "bottomHistory": [
@@ -55431,24 +55431,24 @@
   {
    "date": "2026-12-23",
    "cycle": {
-    "bin": 1,
-    "prob": 43.1,
+    "bin": 0,
+    "prob": 49.1,
     "ci": [
-     24.1,
-     59.9
+     22.4,
+     70.5
     ],
-    "probUnweighted": 32.5,
-    "n": 363
+    "probUnweighted": 35.7,
+    "n": 255
    },
    "swing": {
-    "bin": 1,
-    "prob": 42.6,
+    "bin": 0,
+    "prob": 31.2,
     "ci": [
-     31.3,
-     54.9
+     18.9,
+     44
     ],
-    "probUnweighted": 42.4,
-    "n": 370
+    "probUnweighted": 33.6,
+    "n": 262
    }
   }
  ],

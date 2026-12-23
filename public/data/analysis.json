@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T02:01:46.339Z",
+ "generatedAt": "2026-12-23T02:33:47.642Z",
  "dataDate": "2026-12-23",
  "stale": false,
  "staleDays": 0,
@@ -9,7 +9,7 @@
   "ringBuy": 130000000,
   "ringSell": 134000000,
   "ringDate": null,
-  "xauUsd": 3613.699951171875,
+  "xauUsd": 3620.5,
   "usdVnd": 26270,
   "worldVndPerLuong": 114252226,
   "premiumPct": 17.72,
@@ -23,29 +23,29 @@
     {
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
-     "score": 1,
-     "explanation": "RSI ngày = 39,9: yếu — nghiêng về mua.",
+     "score": 0,
+     "explanation": "RSI ngày = 40,5: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 35,8: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 36: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 15,7%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 15,6%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 2,
-     "explanation": "Giá ở mức 5% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
+     "explanation": "Giá ở mức 6% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
      "available": true
     },
     {
@@ -56,7 +56,7 @@
      "available": true
     }
    ],
-   "score": 1.2,
+   "score": 1,
    "available": true
   },
   {
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -19,1% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -19% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": 8.5,
+ "composite": 5,
  "zone": "neutral",
  "vnHistoryDays": 682,
  "warnings": [
@@ -2927,11 +2927,11 @@
   "p80": 15.15
  },
  "sourceTimes": {
-  "world": "2026-12-23T01:50:44.000Z",
-  "dxy": "2026-12-23T01:50:44.000Z",
+  "world": "2026-12-23T02:22:37.000Z",
+  "dxy": "2026-12-23T02:22:45.000Z",
   "yield10y": "2026-12-22T13:20:00.000Z",
-  "vnGold": "2026-12-23T02:01:46.339Z",
-  "usdVnd": "2026-12-23T02:01:46.339Z",
+  "vnGold": "2026-12-23T02:33:47.642Z",
+  "usdVnd": "2026-12-23T02:33:47.642Z",
   "fed": null
  },
  "inputDates": {
@@ -2966,7 +2966,7 @@
  },
  "runDate": "2026-12-23",
  "macroLevels": {
-  "dxy": 106.16500091552734,
+  "dxy": 106.16799926757812,
   "us10y": 5.011000156402588,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
