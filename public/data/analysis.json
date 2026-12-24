@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T11:41:08.767Z",
+ "generatedAt": "2026-12-24T15:37:31.719Z",
  "dataDate": "2026-12-24",
  "stale": false,
  "staleDays": 0,
@@ -9,7 +9,7 @@
   "ringBuy": 130200000,
   "ringSell": 134200000,
   "ringDate": null,
-  "xauUsd": 3660.60009765625,
+  "xauUsd": 3659.5,
   "usdVnd": 26250,
   "worldVndPerLuong": 114522871,
   "premiumPct": 18.32,
@@ -24,7 +24,7 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 44,1: trung tính.",
+     "explanation": "RSI ngày = 44: trung tính.",
      "available": true
     },
     {
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 106,3 (trên MA50, +2,4% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 106 (trên MA50, +2,1% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -187,10 +187,7 @@
  "composite": 9.2,
  "zone": "neutral",
  "vnHistoryDays": 683,
- "warnings": [
-  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 23 ngày).",
-  "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
- ],
+ "warnings": [],
  "premiumSeries": [
   {
    "date": "2025-02-08",
@@ -2931,11 +2928,11 @@
   "p80": 15.15
  },
  "sourceTimes": {
-  "world": "2026-12-24T11:29:48.000Z",
-  "dxy": "2026-12-24T11:30:06.000Z",
+  "world": "2026-12-24T14:30:00.000Z",
+  "dxy": "2026-12-24T14:30:00.000Z",
   "yield10y": "2026-12-23T13:20:00.000Z",
-  "vnGold": "2026-12-24T11:41:08.767Z",
-  "usdVnd": "2026-12-24T11:41:08.767Z",
+  "vnGold": "2026-12-24T15:37:31.719Z",
+  "usdVnd": "2026-12-24T15:37:31.719Z",
   "fed": null
  },
  "inputDates": {
@@ -2970,7 +2967,7 @@
  },
  "runDate": "2026-12-24",
  "macroLevels": {
-  "dxy": 106.27300262451172,
+  "dxy": 106.01300048828125,
   "us10y": 5.0279998779296875,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"

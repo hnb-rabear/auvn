@@ -1,11 +1,11 @@
 {
- "schemaVersion": "1.7",
- "generatedAt": "2026-12-24T11:45:07.419Z",
+ "schemaVersion": "1.8",
+ "generatedAt": "2026-12-24T15:41:28.054Z",
  "dataDate": "2026-12-24",
  "stale": false,
  "staleDays": 0,
  "market": {
-  "xauUsd": 3660.60009765625,
+  "xauUsd": 3659.5,
   "sjcBuy": 131500000,
   "sjcSell": 135500000,
   "ringBuy": 130200000,
@@ -17,7 +17,7 @@
   "vnPremiumVnd": 20977129,
   "changes": {
    "prevDate": "2026-12-23",
-   "xauUsd": 53.3,
+   "xauUsd": 52.2,
    "sjcSell": 1000000,
    "ringSell": 200000,
    "vnPremiumPct": 0.6
@@ -142,14 +142,14 @@
   "effectiveBuyMultiplierSource": "bear-dca",
   "pricePercentile2y": 0.371,
   "bearDca": {
-   "generatedAt": "2026-12-24T11:43:35.646Z",
+   "generatedAt": "2026-12-24T15:39:56.904Z",
    "dataDate": "2026-12-24",
    "isBear": true,
-   "ddFromAth": 0.3117,
-   "ddChange": -0.0186,
+   "ddFromAth": 0.3119,
+   "ddChange": -0.0184,
    "phase": "grind",
    "pricePct2y": 0.371,
-   "dd42Pct": 11.031717098067805,
+   "dd42Pct": 11.058451816745652,
    "mult": 1,
    "recoveryRisk": false,
    "note": "Bear rỉ máu. Giá ở percentile 37% của 2 năm gần — dùng vị trí giá để tính khối lượng."
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-24T11:45:06.610Z",
+   "generatedAt": "2026-12-24T15:41:27.223Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-24T11:45:06.000Z",
+   "generatedAt": "2026-12-24T15:41:26.541Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-24T11:43:35.645Z",
+   "generatedAt": "2026-12-24T15:39:56.903Z",
    "recentImprPct": -1.9,
    "recentBrakedMonths": 20,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-24T11:43:46.780Z",
+   "generatedAt": "2026-12-24T15:40:07.458Z",
    "recentImprPct": 0,
    "recentAssetImprPct": 0.5,
    "recentBearCycles": 7,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-24T11:45:07.076Z",
+   "generatedAt": "2026-12-24T15:41:27.681Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -271,16 +271,13 @@
    }
   }
  },
- "warnings": [
-  "Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc 2026-12-01, cũ 23 ngày).",
-  "Không lấy được giá nhẫn hôm nay (nguồn cafef không báo nhẫn)."
- ],
+ "warnings": [],
  "sourceFreshness": {
-  "world": "2026-12-24T11:29:48.000Z",
-  "dxy": "2026-12-24T11:30:06.000Z",
+  "world": "2026-12-24T14:30:00.000Z",
+  "dxy": "2026-12-24T14:30:00.000Z",
   "yield10y": "2026-12-23T13:20:00.000Z",
-  "vnGold": "2026-12-24T11:41:08.767Z",
-  "usdVnd": "2026-12-24T11:41:08.767Z",
+  "vnGold": "2026-12-24T15:37:31.719Z",
+  "usdVnd": "2026-12-24T15:37:31.719Z",
   "fed": null
  },
  "dataQuality": {
@@ -336,7 +333,7 @@
  },
  "macro": {
   "levels": {
-   "dxy": 106.27300262451172,
+   "dxy": 106.01300048828125,
    "us10y": 5.0279998779296875,
    "fedFunds": 3.88,
    "fedAsOf": "2026-12-01"
@@ -346,7 +343,7 @@
     "id": "dxy",
     "label": "Chỉ số USD (DXY)",
     "score": -2,
-    "explanation": "DXY = 106,3 (trên MA50, +2,4% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+    "explanation": "DXY = 106 (trên MA50, +2,1% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
     "available": true
    },
    {
