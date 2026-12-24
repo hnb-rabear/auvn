@@ -36,7 +36,7 @@ import { runBottom } from "../src/lib/bottom";
 import { computeTierEvidence } from "../src/lib/bottom-tier";
 import { effectiveRing } from "../src/lib/vn-gold";
 import { assessDataQuality, countRevisions, dataWarnings, lastDateWhere, type InputDates } from "../src/lib/data-quality";
-import { closeBefore, worldVndPerLuong, premiumPct, rederivePremiums } from "../src/lib/premium";
+import { closeBefore, worldVndPerLuong, premiumPct, rateOfDay, rederivePremiums } from "../src/lib/premium";
 import { forwardFillBottomHistory, forwardFillBearAsOf } from "../src/lib/timeline";
 import { monitorBottom, type BottomHealth } from "./monitor-bottom";
 import { runAccumulation } from "../src/lib/accumulation";
@@ -194,9 +194,7 @@ async function main() {
   if (vnRes && vnRes.ringSell === null)
     console.warn(`Nhẫn: nguồn ${vnRes.source} không báo giá nhẫn lần này.`);
   if (usdVndRes) console.log(`USD/VND: ${usdVndRes.value} (${usdVndRes.source})`);
-  // Giữ cảnh báo theo lần gọi cho riêng tỷ giá: khi nguồn hỏng, tỷ giá gần nhất được chép vào
-  // dòng hôm nay nên tuổi trong dataQuality luôn là 0 và không thấy được nó cũ.
-  else warnings.push("Không lấy được tỷ giá USD/VND hôm nay — tạm dùng tỷ giá gần nhất.");
+  else console.warn("USD/VND: mọi nguồn lỗi, tính bằng tỷ giá gần nhất và không ghi vào dòng hôm nay.");
   if (yieldRes) console.log(`YIELD10Y: ${yieldRes.bars.length} bars (${yieldRes.source})`);
   else console.warn("YIELD10Y: không có nguồn lẫn cache.");
 
@@ -230,16 +228,7 @@ async function main() {
   // (fetchVcbUsdVndAt) nên hai đường cùng nguồn, và ngày đã có tỷ giá thì giữ nguyên.
   // Lịch sử đã hợp nhất một lần bằng scripts/migrate-usdvnd-vcb.ts (532/593 dòng đổi;
   // p50 13,35 → 12,88, p80 16,2 → 15,67).
-  const existingToday = history.find((e) => e.date === today);
-  let usdVnd = existingToday?.usdVnd ?? usdVndRes?.value ?? null;
-  if (usdVnd === null) {
-    for (let i = history.length - 1; i >= 0; i--) {
-      if (history[i].usdVnd !== null) {
-        usdVnd = history[i].usdVnd;
-        break;
-      }
-    }
-  }
+  const { measured: usdVndMeasured, effective: usdVnd } = rateOfDay(history, today, usdVndRes?.value ?? null);
 
   const xauToday = closeBefore(xauRes.bars, today);
 
@@ -255,7 +244,7 @@ async function main() {
       sjcSell: vnRes.sjcSell,
       ringBuy: vnRes.ringBuy ?? existing?.ringBuy ?? null,
       ringSell: vnRes.ringSell ?? existing?.ringSell ?? null,
-      usdVnd,
+      usdVnd: usdVndMeasured,
       xauUsd: xauToday,
       premiumPct: premiumPct(vnRes.sjcSell, worldVndPerLuong(xauToday, usdVnd)),
     };

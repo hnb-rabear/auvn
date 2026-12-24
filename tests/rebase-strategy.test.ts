@@ -27,7 +27,7 @@ describe("workflow rebase strategy", () => {
     sh("git symbolic-ref HEAD refs/heads/main", home); // clone repo rỗng: nhánh chưa sinh
     sh(`git add vn.json && git ${cfg} commit -qm base && git push -q origin main`, home);
     sh("git clone -q origin.git actions", dir);
-  });
+  }, 30_000);
   afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
   it("dòng máy nhà (có giá nhẫn) sống sót khi Actions rebase lên trên", () => {
@@ -42,5 +42,5 @@ describe("workflow rebase strategy", () => {
     // Bước workflow
     sh(`git ${cfg} pull -q --rebase -X ${strategy} origin main`, actions);
     expect(fs.readFileSync(path.join(actions, "vn.json"), "utf8")).toContain("145400000");
-  });
+  }, 30_000); // ~10 tiến trình git: 3 giây khi máy rảnh, vượt mức mặc định 5 giây khi máy bận
 });

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "Phân tích xác suất vùng mua / vùng bán vàng SJC & nhẫn theo nhiều tiêu chí, có kiểm chứng lịch sử. Công cụ hỗ trợ quyết định, không phải khuyến nghị đầu tư.",
   manifest: "manifest.json",
+  icons: { icon: "icon.svg" },
 };
 
 export const viewport: Viewport = {

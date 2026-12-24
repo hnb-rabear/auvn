@@ -16,6 +16,9 @@ All notable changes to this project will be documented in this file.
 - Cảnh báo khi Yahoo sửa ≥5 phiên GC=F quá khứ; cảnh báo Fed ghi tuổi cache (`scripts/run.ts`).
 
 ### Fixed
+- Lỗi React #418 trên trang công khai khi xem ở múi giờ Việt Nam: giờ build luôn in theo giờ VN (`src/lib/version.ts`).
+- Khi không lấy được tỷ giá USD/VND, tỷ giá hôm trước không còn bị ghi cứng thành số của hôm nay: dòng để trống, premium tính bằng tỷ giá gần nhất, lần chạy sau trong ngày ghi số thật. Trang và `summary.json` báo tỷ giá cũ theo tuổi thật (`src/lib/premium.ts`, `scripts/run.ts`).
+- Khai báo icon của trang nên trình duyệt không còn tìm `favicon.ico` không tồn tại (`src/app/layout.tsx`).
 - Số kiểm chứng cạnh preset và "MUA độ tin cao" tính từ timeline mỗi lần build thay cho hằng số chép tay: preset 3 tháng hiện 97,2% đúng với dữ liệu (trước in 99,1%), và CI hết đỏ giả — 178 lượt chạy liên tiếp từ 16/11 đỏ chỉ vì dữ liệu dài thêm (`src/lib/evidence.ts`, `src/lib/evidence.test.ts`; bỏ `scripts/calc-fusion-evidence.ts`, `scripts/verify-preset-evidence.ts`).
 - Cảnh báo trên trang và trong `summary.json` (lên `1.8`) chỉ hiện khi dữ liệu thật sự quá hạn hoặc mất, theo đúng ngưỡng `dataQuality`: hết cảnh báo "không lấy được giá nhẫn hôm nay" nằm ngay trên giá nhẫn hôm nay, và "Fed cũ 23 ngày" suốt tháng (`src/lib/data-quality.ts`, `scripts/run.ts`, `docs/summary-json.md`).
 - Cron dừng thay vì ghi đè `vn-gold.json` còn 1 dòng khi file lịch sử hỏng (`scripts/run.ts`).
