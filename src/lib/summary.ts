@@ -74,7 +74,7 @@ export interface SummaryChanged {
 }
 
 export interface AuvnSummary {
-  schemaVersion: "1.7";
+  schemaVersion: "1.8";
   generatedAt: string;
   dataDate: string;
   stale: boolean;
@@ -361,7 +361,7 @@ export function buildAuvnSummary(input: BuildSummaryInput): AuvnSummary {
     : "ok";
 
   return {
-    schemaVersion: "1.7",
+    schemaVersion: "1.8",
     generatedAt: input.nowIso ?? new Date().toISOString(),
     dataDate: analysis.dataDate,
     stale: analysis.stale,

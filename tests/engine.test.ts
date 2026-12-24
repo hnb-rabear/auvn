@@ -118,10 +118,6 @@ describe("composite & zones", () => {
       if (p.macroSub) expect(p.weights.macro).toBe(0);
       expect(p.weights.premium).toBe(0);
       expect(p.buyThreshold).toBeGreaterThanOrEqual(30);
-      expect(p.evidence.trainFav).toBeGreaterThan(p.evidence.trainBaseline);
-      expect(p.evidence.testFav).toBeGreaterThan(p.evidence.testBaseline);
-      expect(p.evidence.trainN).toBeGreaterThanOrEqual(25);
-      expect(p.evidence.testN).toBeGreaterThanOrEqual(25);
     }
   });
 });

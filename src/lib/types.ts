@@ -94,8 +94,7 @@ export interface PresetHealth {
   testFavCi95: [number, number] | null;
   /**
    * Số CỤM ĐỘC LẬP (tín hiệu cùng một khối H phiên cố định = một cụm) — n thật để đọc độ
-   * tin cậy, nhỏ hơn `evidence.trainN`/`testN` (đếm NGÀY) vài lần. Xem CLAUDE.md
-   * "Independent-cluster counts, not day counts".
+   * tin cậy, nhỏ hơn số ngày báo mua vài lần. Xem CLAUDE.md "Count independent clusters, not days".
    */
   trainClusters: number;
   testClusters: number;
@@ -329,16 +328,6 @@ export interface Preset {
    *  presetComposite dồn trọng số về điểm macro tổng. */
   macroSub?: Partial<Record<MacroSubKey, number>>;
   buyThreshold: number;
-  evidence: {
-    /** % tín hiệu mua đúng (giá tăng sau kỳ hạn) trên giai đoạn 2009–2018 / 2019–2026 */
-    trainFav: number;
-    trainN: number;
-    trainBaseline: number;
-    testFav: number;
-    testN: number;
-    testBaseline: number;
-    medianTestReturnPct: number;
-  };
 }
 
 /**
@@ -349,8 +338,8 @@ export interface Preset {
  * v4 (FED=0 ép cứng) làm rớt hẳn "Gom" trên toàn preset — chọn lại candidate phủ-max cùng
  * min-excess (Fed nhỏ >0) đã có sẵn trong lưới grid-search nhưng bị bỏ qua lúc ship v4;
  * so v4: test n 90→104 (3m), 130→311 (6m), thêm episode 2017/2023 độc lập, accuracy KHÔNG
- * pha loãng (test 99%/100%). Số evidence = đầu ra scripts/verify-preset-evidence.ts;
- * monitor-presets tính lại mỗi cron.
+ * pha loãng (test 99%/100%). Số kiểm chứng KHÔNG nằm ở đây:
+ * src/lib/evidence.ts tính từ timeline mỗi lần build; monitor-presets chấm sức khỏe mỗi cron.
  *
  * CẬP NHẬT 2026-09-14 — sửa look-ahead FEDFUNDS (scripts/fetch.ts, xem chú thích
  * fetchFedFunds): nhãn FRED là ngày quan sát nhưng giá trị là trung bình cả tháng, chỉ
@@ -362,7 +351,7 @@ export interface Preset {
  * tuyển trên test đã khai thác); xem docs/presets.md "Sửa look-ahead FEDFUNDS".
  *
  * Số cụm ĐỘC LẬP (khối H phiên cố định, train/test) nằm ở preset-health.json
- * (trainClusters/testClusters, tính lại mỗi cron) — nhỏ hơn trainN/testN bên dưới 6–25
+ * (trainClusters/testClusters, tính lại mỗi cron) — nhỏ hơn số NGÀY báo mua 6–25
  * lần. n ngày chồng lấn cửa sổ tương lai nên mọi CI tính theo ngày đều hẹp giả.
  */
 export const PRESETS: Preset[] = [
@@ -373,15 +362,6 @@ export const PRESETS: Preset[] = [
     weights: { technical: 0.2, premium: 0, macro: 0, stats: 0.1, momentum: 0.3 },
     macroSub: { dxy: 0.1, yield10y: 0.3 },
     buyThreshold: 50,
-    evidence: {
-      trainFav: 80.8,
-      trainN: 104,
-      trainBaseline: 50.9,
-      testFav: 91.9,
-      testN: 62,
-      testBaseline: 59.3,
-      medianTestReturnPct: 3.9,
-    },
   },
   {
     id: "3m",
@@ -390,15 +370,6 @@ export const PRESETS: Preset[] = [
     weights: { technical: 0.1, premium: 0, macro: 0, stats: 0.2, momentum: 0.2 },
     macroSub: { dxy: 0.2, fed: 0.1, yield10y: 0.2 },
     buyThreshold: 40,
-    evidence: {
-      trainFav: 89.0,
-      trainN: 136,
-      trainBaseline: 54.4,
-      testFav: 99.1,
-      testN: 107,
-      testBaseline: 67.7,
-      medianTestReturnPct: 7.3,
-    },
   },
   {
     id: "6m",
@@ -407,15 +378,6 @@ export const PRESETS: Preset[] = [
     weights: { technical: 0.1, premium: 0, macro: 0, stats: 0.1, momentum: 0 },
     macroSub: { dxy: 0.2, fed: 0.2, yield10y: 0.4 },
     buyThreshold: 30,
-    evidence: {
-      trainFav: 65.5,
-      trainN: 322,
-      trainBaseline: 55.7,
-      testFav: 98.3,
-      testN: 293,
-      testBaseline: 77.3,
-      medianTestReturnPct: 13.4,
-    },
   },
 ];
 
@@ -517,6 +479,9 @@ export interface BottomAnalysis {
   tierEvidence?: TierEvidence;
   note: string;
 }
+
+/** Phần của bottom.json mà trang cần cho hôm nay; ba mảng lịch sử (0,5 MB) không gửi tới trình duyệt. */
+export type BottomNow = Pick<BottomAnalysis, "cycle" | "swing" | "calibration" | "tierEvidence">;
 
 /** Cấu hình một tầng đáy. weights: trọng số feature; binEdges: ranh giới bin của bottomScore (-100..+100). */
 export interface BottomTierConfig {

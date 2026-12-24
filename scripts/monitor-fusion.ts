@@ -16,6 +16,7 @@ import {
 } from "../src/lib/types";
 import { stats, calendarBlockBootstrapCi, countClusters, SPLIT_DATE, MIN_SIGNALS, type H } from "./study-lib";
 import { HIGH_CONFIDENCE_BIN } from "../src/lib/fusion";
+import { fusionEvidence } from "../src/lib/evidence";
 
 const DATA_DIR = join(process.cwd(), "public", "data");
 
@@ -96,6 +97,7 @@ function main() {
       `ortho train ${orthoTrainPt ?? "—"}pt | CI ${ci ? ci[0] + ".." + ci[1] + "%" : "—"} | ` +
       `cụm=${bTrainClusters}/${bTestClusters}`
   );
+  console.log("  số hiển thị:", JSON.stringify(fusionEvidence(tl.points)));
 }
 
 main();

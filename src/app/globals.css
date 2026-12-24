@@ -49,25 +49,234 @@ body {
 }
 
 .freshness-top {
-  font-size: 0.82rem;
-  color: var(--muted, #9aa4b2);
-  background: var(--card2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 12px;
-  margin-bottom: 10px;
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .freshness-top.warn {
   color: #ffd27a;
   background: #3a2c12;
-  border-color: #8a6a20;
+  border: 1px solid #8a6a20;
+  border-radius: 8px;
+  padding: 8px 12px;
 }
 
-.freshness-badge.warn {
+/* ── Câu trả lời đầu trang ── */
+.answer,
+.price-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+.answer-asof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card2);
+  border-radius: 12px 12px 0 0;
+  color: var(--gold);
+}
+.answer-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.answer-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.answer-cell + .answer-cell {
+  border-left: 1px solid var(--border);
+}
+.answer-cell:hover .answer-main {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.iconbtn:focus-visible,
+.answer-cell:focus-visible,
+.answer-more > summary:focus-visible,
+.price-more > summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.answer-q,
+.answer-sub {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.answer-main {
+  font-size: clamp(1.2rem, 6vw, 1.5rem);
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.answer-cell.buy .answer-main {
+  color: var(--buy);
+}
+.answer-cell.sell .answer-main {
+  color: var(--sell);
+}
+.answer.stale .answer-main {
+  color: var(--muted);
+}
+.answer-rows,
+.price-block dl {
+  margin: 0;
+  padding: 0 14px;
+}
+.answer-rows {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+.answer-rows > div,
+.price-block dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 5px 0;
+}
+.answer-rows dt,
+.price-block dt {
+  color: var(--muted);
+}
+.answer-rows dd,
+.price-block dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.answer-more,
+.price-more {
+  padding: 0 14px;
+}
+.answer-more > summary,
+.price-more > summary {
+  padding: 10px 0 12px;
+  color: var(--gold);
+  cursor: pointer;
+}
+.answer-more > p,
+.price-more > p {
+  margin: 0 0 12px;
+}
+
+/* ── Bảng giá gọn ── */
+.price-block {
+  padding-top: 10px;
+}
+.price-cap {
+  margin: 0;
+  padding: 0 14px 4px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.price-block dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.price-block select {
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 0.875rem;
+}
+.price-block a {
+  color: var(--gold);
+}
+.iconbtn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+.price-warn {
+  margin: 4px 14px 8px;
+  font-size: 0.875rem;
   color: #ffd27a;
-  background: #3a2c12;
-  border-color: #8a6a20;
+}
+
+/* ── Bảng kiểm chứng tín hiệu mua ── */
+.evidence {
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+.ev-wrap {
+  overflow-x: auto;
+}
+.evidence table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.evidence th,
+.evidence td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.evidence th:last-child,
+.evidence td:last-child {
+  padding-right: 0;
+}
+@media (max-width: 360px) {
+  .evidence th,
+  .evidence td {
+    padding-right: 4px;
+  }
+}
+.evidence thead th {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.evidence tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.evidence tbody span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.evidence tbody span.buy,
+.evidence b.buy,
+.asof-bar b.buy {
+  color: var(--buy);
+}
+.evidence > p {
+  margin: 12px 0 0;
+}
+.evidence .answer-more {
+  padding: 0;
+}
+.evidence ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+.evidence li {
+  margin-bottom: 6px;
 }
 
 .iconbtn {
@@ -102,7 +311,7 @@ body {
 }
 
 .banner.small {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 .verdict {
@@ -112,24 +321,6 @@ body {
   padding: 20px 16px;
   text-align: center;
   margin-bottom: 14px;
-}
-
-.verdict-label {
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.verdict.buy .verdict-label {
-  color: var(--buy);
-}
-
-.verdict.sell .verdict-label {
-  color: var(--sell);
-}
-
-.verdict.neutral .verdict-label {
-  color: var(--neutral);
 }
 
 .gauge {
@@ -168,57 +359,21 @@ body {
 .gauge-scale {
   display: flex;
   justify-content: space-between;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--muted);
   margin-top: 4px;
 }
 
-.verdict-score {
-  margin-top: 8px;
-  font-size: 1.05rem;
-}
-
 .customized {
   color: var(--gold);
-  font-size: 0.85rem;
-}
-
-.verdict-bt {
-  margin-top: 10px;
-  font-size: 0.92rem;
-  background: var(--card2);
-  border-radius: 8px;
-  padding: 8px 12px;
-  display: inline-block;
+  font-size: 0.875rem;
 }
 
 .freshness {
   margin-top: 10px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
-
-.prices {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-@media (min-width: 520px) {
-  .prices {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  }
-}
-
-/* ── answer chips ── */
-.answer-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.5rem 0; }
-.answer-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: 0.55rem 0.7rem; border-radius: 10px; border: 1px solid var(--card2); background: var(--card); color: inherit; text-align: left; cursor: pointer; }
-.answer-chip .q { font-size: 0.72rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.04em; }
-.answer-chip b { font-size: 1.05rem; }
-.answer-chip.buy { border-left: 3px solid var(--buy); }
-.answer-chip.sell { border-left: 3px solid var(--sell); }
-.answer-chip.neutral { border-left: 3px solid var(--muted); }
 
 .price-item {
   background: var(--card);
@@ -231,7 +386,7 @@ body {
 }
 
 .price-item span {
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -241,59 +396,8 @@ body {
 /* .price-item là flex-column nên chip con sẽ kéo hết bề rộng — bó lại vừa nội dung. */
 .price-item .chip {
   align-self: flex-start;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   padding: 1px 7px;
-}
-
-.ring-item.span2 {
-  grid-column: span 2;
-  min-width: 0;
-}
-
-.ring-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.ring-header label {
-  font-size: 0.76rem;
-  color: var(--muted);
-}
-
-.ring-header select {
-  background: var(--card2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-size: 0.8rem;
-}
-
-.ring-meta {
-  font-size: 0.76rem;
-  color: var(--muted);
-  margin-top: 2px;
-  word-break: break-word;
-}
-
-.ring-meta a {
-  color: var(--gold);
-  text-decoration: underline;
-}
-
-.ring-time {
-  font-size: 0.72rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.ring-stale {
-  font-size: 0.72rem;
-  color: var(--sell);
-  margin-top: 2px;
 }
 
 .card {
@@ -344,7 +448,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .guidance-reasons li::before {
@@ -360,7 +464,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .signals {
@@ -383,10 +487,20 @@ body {
   text-align: center;
   border-radius: 999px;
   padding: 2px 8px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+/* nút dạng chip: không có nền riêng thì trình duyệt vẽ nút trắng */
+button.chip {
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 36px;
+  color: var(--text);
+  background: var(--card2);
+  border: 1px solid var(--card2);
 }
 
 .chip.buy {
@@ -413,7 +527,7 @@ body {
 }
 
 .sig-expl {
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -422,7 +536,7 @@ body {
 }
 
 .small {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 td.buy {
@@ -444,7 +558,7 @@ td.neutral {
 .bt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 
 .bt-table th,
@@ -460,8 +574,16 @@ td.neutral {
   font-weight: 600;
 }
 
-.bt-table tr.hl td {
-  background: rgba(230, 184, 76, 0.07);
+@media (max-width: 520px) {
+  /* 5 cột phải lọt màn 320px: hẹp lề, cho chữ xuống dòng */
+  .bt-table th,
+  .bt-table td {
+    padding: 6px 4px;
+    white-space: normal;
+  }
+  .bt-table td:nth-child(2) {
+    white-space: nowrap;
+  }
 }
 
 .preset-row {
@@ -516,7 +638,7 @@ td.neutral {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 2px 6px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-family: inherit;
 }
 
@@ -647,7 +769,7 @@ td.neutral {
 .tm-edge {
   position: absolute;
   top: 6px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   background: rgba(21, 19, 15, 0.7);
@@ -667,7 +789,7 @@ td.neutral {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 .bdo-table th,
 .bdo-table td {
@@ -681,7 +803,7 @@ td.neutral {
 }
 @media (max-width: 480px) {
   .bdo-table {
-    font-size: 0.76rem;
+    font-size: 0.875rem;
   }
   .bdo-table th,
   .bdo-table td {
@@ -711,7 +833,7 @@ td.neutral {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 2px 6px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-family: inherit;
 }
 .bdo-dateband input[type="date"]:focus-visible {
@@ -734,7 +856,7 @@ td.neutral {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   margin: 8px 0;
 }
 .tm-results .r b.buy { color: var(--buy); }
@@ -783,7 +905,7 @@ td.neutral {
 
 .iconbtn.small-btn {
   padding: 4px 10px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 /* khung thời gian ngắn: mobile hiện "1T/3T", PC hiện đầy đủ */
@@ -837,7 +959,7 @@ td.neutral {
   gap: 12px;
   flex-wrap: wrap;
   margin: 10px 0;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
 }
 
 .tm-score b.buy {
@@ -852,19 +974,8 @@ td.neutral {
   color: var(--neutral);
 }
 
-.verdict-note {
-  margin: 10px auto 0;
-  max-width: 560px;
-  font-size: 0.84rem;
-  background: var(--card2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  text-align: left;
-}
-
 .tm-verdict {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -888,11 +999,11 @@ td.neutral {
 .bottom-gauge-fill.buy { background: var(--buy); }
 .bottom-gauge-fill.sell { background: var(--sell); }
 .bottom-gauge-fill.neutral { background: var(--neutral); }
-.bottom-gauge-drivers { font-size: 12px; padding-left: 16px; margin: 4px 0; }
+.bottom-gauge-drivers { font-size: 0.875rem; padding-left: 16px; margin: 4px 0; }
 
 .disclaimer {
   margin-top: 18px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--muted);
   text-align: center;
   border-top: 1px solid var(--border);
@@ -901,23 +1012,12 @@ td.neutral {
 
 .build-info {
   margin-top: 8px;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   color: var(--muted);
   opacity: 0.6;
 }
 
 /* ── Hero: dòng cô đọng zone · điểm · gần đáy dưới phần gợi ý ── */
-.guidance-meta {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-.guidance-meta b {
-  color: var(--text);
-}
-
 /* ── Accordion (details/summary) cho 6 phần phân tích ── */
 .acc {
   background: var(--card);
@@ -958,12 +1058,12 @@ td.neutral {
   color: var(--text);
 }
 .acc-sum-meta {
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .acc-chev {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   flex-shrink: 0;
   transition: transform 0.15s ease;
 }
@@ -1045,26 +1145,7 @@ main.wrap.asof-mode {
   gap: 8px;
 }
 
-/* ── FAB + bottom sheet thiết lập ── */
-.fab {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 18px;
-  border-radius: 999px;
-  border: none;
-  background: var(--gold);
-  color: #1a1407;
-  font-weight: 600;
-  font-size: 0.95rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-}
-
+/* ── bottom sheet thiết lập ── */
 .sheet-overlay {
   position: fixed;
   inset: 0;
@@ -1181,25 +1262,7 @@ main.wrap.asof-mode {
 /* Triển vọng card: màu chữ tăng/giảm + thanh "cơ hội tăng" nhỏ */
 .up { color: var(--buy); }
 .down { color: var(--sell); }
-.minibar {
-  display: inline-block;
-  width: 44px;
-  height: 7px;
-  margin-right: 6px;
-  background: var(--card2);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-  vertical-align: middle;
-}
-.minibar-fill {
-  display: block;
-  height: 100%;
-  background: var(--buy);
-}
-.minibar-fill.mid {
-  background: var(--neutral);
-}
+
 /* Khối ⓘ nhiều đoạn: khoảng cách gọn, dễ đọc */
 .banner p {
   margin: 0 0 6px;
@@ -1216,25 +1279,29 @@ main.wrap.asof-mode {
 }
 
 /* ── PriceChart ── */
+/* giữ đúng chỗ của biểu đồ khi dữ liệu lịch sử chưa tới, để phần dưới không nhảy */
+.pc-wait {
+  display: grid;
+  place-items: center;
+  min-height: 264px;
+}
+@media (max-width: 520px) {
+  .pc-wait { min-height: 285px; }
+}
+@media (max-width: 389px) {
+  .pc-wait { min-height: 313px; }
+}
+@media (max-width: 360px) {
+  .pc-wait { min-height: 334px; }
+}
 .pc-ranges {
   display: flex;
   gap: 0.4rem;
   align-items: center;
   margin-bottom: 0.4rem;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  flex-wrap: wrap;
 }
 .pc-legend { margin-left: auto; display: flex; gap: 0.5rem; align-items: center; flex: 0 0 auto; white-space: nowrap; }
-.pc-chip {
-  flex: 0 0 auto;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  background: var(--card2);
-  border: 1px solid var(--border);
-  font-size: 0.8rem;
-  white-space: nowrap;
-}
 .pc-toggle { flex: 0 0 auto; }
 
 /* chọn khoảng ngày tuỳ chỉnh (Custom) — cùng kiểu .tm-daterange */
@@ -1252,7 +1319,7 @@ main.wrap.asof-mode {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 2px 6px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-family: inherit;
 }
 

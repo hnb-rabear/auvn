@@ -4,6 +4,7 @@ import {
   lastDateWhere,
   assessDataQuality,
   dataQualityTransitions,
+  dataWarnings,
   countRevisions,
   type DataQuality,
 } from "./data-quality";
@@ -35,6 +36,31 @@ describe("assessDataQuality", () => {
   });
   it("đủ 7 key", () => {
     expect(Object.keys(dq).sort()).toEqual(["dxy", "fed", "ring", "sjc", "usdVnd", "xau", "yield10y"]);
+  });
+});
+
+describe("dataWarnings", () => {
+  const inputs = {
+    xau: { date: "2026-12-24", source: "yahoo:GC=F" },
+    dxy: { date: "2026-12-24", source: "cache" },
+    yield10y: { date: "2026-12-23", source: "cache" },
+    fed: { date: "2026-12-01", source: "cache" },
+    sjc: { date: "2026-12-24", source: "cafef" },
+    ring: { date: "2026-12-24", source: "history" },
+    usdVnd: { date: "2026-12-24", source: "vietcombank" },
+  };
+  it("tình huống thật 2026-12-24: nguồn Fed và nhẫn không phản hồi nhưng số đã lưu còn hạn ⇒ im lặng", () => {
+    expect(dataWarnings(assessDataQuality(inputs, "2026-12-24"))).toEqual([]);
+  });
+  it("quá hạn hoặc mất thì báo; SJC để `stale` lo", () => {
+    const dq = assessDataQuality(
+      { ...inputs, ring: { date: "2026-12-20", source: "history" }, dxy: { date: null, source: "none" }, sjc: { date: "2026-12-01", source: "history" } },
+      "2026-12-24"
+    );
+    expect(dataWarnings(dq)).toEqual([
+      "Chưa có dữ liệu chỉ số USD (DXY) — các tín hiệu cần số này tạm bỏ qua.",
+      "Dữ liệu giá nhẫn đã cũ 4 ngày (mốc 20/12/2026).",
+    ]);
   });
 });
 

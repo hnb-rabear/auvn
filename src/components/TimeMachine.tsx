@@ -11,7 +11,7 @@ import {
   type Zone,
 } from "@/lib/types";
 import { consensusLabel } from "@/lib/consensus";
-import { HIGH_CONF_3M_EVIDENCE } from "@/lib/fusion";
+import type { FusionEvidence } from "@/lib/evidence";
 import { BOTTOM_TIER_LABEL, TIER_CLASS, type BottomTier } from "@/lib/bottom-tier";
 import ActionGuidance from "./ActionGuidance";
 import { centerWindow } from "@/lib/brush";
@@ -53,6 +53,7 @@ export default function TimeMachine({
   preset,
   consensusMode,
   fusionDegraded,
+  fusionEv,
 }: {
   timeline: Timeline;
   /** giá VN — vẽ đường SJC quy đổi $ khi bật toggle trong ⚙ */
@@ -64,6 +65,7 @@ export default function TimeMachine({
   consensusMode: boolean;
   /** monitor báo tầng độ-tin-cao đang thoái hóa ⇒ ẩn tag "đã kiểm chứng" mọi nơi */
   fusionDegraded: boolean;
+  fusionEv: FusionEvidence;
 }) {
   const points = timeline.points;
   const [idx, setIdx] = useState(Math.max(0, points.length - 1));
@@ -362,13 +364,13 @@ export default function TimeMachine({
       {highConfDay && (
         <div className="muted small">
           ✓ MUA độ tin cao (3 tháng): composite báo MUA VÀ giá ở vùng đáy (RSI quá bán + vĩ mô đảo
-          chiều). Lịch sử đúng {HIGH_CONF_3M_EVIDENCE.trainFav}% (2009–2018) /{" "}
-          {HIGH_CONF_3M_EVIDENCE.testFav}% (2019–2026), {HIGH_CONF_3M_EVIDENCE.trainClusters}/
-          {HIGH_CONF_3M_EVIDENCE.testClusters} đợt độc lập; toàn giai đoạn {HIGH_CONF_3M_EVIDENCE.fullFav}%
-          {HIGH_CONF_3M_EVIDENCE.fullCi
-            ? ` (CI ${HIGH_CONF_3M_EVIDENCE.fullCi[0]}–${HIGH_CONF_3M_EVIDENCE.fullCi[1]}%)`
+          chiều). Lịch sử đúng {fmtNum(fusionEv.trainFav)}% (2009–2018) /{" "}
+          {fmtNum(fusionEv.testFav)}% (2019–nay), {fusionEv.trainClusters}/
+          {fusionEv.testClusters} đợt độc lập; toàn giai đoạn {fmtNum(fusionEv.fullFav)}%
+          {fusionEv.fullCi
+            ? ` (CI ${fmtNum(fusionEv.fullCi[0])}–${fmtNum(fusionEv.fullCi[1])}%)`
             : ""}
-          . Con số 100%
+          . Tỉ lệ gần 100%
           là lạc quan do tín hiệu bắn chùm — bằng chứng vững là giai đoạn 2009–2018.
         </div>
       )}
@@ -449,7 +451,7 @@ export default function TimeMachine({
           <p className="muted small">
             Ở chế độ lịch sử: chỉ tín hiệu thế giới (điểm mua + nhóm điểm đáy past-only);
             chênh lệch VN không tham gia backtest. Tín hiệu cho hôm nay xem ở
-            <b> Gợi ý hành động</b> đầu trang.
+            <b> Nên làm gì</b> đầu trang.
           </p>
         </div>
       </details>

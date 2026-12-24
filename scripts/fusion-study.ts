@@ -283,7 +283,7 @@ function verifyB() {
     }
 
     // (3) TOÀN GIAI ĐOẠN (gộp train+test, chọn theo NGÀY) + CI block-bootstrap (block=H/3).
-    //     Khớp HIGH_CONF_3M_EVIDENCE.full* cho preset 3m (h=63). Thay lưới-thưa i%STEP cũ
+    //     Khớp fusionEvidence().full* (src/lib/evidence.ts) cho preset 3m (h=63). Thay lưới-thưa i%STEP cũ
     //     vốn trôi theo canh-pha khi cron đổi độ dài đầu chuỗi timeline; block-bootstrap
     //     đã xử lý autocorrelation thay cho việc decimate để decorrelate.
     const Bfull = pts.filter((p) => comp(p) && bot(p));

@@ -8,14 +8,18 @@ import BottomGauges from "./BottomGauges";
 import BearDcaCard from "./BearDcaCard";
 import BearDownsideCard from "./BearDownsideCard";
 import type { BdoHealth } from "@/lib/bear-downside-view";
-import ActionGuidance, { LEVEL_TAG } from "./ActionGuidance";
+import { LEVEL_TAG } from "./ActionGuidance";
+import AnswerCard, { type AnswerRow } from "./AnswerCard";
+import EvidenceTable from "./EvidenceTable";
+import PriceBlock from "./PriceBlock";
 import SettingsSheet from "./SettingsSheet";
-import { fabLabel, zoneClass, SETTINGS_KEY, type Settings, DEFAULT_SETTINGS, parseSettings } from "@/lib/settings";
-import { ringBrand, ringQuoteAt, type RingGoldDay } from "@/lib/ring-gold";
+import { dcaChiThisMonth, fabLabel, zoneClass, SETTINGS_KEY, type Settings, DEFAULT_SETTINGS, parseSettings } from "@/lib/settings";
+import { ringQuoteAt, type RingGoldDay } from "@/lib/ring-gold";
 import { buyCount, buyNames, consensusLabel, consensusZone, presetSignals } from "@/lib/consensus";
-import { deriveGuidance } from "@/lib/guidance";
-import { highConfidenceBuy3m, HIGH_CONF_3M_EVIDENCE } from "@/lib/fusion";
-import { timeAgo, isGoldMarketClosed } from "@/lib/freshness";
+import { deriveGuidance, isPremiumHigh } from "@/lib/guidance";
+import { highConfidenceBuy3m } from "@/lib/fusion";
+import type { Evidence } from "@/lib/evidence";
+import { isGoldMarketClosed, timeAgo, vnStamp } from "@/lib/freshness";
 import { formatBuildInfo } from "@/lib/version";
 import { createAsOfEngine, verdictFor, DCA_PHASE_LABEL } from "@/lib/as-of";
 import { qtyForPhase, isCrashDisplayMode } from "@/lib/bear-dca";
@@ -29,14 +33,12 @@ import {
   BOTTOM_CONFIG,
   DEFAULT_WEIGHTS,
   PRESETS,
-  type AccumulationAnalysis,
-  type AccumulationHealth,
   type BearDcaAnalysis,
   type BearDcaHealth,
   type BearDownsideAnalysis,
   type Analysis,
   type Backtest,
-  type BottomAnalysis,
+  type BottomNow,
   type FusionHealthFile,
   type CriterionKey,
   type CriterionResult,
@@ -46,48 +48,18 @@ import {
   type Zone,
 } from "@/lib/types";
 
+const NO_POINTS: Timeline["points"] = [];
+
 const fmtMoney = (v: number | null) =>
   v === null ? "—" : (v / 1_000_000).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " tr";
 const fmtNum = (v: number | null, d = 1) =>
   v === null ? "—" : v.toLocaleString("vi-VN", { maximumFractionDigits: d });
+const fmtSigned = (v: number | null) => (v !== null && v > 0 ? "+" : "") + fmtNum(v);
 /** "YYYY-MM-DD" → "DD/MM"; trả nguyên chuỗi nếu không đúng dạng */
 const fmtDayMonth = (iso: string | null | undefined) => {
   const p = iso?.split("-");
   return p && p.length === 3 ? `${p[2]}/${p[1]}` : (iso ?? "—");
 };
-
-/**
- * Nhãn bắt buộc cạnh MỌI % evidence: các số đó đo trên XAU/USD (giá thế giới, không
- * spread, không phí) — người mua SJC nhận ít hơn. Dùng số VN đo thật thay vì nói suông
- * (VN_ROUND_TRIP, `npx tsx scripts/vn-net-return.ts`).
- */
-/**
- * Cảnh báo selection bias — đo được, không phải phòng thủ chung chung.
- * scripts/preset-walkforward-study.ts: tuyển chọn trung thực (chỉ dùng dữ liệu trước năm
- * đang chấm) cho +11,3 / −7,0 / −8,0pt ở 1m/3m/6m, so với +26,2 / +33,8 / +18,1pt của
- * cấu hình đang ship. Người đọc thấy con số to phải biết nó lạc quan tới mức nào.
- */
-const selectionNote = (
-  <i className="muted">
-    {" "}Lưu ý: cấu hình này được chọn sau khi đã nhìn toàn bộ lịch sử, nên % trên là{" "}
-    <b>ước lượng lạc quan</b>. Khi thử chọn cấu hình chỉ bằng dữ liệu quá khứ rồi áp cho năm
-    kế tiếp, chỉ preset <b>1 tháng</b> còn lợi thế thật (+11pt); preset <b>3 và 6 tháng ra ÂM</b>{" "}
-    (−7 / −8pt) và thua cả cấu hình chọn ngẫu nhiên ⇒ đọc % của hai preset đó như{" "}
-    <b>mô tả quá khứ</b>, không phải tỉ lệ đúng kỳ vọng.
-  </i>
-);
-
-const grossNote = (
-  <i className="muted">
-    Các % trên đo bằng giá XAU/USD thế giới — <b>chưa trừ spread</b> mua-bán của SJC.
-    Đo thật trên giá SJC niêm yết ({VN_ROUND_TRIP.days} ngày, {VN_ROUND_TRIP.measuredFrom}→
-    {VN_ROUND_TRIP.measuredThrough}): spread trung vị {fmtNum(VN_ROUND_TRIP.spreadMedianPct, 2)}%, một
-    vòng mua-bán 30 ngày lãi ròng trung vị <b>+{fmtNum(VN_ROUND_TRIP.net30MedianPct, 2)}%</b> so với
-    +{fmtNum(VN_ROUND_TRIP.gross30MedianPct, 2)}% nếu bỏ qua spread ({VN_ROUND_TRIP.net30PositivePct}%
-    số lần dương). Giai đoạn VN còn ngắn và toàn bull ⇒ số mô tả, chưa đủ dữ liệu kiểm chứng
-    2 giai đoạn.
-  </i>
-);
 
 function scoreChip(score: number) {
   const cls = score > 0 ? "chip buy" : score < 0 ? "chip sell" : "chip neutral";
@@ -113,12 +85,10 @@ function saveSettings(s: Settings) {
 export default function Dashboard({
   analysis,
   backtest,
-  timeline,
   health,
   bottom,
   fusionHealth,
-  accumulation,
-  accumulationHealth,
+  evidence,
   bearDca,
   bearDcaHealth,
   bearDownside,
@@ -128,12 +98,11 @@ export default function Dashboard({
 }: {
   analysis: Analysis;
   backtest: Backtest;
-  timeline: Timeline;
   health: PresetHealthFile;
-  bottom: BottomAnalysis;
+  bottom: BottomNow;
   fusionHealth: FusionHealthFile;
-  accumulation: AccumulationAnalysis;
-  accumulationHealth: AccumulationHealth;
+  /** số kiểm chứng tính từ timeline lúc build — src/lib/evidence.ts */
+  evidence: Evidence;
   bearDca: BearDcaAnalysis;
   bearDcaHealth: BearDcaHealth;
   bearDownside: BearDownsideAnalysis;
@@ -161,13 +130,46 @@ export default function Dashboard({
     }
   }, []);
 
+  // Lịch sử từng ngày (3 MB) tải sau màn hình đầu: câu trả lời và giá đã nằm sẵn trong trang.
+  const [timeline, setTimeline] = useState<Timeline | null>(null);
+  const [historyState, setHistoryState] = useState<"loading" | "failed" | "retrying">("loading");
+  const loadTimeline = () => {
+    // "no-cache" = hỏi lại máy chủ, không đổi thì dùng bản đã có. Đường dẫn tương đối vì trang nằm trong /<repo>/.
+    // Safari 15 trở về trước không có AbortSignal.timeout: bỏ giới hạn giờ còn hơn sập cả trang.
+    fetch("data/timeline.json", { cache: "no-cache", signal: AbortSignal.timeout?.(60_000) })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((t: Timeline) => {
+        if (!t.points?.length) throw new Error("timeline rỗng");
+        setTimeline(t);
+      })
+      .catch(() => setHistoryState("failed"));
+  };
+  useEffect(loadTimeline, []);
+  const points = timeline?.points ?? NO_POINTS;
+  // Hai mục nặng nhất chỉ dựng khi mở lần đầu, rồi giữ nguyên để không mất ngày đang xem.
+  const [opened, setOpened] = useState({ outlook: false, time: false });
+  useEffect(() => {
+    // mục được bấm mở trước khi React kịp gắn vào trang thì onToggle đã lỡ
+    const isOpen = (id: string) => document.querySelector(`#${id}[open]`) !== null;
+    setOpened((o) => ({ outlook: o.outlook || isOpen("khoi-trienvong"), time: o.time || isOpen("khoi-thoigian") }));
+  }, []);
+  const markOpened = (k: keyof typeof opened) => (e: { currentTarget: HTMLDetailsElement }) => {
+    if (e.currentTarget.open) setOpened((o) => (o[k] ? o : { ...o, [k]: true }));
+  };
+
   const [nowMs, setNowMs] = useState(() => Date.parse(analysis.generatedAt));
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
     setNowMs(Date.now());
-    const id = setInterval(() => setNowMs(Date.now()), 1000);
-    return () => clearInterval(id);
+    // Mọi chỗ dùng giờ chỉ đọc tới phút; nhịp 1 giây từng vẽ lại cả trang mỗi giây.
+    const tick = () => setNowMs(Date.now());
+    const id = setInterval(tick, 30_000);
+    document.addEventListener("visibilitychange", tick); // mở lại máy: cập nhật ngay
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, []);
 
   const customized = useMemo(
@@ -222,22 +224,17 @@ export default function Dashboard({
         ? "TRUNG LẬP (GIÓ NGƯỢC)"
         : ZONE_LABELS[zone];
 
-  const currentBuckets = backtest.buckets.filter(
-    (b) => b.zone === zone && b.count > 0
-  );
-  const bt63 = currentBuckets.find((b) => b.horizonDays === 63);
-
   // Gợi ý hành động: kết hợp điểm mua (zone) + săn đáy + chênh lệch VN. Chỉ đọc.
   const cycleVerified = !BOTTOM_CONFIG.cycle.provisional && bottom.cycle.n >= 10;
-  const swingVerified = !BOTTOM_CONFIG.swing.provisional && bottom.swing.n >= 10;
   // Tầng "độ tin cao" 3m: bồi evidence khi composite-buy ∧ vùng đáy (cycleBin==3,
   // điểm đáy hiện tại — KHÁC với prob≥60 của guidance "strong") + verified + monitor
   // không báo thoái hóa. Đồng hành với verdict, không phải tập con chặt của "strong".
   const fusionDegraded = fusionHealth.item.status === "degraded";
+  const fusionEv = evidence.fusion;
   // Engine as-of của cả trang — cùng nguồn với TimeMachine (task 4 nối ra các khối)
   const engine = useMemo(
-    () => createAsOfEngine(timeline.points, { preset, weights, consensusMode, fusionDegraded }),
-    [timeline.points, preset, weights, consensusMode, fusionDegraded]
+    () => createAsOfEngine(points, { preset, weights, consensusMode, fusionDegraded }),
+    [points, preset, weights, consensusMode, fusionDegraded]
   );
   const [selIdx, setSelIdx] = useState<number | null>(null);
   // As-of của cả trang: chọn 1 ngày trên PriceChart ⇒ mọi khối lật sang ngày đó (task 4).
@@ -254,7 +251,6 @@ export default function Dashboard({
     selectedDate,
     isTimeMachine
   );
-  const brandLabel = settings.ringBrand === "btmh" ? "BTMH" : "BTMC";
   const quoteDate = selectedQuote
     ? new Date(Date.parse(selectedQuote.fetchedAt) + 7 * 3600_000)
         .toISOString()
@@ -315,18 +311,6 @@ export default function Dashboard({
     });
   }, [zone, composite, cycleTier, swingTier, bottomCrashMode, cycleVerified, analysis, consensusMode, consensusK, isSellZone, presetSigs]);
 
-  // nhãn cô đọng ở hero — cùng bậc tầng chu kỳ với gauge + gợi ý
-  const nearBottomLabel = cycleVerified ? BOTTOM_TIER_LABEL[cycleTier].toLowerCase() : "chưa đủ dữ liệu";
-
-  const heroMeta = (
-    <>
-      <b>{verdictLabel}</b>{highConf && <b> · đã kiểm chứng (3 tháng)</b>} · {consensusMode ? "radar" : "điểm"}{" "}
-      <b>{composite > 0 ? `+${fmtNum(composite)}` : fmtNum(composite)}</b>
-      {preset && ` · preset ${preset.label} (ngưỡng mua +${preset.buyThreshold})`}
-      {customized && " · trọng số tùy chỉnh"} · khả năng gần đáy {nearBottomLabel}
-    </>
-  );
-
   const setWeight = (k: CriterionKey, v: number) => {
     const s: Settings = { ...settings, weights: { ...weights, [k]: v }, presetId: null };
     setSettings(s);
@@ -345,7 +329,6 @@ export default function Dashboard({
   const clock = new Date(nowMs).toLocaleString("vi-VN", {
     hour: "2-digit",
     minute: "2-digit",
-    second: "2-digit",
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -358,14 +341,7 @@ export default function Dashboard({
   const vnDateLabel = fmtDayMonth(analysis.dataDate);
 
   // dòng tóm tắt; fallback về generatedAt nếu thiếu sourceTimes (file data cũ)
-  const freshnessFallback = new Date(analysis.generatedAt).toLocaleString("vi-VN", {
-    hour: "2-digit",
-    minute: "2-digit",
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: "Asia/Ho_Chi_Minh",
-  });
+  const freshnessFallback = vnStamp(analysis.generatedAt);
 
   // badge góc trên: cả trang được build lúc nào — cron chạy mỗi giờ nên >24h là
   // dấu hiệu deploy đang kẹt (vd. build lỗi), không chỉ riêng giá vàng VN cũ.
@@ -373,10 +349,68 @@ export default function Dashboard({
   const isSiteStale =
     mounted && nowMs - Date.parse(analysis.generatedAt) > 24 * 3_600_000;
 
-  // ── 2 chip trả lời tức thì (task 5) — Mua? dùng guidance hiện có, Gom? dùng Bear DCA ──
+  // ── Câu trả lời đầu trang: live và as-of đi cùng một đường, chỉ khác nguồn số ──
   const liveMult = qtyForPhase(bearDca.phase, bearDca.ddFromAth, bearDca.pricePct2y);
-  const chipGuidance = asOf ? asOf.guidance : guidance;
-  const chipDca = asOf ? asOf.dca : { phase: bearDca.phase, mult: liveMult };
+  const shownGuidance = asOf ? asOf.guidance : guidance;
+  const shownDca = asOf ? asOf.dca : { phase: bearDca.phase, mult: liveMult };
+  const shownComposite = asOf ? asOf.composite : composite;
+  const monthChi = dcaChiThisMonth(settings.dcaBaseChi, shownDca.mult);
+  // Giá niêm yết theo lượng = 10 chỉ
+  const monthCost = selectedQuote ? (selectedQuote.sell / 10) * monthChi : null;
+  const shownPremium = asOf ? (asOfVn?.premiumPct ?? null) : analysis.prices.premiumPct;
+  const premiumHigh = isPremiumHigh(analysis.prices.premiumPct, analysis.premiumPercentiles?.p80 ?? null);
+  const bottomKnown = asOf ? asOf.cycleProb !== null && asOf.cycleN >= 10 : cycleVerified;
+  const crashing = asOf ? asOf.crashDay : bottomCrashMode;
+  const answerRows: AnswerRow[] = [
+    consensusMode
+      ? { label: "Tín hiệu mua 1, 3, 6 tháng", value: `${asOf ? asOf.kDay : consensusK}/3 báo mua` }
+      : preset
+        ? { label: `Điểm ${preset.label.toLowerCase()}`, value: `${fmtSigned(shownComposite)}, cần +${preset.buyThreshold}` }
+        : { label: "Điểm theo trọng số của bạn", value: `${fmtSigned(shownComposite)}, chưa kiểm chứng` },
+    {
+      label: "Khả năng gần đáy",
+      value: bottomKnown
+        ? BOTTOM_TIER_LABEL[asOf ? asOf.cycleTier : cycleTier].toLowerCase() + (crashing ? ", giá đang sụp nhanh" : "")
+        : "chưa đủ dữ liệu",
+    },
+    {
+      label: "SJC so với thế giới",
+      value:
+        shownPremium === null
+          ? "chưa có dữ liệu"
+          : `${shownPremium < 0 ? "rẻ" : "đắt"} hơn ${fmtNum(Math.abs(shownPremium))}%` +
+            (!asOf && premiumHigh ? ", nhiều hơn thường lệ" : ""),
+    },
+  ];
+  // Một vùng role="status" giữ nguyên, chỉ đổi chữ, để trình đọc màn hình nghe được lúc lỗi; nút
+  // "Thử lại" không bị gỡ khi bấm, để người dùng bàn phím không mất chỗ.
+  const historyWait = (
+    <p className="muted">
+      <span role="status">
+        {historyState === "failed" ? "Không tải được dữ liệu lịch sử." : "Đang tải dữ liệu lịch sử…"}
+      </span>{" "}
+      {historyState !== "loading" && (
+        <button
+          className="iconbtn small-btn"
+          aria-disabled={historyState === "retrying"}
+          onClick={() => {
+            if (historyState !== "failed") return;
+            setHistoryState("retrying");
+            loadTimeline();
+          }}
+        >
+          Thử lại
+        </button>
+      )}
+    </p>
+  );
+  // Trang và lịch sử là hai file, nên khi mất mạng bản lưu của chúng có thể lệch ngày nhau.
+  const historyEnd = points.at(-1)?.date;
+  const historyOld = historyEnd !== undefined && historyEnd < analysis.dataDate && (
+    <p className="price-warn">
+      Phần này mới có số liệu tới ngày {fmtDateVn(historyEnd)}, cũ hơn giá đầu trang.
+    </p>
+  );
   const openBlock = (id: string) => {
     const el = document.getElementById(id) as HTMLDetailsElement | null;
     if (el) {
@@ -391,15 +425,16 @@ export default function Dashboard({
         <h1>
           Vùng<span className="gold">Vàng</span>
         </h1>
+        <button className="iconbtn" onClick={() => setSheetOpen(true)} aria-label={`Thiết lập, đang xem: ${fabLabel(preset, customized)}`}>
+          ⚙ {fabLabel(preset, customized)}
+        </button>
       </header>
 
-      {mounted && (
-        <div className={`freshness-top${isSiteStale ? " warn" : ""}`}>
-          {isSiteStale ? "⚠ " : "🕒 "}Cập nhật: {freshnessFallback}
-          {overallAge ? ` (${overallAge})` : ""}
-          {vnGoldAge ? ` · Giá vàng VN: ${vnGoldAge}` : ""}
-        </div>
-      )}
+      <p className={`freshness-top${isSiteStale ? " warn" : ""}`}>
+        {isSiteStale && "⚠ "}Cập nhật {freshnessFallback}
+        {overallAge ? ` (${overallAge})` : ""}
+        {isSiteStale && ". Kết luận bên dưới chưa tính giá mới."}
+      </p>
 
       {analysis.stale && (
         <div className="banner warn">
@@ -425,161 +460,63 @@ export default function Dashboard({
         </div>
       )}
 
-      {/* ── GIÁ: 4 ô chính, mở sẵn ── */}
-      <section className={`prices ${asOf ? "asof" : ""}`}>
-        {asOf ? (
-          <div className="price-item">
-            <span>SJC bán (ngày xem)</span>
-            <b>{asOfVn?.sjcSell != null ? fmtMoney(asOfVn.sjcSell) : "—"}</b>
-          </div>
-        ) : (
-          <div className="price-item">
-            <span>SJC mua / bán</span>
-            <b>
-              {fmtMoney(analysis.prices.sjcBuy)} / {fmtMoney(analysis.prices.sjcSell)}
-            </b>
-            {spread && (
-              <span
-                className={spread.wide ? "chip sell" : "chip neutral"}
-                title={
-                  spread.wide
-                    ? `Chênh mua–bán ${fmtNum(spread.pct, 2)}% ≥ vạch p90 lịch sử ${VN_ROUND_TRIP.spreadP90Pct}% (${VN_ROUND_TRIP.days} ngày). Mua lúc này mất thêm khi bán lại — cân nhắc chờ spread hẹp lại.`
-                    : `Chênh mua–bán ${fmtNum(spread.pct, 2)}% (trung vị lịch sử ${fmtNum(VN_ROUND_TRIP.spreadMedianPct, 2)}%).`
-                }
-              >
-                spread {fmtNum(spread.pct, 2)}%{spread.wide ? " · GIÃN RỘNG" : ""}
-              </span>
-            )}
-          </div>
-        )}
-
-        <div className="price-item ring-item span2">
-          <div className="ring-header">
-            <label htmlFor="ring-brand">Nhẫn trơn 9999</label>
-            <select
-              id="ring-brand"
-              value={settings.ringBrand}
-              onChange={(e) => {
-                const next = { ...settings, ringBrand: ringBrand(e.target.value) };
-                setSettings(next);
-                saveSettings(next);
-              }}
-            >
-              <option value="btmc">BTMC</option>
-              <option value="btmh">BTMH</option>
-            </select>
-          </div>
-          <span>{asOf ? "Bán (ngày xem)" : "Mua / bán"}</span>
-          {selectedQuote ? (
-            <>
-              <b>
-                {asOf
-                  ? `${fmtMoney(selectedQuote.sell)} VND/lượng`
-                  : `${fmtMoney(selectedQuote.buy)} / ${fmtMoney(selectedQuote.sell)} VND/lượng`}
-              </b>
-              <div className="ring-meta">
-                <span className="ring-product">{selectedQuote.product}</span>
-                {" · "}
-                <a
-                  href={selectedQuote.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ring-source"
-                >
-                  Nguồn {brandLabel}
-                </a>
-              </div>
-              <div className="ring-time">
-                {selectedQuote.publishedAt ? (
-                  <span>
-                    Cập nhật:{" "}
-                    {new Date(selectedQuote.publishedAt).toLocaleString("vi-VN", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      day: "2-digit",
-                      month: "2-digit",
-                      year: "numeric",
-                      timeZone: "Asia/Ho_Chi_Minh",
-                    })}
-                  </span>
-                ) : (
-                  <span>
-                    Không rõ thời điểm nguồn cập nhật; lấy lúc{" "}
-                    {new Date(selectedQuote.fetchedAt).toLocaleString("vi-VN", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      day: "2-digit",
-                      month: "2-digit",
-                      year: "numeric",
-                      timeZone: "Asia/Ho_Chi_Minh",
-                    })}
-                  </span>
-                )}
-              </div>
-              {isStale && (
-                <div className="ring-stale">
-                  Giá ngày {fmtDateVn(quoteDate)} — chưa có giá mới
-                </div>
-              )}
-            </>
-          ) : (
-            <b>Chưa có dữ liệu {brandLabel}</b>
-          )}
-        </div>
-
-        {asOf ? (
-          <div className="price-item">
-            <span>XAU/USD</span>
-            <b>${fmtNum(asOf.point.price, 0)}</b>
-          </div>
-        ) : (
-          <div className="price-item">
-            <span>Thế giới quy đổi (đóng cửa phiên trước)</span>
-            <b>{fmtMoney(analysis.prices.worldVndPerLuong)}/lượng</b>
-          </div>
-        )}
-
-        {asOf ? (
-          <div className="price-item">
-            <span>Chênh VN−TG</span>
-            <b>{asOfVn?.premiumPct != null ? `${fmtNum(asOfVn.premiumPct)}%` : "chưa có dữ liệu VN"}</b>
-          </div>
-        ) : (
-          <div className="price-item">
-            <span>Chênh VN−TG</span>
-            <b>
-              {fmtNum(analysis.prices.premiumPct)}% ({fmtMoney(analysis.prices.premiumVnd)})
-            </b>
-          </div>
-        )}
-      </section>
-
-      {/* ── 2 CHIP TRẢ LỜI TỨC THÌ ── */}
-      <section className="answer-chips">
-        <button className={`answer-chip ${chipGuidance.tone}`} onClick={() => openBlock("khoi-mua")}>
-          <span className="q">Mua?</span>
-          <b>{LEVEL_TAG[chipGuidance.level]}</b>
-          <span className="small">{chipGuidance.when}</span>
-        </button>
-        <button
-          className={`answer-chip ${chipDca.mult >= 1 ? "buy" : chipDca.mult >= 0.75 ? "neutral" : "sell"}`}
-          onClick={() => openBlock("khoi-gom")}
-        >
-          <span className="q">Gom?</span>
-          <b>×{chipDca.mult}</b>
-          <span className="small">{DCA_PHASE_LABEL[chipDca.phase]}</span>
-        </button>
-      </section>
-
-      {/* ── FAB + bottom sheet: preset + trọng số gom 1 chỗ ── */}
-      <button
-        className="fab"
-        onClick={() => setSheetOpen(true)}
-        aria-label="Mở thiết lập preset và trọng số"
-        hidden={sheetOpen}
+      <AnswerCard
+        asOfDate={asOf ? fmtAsOfDate(asOf.point.date) : null}
+        onBackToToday={() => setSelIdx(null)}
+        guidance={shownGuidance}
+        verdictNote={(asOf ? asOf.highConf : highConf) ? "có kiểm chứng riêng ở kỳ 3 tháng" : undefined}
+        monthLabel={asOf ? "Mua đều tháng đó" : "Mua đều tháng này"}
+        monthAmount={`≈${fmtNum(monthChi, 2)} chỉ`}
+        monthNote={
+          `${shownDca.mult === 1 ? "như mọi tháng" : `×${fmtNum(shownDca.mult, 2)} mức thường`}` +
+          (monthCost !== null ? `, khoảng ${fmtMoney(Math.round(monthCost / 100_000) * 100_000)} theo giá nhẫn` : "")
+        }
+        monthTone={shownDca.mult >= 1 ? "buy" : shownDca.mult >= 0.75 ? "neutral" : "sell"}
+        rows={answerRows}
+        stale={!asOf && (isSiteStale || analysis.stale)}
+        onOpenSignals={() => openBlock("khoi-mua")}
+        onOpenMonthly={() => openBlock("khoi-gom")}
       >
-        ⚙ {fabLabel(preset, customized)}
-      </button>
+        {(shownGuidance.tone === "buy" ? shownDca.mult < 1 : shownDca.mult > 1) && (
+          <p>
+            Hai ô có thể ngược nhau: ô trái nhìn 1 đến 6 tháng tới, ô phải giữ giá vốn cho người mua đều nhiều năm.
+          </p>
+        )}
+        {asOf && <p>Với ngày đã qua, lời khuyên này chưa tính chênh lệch SJC với thế giới.</p>}
+        {shownGuidance.tone !== "buy" && (
+          <p>
+            Nếu bạn cần <b>bán</b> trong khoảng 1 tháng: đo 15 năm giá thế giới cho thấy bán gần cuối hạn hoặc lúc
+            giá bứt mạnh được giá hơn bán ngay.
+            {!asOf && premiumHigh && " SJC đang đắt hơn thế giới nhiều hơn thường lệ, nhưng chênh cao để bán chưa đủ dữ liệu kiểm chứng."}
+          </p>
+        )}
+      </AnswerCard>
+
+      <PriceBlock
+        asOfDate={asOf ? fmtAsOfDate(asOf.point.date) : null}
+        sjcBuy={asOf ? null : analysis.prices.sjcBuy}
+        sjcSell={asOf ? (asOfVn?.sjcSell ?? null) : analysis.prices.sjcSell}
+        spread={!asOf && spread ? { ...spread, medianPct: VN_ROUND_TRIP.spreadMedianPct } : null}
+        brand={settings.ringBrand}
+        onBrandChange={(b) => {
+          const next = { ...settings, ringBrand: b };
+          setSettings(next);
+          saveSettings(next);
+        }}
+        quote={selectedQuote}
+        ringStaleDate={isStale && quoteDate ? fmtDateVn(quoteDate) : null}
+        worldLabel={asOf ? "Thế giới, một ounce" : "Thế giới quy đổi"}
+        worldValue={
+          asOf
+            ? `$${fmtNum(asOf.point.price, 0)}`
+            : analysis.prices.worldVndPerLuong === null
+              ? "—"
+              : fmtNum(analysis.prices.worldVndPerLuong / 1_000_000, 2)
+        }
+        premiumVnd={asOf ? null : analysis.prices.premiumVnd}
+      />
+
+      {/* ── Bottom sheet: preset + trọng số gom 1 chỗ ── */}
       <SettingsSheet
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
@@ -588,6 +525,7 @@ export default function Dashboard({
         preset={preset}
         customized={customized}
         health={health}
+        evidence={evidence}
         composite={composite}
         zone={zone}
         verdictLabel={verdictLabel}
@@ -595,15 +533,20 @@ export default function Dashboard({
         setWeight={setWeight}
       />
 
-      {/* ── CHART CHÍNH — chạm chọn ngày (task 3: mới chỉ crosshair, task 4 nối as-of) ── */}
-      <PriceChart
-        points={timeline.points}
-        vnRows={vnRows}
-        selectedIdx={selIdx}
-        onSelect={setSelIdx}
-        buyDots={engine.signalIdxs}
-        bottomDots={engine.bottomStarts}
-      />
+      {/* ── CHART CHÍNH — chạm một ngày thì cả trang lật sang ngày đó ── */}
+      {historyOld}
+      {timeline ? (
+        <PriceChart
+          points={points}
+          vnRows={vnRows}
+          selectedIdx={selIdx}
+          onSelect={setSelIdx}
+          buyDots={engine.signalIdxs}
+          bottomDots={engine.bottomStarts}
+        />
+      ) : (
+        <section className="card pc-wait">{historyWait}</section>
+      )}
 
       {/* ── AS-OF BAR: hiện khi đang xem 1 ngày quá khứ trên chart (task 4) ── */}
       {asOf && (
@@ -612,7 +555,7 @@ export default function Dashboard({
             ← Hôm nay
           </button>
           <b>{fmtAsOfDate(asOf.point.date)}</b>
-          <span className="muted small">XAU ${fmtNum(asOf.point.price, 0)}</span>
+          <b className={asOf.guidance.tone}>{LEVEL_TAG[asOf.guidance.level]}</b>
           <span className="asof-rets">
             {(["21", "63", "126"] as const).map((h) => {
               const ret = asOf!.point.returns[h];
@@ -632,136 +575,27 @@ export default function Dashboard({
         </div>
       )}
 
-      {/* ── HERO: câu chốt 3 giây (gộp verdict + gợi ý hành động) ── */}
-      <ActionGuidance
-        guidance={asOf ? asOf.guidance : guidance}
-        meta={
-          asOf ? (
-            <>
-              <b>{asOf.verdictLabel}</b>
-              {asOf.highConf && <b> · đã kiểm chứng (3 tháng)</b>} · radar{" "}
-              <b>{asOf.composite > 0 ? `+${fmtNum(asOf.composite)}` : fmtNum(asOf.composite)}</b>
-              {" · "}
-              <span className="muted">
-                đang xem {fmtAsOfDate(asOf.point.date)} — dữ liệu thế giới (chênh VN không áp dụng quá khứ)
-              </span>
-            </>
-          ) : (
-            heroMeta
-          )
-        }
-        note={
-          asOf ? (
-            <>
-              {asOf.isSell && (
-                <div className="verdict-note">
-                  ⓘ Ngày này radar âm sâu — tham khảo NGƯỜI BÁN như live: kết cục 6 tháng phụ thuộc
-                  regime (sai gần 100% năm bull); trong kỳ hạn ~1 tháng bán muộn/lúc bứt ≥2σ tốt hơn
-                  bán ngay (docs/sell-zone.md).
-                </div>
-              )}
-              {asOf.crashDay && (
-                <div className="verdict-note">
-                  ⚠ Ngày này giá đang sụp nhanh — bậc Săn đáy đã hạ một bậc (nhóm cao lúc sụp
-                  nhanh đo được chỉ ngang mức bình thường).
-                </div>
-              )}
-            </>
-          ) : (
-          <>
-            {isSellZone && (
-              <div className="verdict-note">
-                ⓘ Tham khảo cho người BÁN (không phải tín hiệu cho người mua): composite ≤ −40
-                trong lịch sử chỉ báo đúng ở thị trường yếu (2011/2016/2018/2022/2023/2026 — giá
-                thấp hơn sau 6 tháng 67–100% số lần) và sai 98–100% trong các năm bull
-                (2009/2010/2019/2024/2025).
-                Không ai biết trước đang ở loại thị trường nào — bán theo kế hoạch kỳ hạn của bạn.
-                Khi bán theo kỳ hạn ~1 tháng: đừng bán ngay hôm nay — đo 15 năm, giá ngày
-                bán-ngay nằm ~0.4 vị trí khoảng giá tháng kế tiếp; bán gần cuối kỳ hạn hoặc
-                khi có cú bứt mạnh (≥2σ/10 phiên) đạt ~0.55–0.6 (docs/sell-zone.md).
-              </div>
-            )}
-            {(preset || consensusMode) && !isBuyZone && !isSellZone && (
-              <div className="verdict-note muted">
-                {consensusMode ? "Cả 3 preset kỳ hạn đều chưa báo mua. Preset" : "Preset"} chỉ
-                kiểm chứng tín hiệu MUA. Tín hiệu chỉ xuất hiện vài đợt mỗi năm —
-                im lặng là bình thường. Bán: theo kế hoạch kỳ hạn của bạn (trong kỳ hạn,
-                bán muộn hoặc lúc giá bứt mạnh tốt hơn bán ngay — đo 15 năm) hoặc khi
-                chênh VN vượt vạch đỏ p80 ở biểu đồ bên dưới.
-              </div>
-            )}
-            {consensusMode && consensusK >= 1 && (
-              <div className="verdict-note">
-                {presetSigs
-                  .filter((s) => s.isBuy)
-                  .map((s) => {
-                    // n ĐỢT ĐỘC LẬP (preset-health.json) thay cho n NGÀY: ngày liền nhau dùng
-                    // chung cửa sổ lợi suất nên n ngày làm cỡ mẫu trông lớn gấp 6–25 lần thật.
-                    const item = health.items.find((i) => i.presetId === s.preset.id);
-                    return (
-                      <div key={s.preset.id}>
-                        <b>{s.preset.label}</b>: điểm +{fmtNum(s.composite)} ≥ ngưỡng +
-                        {s.preset.buyThreshold} — lịch sử tín hiệu này đúng{" "}
-                        {fmtNum(s.preset.evidence.trainFav)}% (2009–2018) /{" "}
-                        {fmtNum(s.preset.evidence.testFav)}% (2019–2026)
-                        {item && item.testClusters > 0
-                          ? `, ${item.trainClusters}/${item.testClusters} đợt độc lập`
-                          : ""}
-                        , trung vị lãi +{fmtNum(s.preset.evidence.medianTestReturnPct)}% sau{" "}
-                        {s.preset.horizonDays === 21 ? "1 tháng" : s.preset.horizonDays === 63 ? "3 tháng" : "6 tháng"}.
-                      </div>
-                    );
-                  })}
-                <i>
-                  Mỗi con số là evidence của TỪNG preset, đo trên 2 giai đoạn train/test.
-                  Số preset cùng báo không cộng thêm độ chính xác — 3 preset dùng chung gốc
-                  vĩ mô nên thường sáng cùng nhau (docs/presets.md).
-                </i>
-                {selectionNote}
-                {grossNote}
-              </div>
-            )}
-            {highConf && (
-              <div className="verdict-note">
-                Lịch sử ở kỳ 3 tháng, khi composite báo MUA <b>VÀ</b> giá ở vùng đáy: đúng{" "}
-                <b>{HIGH_CONF_3M_EVIDENCE.trainFav}%</b> (2009–2018) /{" "}
-                <b>{HIGH_CONF_3M_EVIDENCE.testFav}%</b> (2019–2026) —{" "}
-                <b>{HIGH_CONF_3M_EVIDENCE.trainClusters}/{HIGH_CONF_3M_EVIDENCE.testClusters} đợt độc lập</b>{" "}
-                (ngày liền nhau thuộc cùng đợt, không phải {HIGH_CONF_3M_EVIDENCE.trainN}/{HIGH_CONF_3M_EVIDENCE.testN} lần);
-                toàn giai đoạn {HIGH_CONF_3M_EVIDENCE.fullFav}%
-                {HIGH_CONF_3M_EVIDENCE.fullCi
-                  ? ` (CI 95% theo đợt ${HIGH_CONF_3M_EVIDENCE.fullCi[0]}–${HIGH_CONF_3M_EVIDENCE.fullCi[1]}%)`
-                  : " (chưa đủ đợt độc lập để tính CI)"}
-                . Lớp đáy thêm +
-                {HIGH_CONF_3M_EVIDENCE.orthogonalTrainPt}pt so với chỉ siết composite cùng cỡ mẫu.{" "}
-                <i>
-                  Con số 100% là ước lượng lạc quan do tín hiệu bắn chùm trong một chu kỳ nới lỏng —
-                  bằng chứng vững là lợi thế giai đoạn 2009–2018.
-                </i>{" "}
-                {grossNote}
-              </div>
-            )}
-          </>
-          )
-        }
-      />
-
       {/* ── KHỐI 1: Mua bây giờ? (gauge + kiểm chứng đồng thuận/preset + chênh lệch VN−TG) ── */}
       <details className="acc" id="khoi-mua">
         <summary className="acc-sum">
           <span className="acc-sum-text">
-            <span className="acc-sum-title">Mua bây giờ?</span>
-            <span className="acc-sum-meta">đồng thuận k/3 · gauge · chênh lệch</span>
+            <span className="acc-sum-title">Tín hiệu mua và kiểm chứng</span>
+            <span className="acc-sum-meta">điểm từng kỳ hạn, chênh lệch SJC với thế giới</span>
           </span>
           <span className="acc-chev">▸</span>
         </summary>
         <div className="acc-body">
           <div className="gauge">
+            <p className="muted">
+              {preset ? `Điểm ${preset.label.toLowerCase()}` : "Điểm tổng hợp"}:{" "}
+              <b>{fmtSigned(shownComposite)}</b>
+              {consensusMode && ", chỉ để tham khảo, không quyết định báo mua"}
+            </p>
             <div className="gauge-track">
               <div className="gauge-zero" />
               <div
                 className="gauge-needle"
-                style={{ left: `${(((asOf ? asOf.composite : composite) + 100) / 200) * 100}%` }}
+                style={{ left: `${((shownComposite + 100) / 200) * 100}%` }}
               />
             </div>
             <div className="gauge-scale">
@@ -771,92 +605,35 @@ export default function Dashboard({
             </div>
           </div>
           {asOf ? (
-            <div className="verdict-bt muted">
-              Đang xem ngày quá khứ — kiểm chứng preset là số liệu hôm nay, xem điểm ngày này ở
-              thước đo trên.
-            </div>
-          ) : preset ? (
-            <div className="verdict-bt">
-              Kiểm chứng preset ({preset.horizonDays === 21 ? "1 tháng" : preset.horizonDays === 63 ? "3 tháng" : "6 tháng"}):
-              tín hiệu mua đúng <b>{fmtNum(preset.evidence.trainFav)}%</b> giai đoạn 2009–2018
-              và <b>{fmtNum(preset.evidence.testFav)}%</b> giai đoạn 2019–2026,
-              so với mua ngày bất kỳ {fmtNum(preset.evidence.trainBaseline)}% / {fmtNum(preset.evidence.testBaseline)}%.
-              {presetHealth && presetHealth.testClusters > 0 && (
-                <>
-                  {" "}Tính trên <b>{presetHealth.trainClusters}</b> và{" "}
-                  <b>{presetHealth.testClusters}</b> đợt tín hiệu độc lập (các ngày báo mua
-                  liền nhau thuộc cùng một đợt, nên số đợt mới là cỡ mẫu thật — không phải
-                  số ngày {preset.evidence.trainN}/{preset.evidence.testN}).
-                </>
-              )}
-              {presetHealth?.testFavCi95 && (
-                <>
-                  {" "}Khoảng tin cậy 95% (bootstrap theo khối lịch, đã tính tín hiệu bắn chùm):{" "}
-                  <b>
-                    {fmtNum(presetHealth.testFavCi95[0])}–{fmtNum(presetHealth.testFavCi95[1])}%
-                  </b>
-                  .
-                </>
-              )}
-              {selectionNote}
-              {" "}
-              {grossNote}
-            </div>
-          ) : consensusMode ? (
-            <div className="verdict-bt">
-              <div>
-                Cò súng MUA của chế độ Toàn cảnh = <b>3 preset kỳ hạn</b> (mỗi preset tự kiểm
-                chứng 2 giai đoạn độc lập). Radar 4 nhóm tiêu chí chỉ là ngữ cảnh — cấu hình
-                cũ 35/25/20/20 bắn 0 tín hiệu mua suốt 2019–2026 nên không còn là trục hành động.
-              </div>
-              {presetSigs.map((s) => {
-                const item = health.items.find((i) => i.presetId === s.preset.id);
-                const ci = item?.testFavCi95;
-                return (
-                  <div key={s.preset.id} className={s.isBuy ? "" : "muted"}>
-                    {s.isBuy ? "●" : "○"} <b>{s.preset.label}</b>: điểm{" "}
-                    {s.composite > 0 ? "+" : ""}
-                    {fmtNum(s.composite)} / ngưỡng +{s.preset.buyThreshold} —{" "}
-                    {s.isBuy ? "ĐANG BÁO MUA" : "chưa báo mua"}; đúng{" "}
-                    {fmtNum(s.preset.evidence.trainFav)}% / {fmtNum(s.preset.evidence.testFav)}%
-                    (2 giai đoạn
-                    {item && item.testClusters > 0
-                      ? `, ${item.trainClusters}/${item.testClusters} đợt độc lập`
-                      : ""}
-                    )
-                    {ci && (
-                      <>
-                        , CI 95% {fmtNum(ci[0])}–{fmtNum(ci[1])}%
-                      </>
-                    )}
-                    .
-                  </div>
-                );
-              })}
-              <div>{selectionNote}</div>
-              {grossNote}
-            </div>
+            <p className="muted">
+              Đang xem một ngày quá khứ: thước đo là điểm của ngày đó. Bảng kiểm chứng chỉ có cho hôm nay.
+            </p>
           ) : customized ? (
-            <div className="verdict-bt muted">
-              Trọng số tùy chỉnh — <b>chưa kiểm chứng</b>. Bảng lịch sử bên dưới tính bằng trọng số
-              mặc định nên không áp dụng cho cấu hình này; chỉ dùng để khám phá, không phải tín hiệu.
-            </div>
-          ) : bt63 && bt63.pctFavorable !== null && isBuyZone ? (
-            <div className="verdict-bt">
-              Kiểm chứng lịch sử: tín hiệu &quot;{ZONE_LABELS[zone]}&quot; xuất hiện{" "}
-              <b>{bt63.count}</b> lần, <b>{fmtNum(bt63.pctFavorable)}%</b> diễn biến thuận chiều
-              sau 3 tháng (trung vị {bt63.medianReturnPct! >= 0 ? "+" : ""}
-              {fmtNum(bt63.medianReturnPct)}%). {grossNote}
-            </div>
+            <p className="muted">
+              Trọng số bạn tự chỉnh chưa được kiểm chứng, chỉ dùng để khám phá, không phải tín hiệu.
+            </p>
           ) : (
-            <div className="verdict-bt muted">
-              Vùng trung lập — không có khuyến nghị hành động. Chờ tín hiệu rõ hơn.
-            </div>
+            <EvidenceTable
+              signals={preset ? presetSigs.filter((s) => s.preset.id === preset.id) : presetSigs}
+              evidence={evidence}
+              health={health}
+            />
+          )}
+          {!asOf && highConf && (
+            <p>
+              Hôm nay kỳ 3 tháng báo mua <b>và</b> giá ở vùng đáy. Trong quá khứ trường hợp này đúng{" "}
+              {fmtNum(fusionEv.trainFav)}% (2009–2018) và {fmtNum(fusionEv.testFav)}% (2019–nay), trên{" "}
+              {fusionEv.trainClusters} và {fusionEv.testClusters} đợt
+              {fusionEv.fullCi
+                ? `; khoảng tin cậy 95% cả hai giai đoạn là ${fmtNum(fusionEv.fullCi[0])}–${fmtNum(fusionEv.fullCi[1])}%`
+                : ""}
+              . Vùng đáy chênh {fmtSigned(fusionEv.orthogonalTrainPt)} điểm % so với chỉ lấy các ngày điểm cao
+              nhất. Tỉ lệ sau 2019 lạc quan vì tín hiệu dồn vào một chu kỳ nới lỏng.
+            </p>
           )}
           {asOf ? (
             <p className="muted small">
-              Chênh lệch chỉ có bản live — dữ liệu VN quá khứ từ 2025-02, biểu đồ này không
-              tái hiện as-of.
+              Biểu đồ chênh lệch SJC với thế giới chỉ có cho hôm nay.
             </p>
           ) : (
             <PremiumChart analysis={analysis} />
@@ -868,19 +645,19 @@ export default function Dashboard({
       <details className="acc" id="khoi-gom">
         <summary className="acc-sum">
           <span className="acc-sum-text">
-            <span className="acc-sum-title">Gom dài hạn?</span>
-            <span className="acc-sum-meta">mức mua tháng này · % gần đáy</span>
+            <span className="acc-sum-title">Mua đều mỗi tháng</span>
+            <span className="acc-sum-meta">mức mua theo pha thị trường, vùng đáy</span>
           </span>
           <span className="acc-chev">▸</span>
         </summary>
         {asOf ? (
           <div className="acc-body">
             <div className="muted small">
-              <b className={asOf.dca.mult >= 1 ? "buy" : "sell"}>Mức mua (as-of):</b> pha{" "}
+              <b className={asOf.dca.mult >= 1 ? "buy" : "sell"}>Mức mua tháng đó:</b> pha{" "}
               {DCA_PHASE_LABEL[asOf.dca.phase]} → mỗi đợt ×{asOf.dca.mult}
               {asOf.point.pricePct2y != null &&
                 ` · giá percentile ${Math.round(asOf.point.pricePct2y * 100)}% (2 năm)`}
-              . Cùng engine với card live (bearDcaAt ≡ runBearDca).
+              .
             </div>
           </div>
         ) : (
@@ -932,7 +709,7 @@ export default function Dashboard({
       </details>
 
       {/* ── KHỐI 3: Triển vọng 1/3/6 tháng tới (rủi ro & kết cục) ── */}
-      <details className="acc" id="khoi-trienvong">
+      <details className="acc" id="khoi-trienvong" onToggle={markOpened("outlook")}>
         <summary className="acc-sum">
           <span className="acc-sum-text">
             <span className="acc-sum-title">Triển vọng 1/3/6 tháng tới</span>
@@ -941,7 +718,11 @@ export default function Dashboard({
           <span className="acc-chev">▸</span>
         </summary>
         <div className="acc-body flat">
-          <BearDownsideCard bd={bearDownside} timeline={timeline} asOfIdx={selIdx} health={bearDownsideHealth} />
+          {historyOld}
+          {!timeline && historyWait}
+          {timeline && opened.outlook && (
+            <BearDownsideCard bd={bearDownside} timeline={timeline} asOfIdx={selIdx} health={bearDownsideHealth} />
+          )}
         </div>
       </details>
 
@@ -973,8 +754,7 @@ export default function Dashboard({
                   ))}
               </div>
               <p className="muted small">
-                as-of chỉ có điểm số, không có chuỗi giải thích (giải thích chi tiết chỉ có ở
-                dữ liệu hôm nay — xem lại phần này khi bấm ← Hôm nay).
+                Ngày đã qua chỉ còn điểm số. Lời giải thích từng tiêu chí chỉ có cho hôm nay.
               </p>
             </>
           ) : (
@@ -1008,8 +788,8 @@ export default function Dashboard({
             ))
           )}
           <p className="muted small">
-            Bảng dưới đo trục <b>composite trọng số mặc định</b> — KHÔNG phải cò súng của chế độ
-            Toàn cảnh (k/3 preset) hay của preset/trọng số tùy chỉnh đang chọn. {backtest.note} Giai
+            Bảng dưới kiểm chứng <b>điểm tổng hợp theo trọng số mặc định</b>, chỉ để tham khảo: tín hiệu mua
+            1, 3, 6 tháng và trọng số bạn tự chỉnh không dùng bảng này. {backtest.note} Giai
             đoạn {backtest.fromDate} → {backtest.toDate},{" "}
             {backtest.observations.toLocaleString("vi-VN")} quan sát.
           </p>
@@ -1020,7 +800,7 @@ export default function Dashboard({
                   <th>Tín hiệu</th>
                   <th>Kỳ hạn</th>
                   <th>Số lần</th>
-                  <th>% thuận chiều</th>
+                  <th>Thuận chiều</th>
                   <th>Trung vị</th>
                 </tr>
               </thead>
@@ -1030,13 +810,6 @@ export default function Dashboard({
                   .map((b) => (
                     <tr
                       key={`${b.zone}-${b.horizonDays}`}
-                      // Chỉ tô sáng khi bảng mô tả đúng trục đang xem: đồng thuận/preset/tùy chỉnh
-                      // dùng tín hiệu KHÁC composite mặc định ⇒ tô hàng này là gán nhầm bằng chứng.
-                      className={
-                        !preset && !customized && !consensusMode && b.zone === (asOf ? asOf.zone : zone)
-                          ? "hl"
-                          : ""
-                      }
                     >
                       <td className={zoneClass(b.zone)}>{ZONE_LABELS[b.zone]}</td>
                       <td>{b.horizonDays === 21 ? "1 tháng" : b.horizonDays === 63 ? "3 tháng" : "6 tháng"}</td>
@@ -1091,7 +864,7 @@ export default function Dashboard({
       </details>
 
       {/* ── ACCORDION: Máy thời gian ── */}
-      <details className="acc">
+      <details className="acc" id="khoi-thoigian" onToggle={markOpened("time")}>
         <summary className="acc-sum">
           <span className="acc-sum-text">
             <span className="acc-sum-title">Máy thời gian</span>
@@ -1100,14 +873,19 @@ export default function Dashboard({
           <span className="acc-chev">▸</span>
         </summary>
         <div className="acc-body flat">
-          <TimeMachine
-            timeline={timeline}
-            vnRows={vnRows}
-            weights={weights}
-            preset={preset}
-            consensusMode={consensusMode}
-            fusionDegraded={fusionDegraded}
-          />
+          {historyOld}
+          {!timeline && historyWait}
+          {timeline && opened.time && (
+            <TimeMachine
+              timeline={timeline}
+              vnRows={vnRows}
+              weights={weights}
+              preset={preset}
+              consensusMode={consensusMode}
+              fusionDegraded={fusionDegraded}
+              fusionEv={fusionEv}
+            />
+          )}
         </div>
       </details>
 

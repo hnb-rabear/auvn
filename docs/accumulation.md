@@ -69,3 +69,9 @@ npx tsx scripts/accumulation-signal-study.ts   # hồ sơ NO-GO DCA dựa trên 
 ```
 
 `ACCUM_CONFIG` khai báo tại `src/lib/types.ts` — số evidence trong code phải khớp doc này.
+
+## Ghi chép chuyển từ CLAUDE.md (2026-12-24)
+
+Giữ nguyên văn. CLAUDE.md chỉ còn quy tắc và lý do ngắn; chi tiết nằm ở đây.
+
+An independent **Accumulation brake** layer (DCA sizing: ease off buying — never to zero — when XAU is expensive vs its trailing 2-year range; single price gate, validated 2-period, see `docs/accumulation.md` — the old composite co-gate was dropped by ablation, `scripts/accumulation-ablation.ts`) suggests a buy-size multiplier and does NOT touch the composite or Bottom Hunter. Since 2026-07-03 it has NO UI surface (its Time Machine line showed ×0.25 while the Bear DCA card said ×1.0 for the same day — Time Machine now shows Bear DCA's `bearDcaAt()` instead); the engine + `accumulation.json` + health monitor still run each cron.

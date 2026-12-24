@@ -16,6 +16,8 @@ All notable changes to this project will be documented in this file.
 - Cảnh báo khi Yahoo sửa ≥5 phiên GC=F quá khứ; cảnh báo Fed ghi tuổi cache (`scripts/run.ts`).
 
 ### Fixed
+- Số kiểm chứng cạnh preset và "MUA độ tin cao" tính từ timeline mỗi lần build thay cho hằng số chép tay: preset 3 tháng hiện 97,2% đúng với dữ liệu (trước in 99,1%), và CI hết đỏ giả — 178 lượt chạy liên tiếp từ 16/11 đỏ chỉ vì dữ liệu dài thêm (`src/lib/evidence.ts`, `src/lib/evidence.test.ts`; bỏ `scripts/calc-fusion-evidence.ts`, `scripts/verify-preset-evidence.ts`).
+- Cảnh báo trên trang và trong `summary.json` (lên `1.8`) chỉ hiện khi dữ liệu thật sự quá hạn hoặc mất, theo đúng ngưỡng `dataQuality`: hết cảnh báo "không lấy được giá nhẫn hôm nay" nằm ngay trên giá nhẫn hôm nay, và "Fed cũ 23 ngày" suốt tháng (`src/lib/data-quality.ts`, `scripts/run.ts`, `docs/summary-json.md`).
 - Cron dừng thay vì ghi đè `vn-gold.json` còn 1 dòng khi file lịch sử hỏng (`scripts/run.ts`).
 - Cache lợi suất 10 năm gộp theo ngày thay vì so độ dài — cửa sổ Yahoo 20 năm trượt từng làm cache đóng băng (`scripts/run.ts`, `scripts/fetch.ts`).
 - Thêm cache DXY (`public/data/history/dxy.json`): một lần Yahoo lỗi không còn xóa tín hiệu vĩ mô khỏi toàn bộ timeline (`scripts/run.ts`).
@@ -40,6 +42,10 @@ All notable changes to this project will be documented in this file.
 - Bước commit dữ liệu của workflow rebase bằng `-X ours`: dòng giá nhẫn máy nhà vừa push không còn bị commit của Actions đè (`.github/workflows/update-and-deploy.yml`).
 
 ### Changed
+- Màn hình đầu trả lời thẳng hai câu hỏi cạnh nhau: "Canh đợt mua" và "Mua đều tháng này" (số chỉ và số tiền), kèm 3 lý do ngắn; giá SJC, nhẫn và thế giới gộp vào một bảng gọn; nút thiết lập lên đầu trang nên không còn che biểu đồ (`src/components/AnswerCard.tsx`, `src/components/PriceBlock.tsx`, `src/components/Dashboard.tsx`).
+- Số kiểm chứng của ba kỳ hạn nằm trong một bảng, có mức nền và số đợt độc lập, thay cho ba chỗ lặp lại (`src/components/EvidenceTable.tsx`).
+- Trang bấm được sau 1,3 giây thay vì 3,2 giây trên mạng chậm (đo giả lập 4G chậm, máy yếu): `index.html` từ 4,7 MB còn 0,23 MB, tổng tải lần đầu từ 438 KB còn 339 KB. Lịch sử từng ngày tải sau màn hình đầu, có nút thử lại khi lỗi và lời nhắc khi nó cũ hơn giá đầu trang; bỏ phần dữ liệu phanh tích lũy và lịch sử săn đáy không dùng tới; hai mục nặng chỉ dựng khi mở; đồng hồ vẽ lại mỗi 30 giây thay vì mỗi giây (`src/app/page.tsx`, `src/components/Dashboard.tsx`).
+- Chữ để đọc tối thiểu 14px; thanh công cụ biểu đồ xuống dòng thay vì bị cắt trên điện thoại (`src/app/globals.css`, `src/components/PriceChart.tsx`).
 - Săn đáy hiển thị theo bậc ("Cao hơn / Ngang / Thấp hơn bình thường") kèm tỉ lệ nền từng giai đoạn thay cho số %: % bị hiệu chuẩn ngược ở vùng cao (máy nói 60–80% đúng ~26%), còn thứ hạng bậc đúng ở cả hai giai đoạn. Đang sụp nhanh thì bậc cao tự hạ một bậc. Gợi ý hành động, Time Machine và `summary.json` 1.6 (`tier`, `tierEvidence`) dùng chung (`src/lib/bottom-tier.ts`, `src/components/BottomGauges.tsx`, `src/lib/as-of.ts`, `src/lib/summary.ts`).
 - Preset 3 và 6 tháng: bỏ câu "cò súng đã kiểm chứng 2 giai đoạn", nói rõ mô phỏng tuyển chọn trung thực chỉ giữ lợi thế ở preset 1 tháng (`src/components/Dashboard.tsx`, `src/components/SettingsSheet.tsx`, `src/lib/as-of.ts`).
 - Hero hiện số đợt độc lập thay cho số ngày và kèm cảnh báo selection bias; nhãn n của Săn đáy nói rõ cửa sổ chồng nhau thay cho "hiệu dụng ≈202" (`src/components/Dashboard.tsx`, `src/components/BottomGauges.tsx`).
@@ -53,5 +59,6 @@ All notable changes to this project will be documented in this file.
 - Local sync kiểm tra preflight sạch và giới hạn allowlist chỉ 2 file lịch sử (`scripts/sync-vn-gold.ts`).
 
 ### Documentation
+- `CLAUDE.md` gọn từ 48 KB còn 17 KB: mỗi quy tắc còn một dòng lý do và đường dẫn, các ý đã đóng gom vào một bảng; phần tường thuật chuyển nguyên văn sang doc chủ đề và `docs/data-sources.md`.
 - Study "thị trường êm" (biên độ phiên hẹp từ dữ liệu OHLCV) làm tín hiệu Săn đáy: NO-GO 0/12 — không ô nào vượt placebo ở giai đoạn 2009–2018; tín hiệu mạnh 2019–2026 chỉ là hiệu ứng thời kỳ tăng giá ít biến động (`scripts/calm-bottom-study.ts`, `docs/bottom.md`).
 - Hướng dẫn đồng bộ SJC trên Windows và Android: làm rõ giới hạn không thể lấp bù nhẫn khi máy tắt và cơ chế 2 file lịch sử độc lập (`docs/sync-vn-gold-setup.md`, `docs/sync-vn-gold-setup-android.md`).

@@ -23,3 +23,10 @@ export function isGoldMarketClosed(nowMs: number): boolean {
   if (dow === 0 && d.getUTCHours() < 22) return true;
   return false;
 }
+
+/** "13:31 24/12" giờ VN. Tự định dạng thay vì toLocaleString: chuỗi của Node và của trình duyệt
+ *  có thể khác nhau, mà chỗ này được dựng sẵn lúc build. */
+export function vnStamp(iso: string): string {
+  const s = new Date(Date.parse(iso) + 7 * 3600_000).toISOString();
+  return `${s.slice(11, 16)} ${s.slice(8, 10)}/${s.slice(5, 7)}`;
+}

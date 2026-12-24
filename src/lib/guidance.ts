@@ -161,9 +161,9 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
   // chứng 2 giai đoạn, kèm cảnh báo mình đang trả đắt. Lời khuyên "đợi chênh hạ" cũ đo
   // ra SAI DẤU ở kỳ hạn của chính nó (H=5, 40 cụm, −5,2pt).
   const premiumNote = premiumHigh
-    ? " Lưu ý chi phí: chênh VN ≥ p80 lịch sử — đang mua đắt hơn giá thế giới quy đổi;" +
-      " cân nhắc nhẫn nếu đang chiết khấu so với SJC, và mua rải từng phần nhỏ." +
-      " (Chưa có bằng chứng đợi chênh hạ thì mua được rẻ hơn.)"
+    ? " Lưu ý chi phí: SJC đang đắt hơn giá thế giới nhiều hơn thường lệ;" +
+      " cân nhắc nhẫn nếu nhẫn rẻ hơn SJC, và mua rải từng phần nhỏ." +
+      " Chưa có bằng chứng đợi chênh hạ thì mua được rẻ hơn."
     : "";
 
   // --- ma trận điểm mua × săn đáy

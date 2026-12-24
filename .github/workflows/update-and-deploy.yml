@@ -82,7 +82,7 @@ jobs:
       # Test chạy SAU commit + deploy: không bao giờ chặn việc lưu dữ liệu (lịch sử VN là
       # database), nhưng fail sẽ bắn Telegram qua bước dưới. Thiếu bước này, test khóa số
       # evidence đã fail âm thầm từ 2026-09-15 (Yahoo sửa lịch sử GC=F) tới 2026-09-25.
-      - name: Test (evidence locks vs fresh data)
+      - name: Test
         run: npm test
 
       - name: Notify on failure

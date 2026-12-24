@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   PRESETS,
   type Preset,
@@ -10,6 +10,7 @@ import {
   type PresetHealthFile,
 } from "@/lib/types";
 import { zoneClass } from "@/lib/settings";
+import type { Evidence } from "@/lib/evidence";
 
 interface SettingsSheetProps {
   open: boolean;
@@ -19,6 +20,7 @@ interface SettingsSheetProps {
   preset: Preset | null;
   customized: boolean;
   health: PresetHealthFile;
+  evidence: Evidence;
   composite: number;
   zone: Zone;
   verdictLabel: string;
@@ -26,7 +28,9 @@ interface SettingsSheetProps {
   setWeight: (k: CriterionKey, v: number) => void;
 }
 
-const fmt = (n: number) => (n > 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
+const pct = (v: number | null) => (v === null ? "—" : `${v.toLocaleString("vi-VN")}%`);
+const fmt = (n: number) =>
+  (n > 0 ? "+" : "") + n.toLocaleString("vi-VN", { maximumFractionDigits: 1 });
 
 export default function SettingsSheet({
   open,
@@ -36,12 +40,23 @@ export default function SettingsSheet({
   preset,
   customized,
   health,
+  evidence,
   composite,
   zone,
   verdictLabel,
   applyPreset,
   setWeight,
 }: SettingsSheetProps) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  // Mở: đưa tiêu điểm bàn phím vào sheet; đóng: trả về nút đã mở. Effect riêng chỉ theo `open`,
+  // vì `onClose` đổi mỗi lần trang vẽ lại và sẽ giật tiêu điểm khỏi slider.
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => opener?.focus({ preventScroll: true });
+  }, [open]);
+
   // Khóa cuộn body + đóng bằng Esc khi sheet mở.
   useEffect(() => {
     if (!open) return;
@@ -77,7 +92,7 @@ export default function SettingsSheet({
         <div className="sheet-handle" />
         <div className="sheet-head">
           <strong>Thiết lập</strong>
-          <button className="sheet-close" onClick={onClose} aria-label="Đóng">
+          <button ref={closeRef} className="sheet-close" onClick={onClose} aria-label="Đóng">
             ✕
           </button>
         </div>
@@ -97,13 +112,14 @@ export default function SettingsSheet({
             Toàn cảnh
           </button>
           {PRESETS.map((p) => {
+            const ev = evidence.presets[p.id];
             const hStatus = health.items.find((i) => i.presetId === p.id)?.status;
             return (
               <button
                 key={p.id}
                 className={`iconbtn ${preset?.id === p.id ? "active" : ""}`}
                 onClick={() => applyPreset(p.id)}
-                title={`Đúng ${p.evidence.trainFav}% (2009–2018) / ${p.evidence.testFav}% (2019–2026)`}
+                title={`Đúng ${pct(ev.trainFav)} (2009–2018) / ${pct(ev.testFav)} (2019–nay)`}
               >
                 {hStatus === "degraded" ? "⚠ " : ""}
                 {p.label}
@@ -140,14 +156,11 @@ export default function SettingsSheet({
           </summary>
           <div className="acc-body">
             <p className="muted small">
-              <b>Toàn cảnh</b> = bảng đồng thuận: verdict chính là &quot;k/3 preset kỳ hạn
-              đang báo MUA&quot; (tái dùng 3 cò súng preset — không phải composite riêng; cấu
-              hình mặc định cũ bắn 0 tín hiệu mua suốt 2019–2026 nên chỉ còn làm radar ngữ cảnh
-              + cảnh báo gió ngược). <b>Preset</b> = cò súng MUA theo kỳ hạn, tuyển bằng grid
-              search 17 năm, thắng baseline ở cả 2 giai đoạn train/test. Giới hạn đã đo: mô
-              phỏng tuyển chọn trung thực (chỉ dùng dữ liệu trước năm đang chấm) chỉ giữ được
-              lợi thế ở preset 1 tháng; 3 và 6 tháng ra âm ⇒ đọc như mô tả quá khứ. Chi tiết:
-              docs/presets.md.
+              <b>Toàn cảnh</b> đếm xem mấy trong ba kỳ hạn (1, 3, 6 tháng) đang báo mua. Chọn riêng{" "}
+              <b>một kỳ hạn</b> thì trang chỉ nhìn kỳ đó. Công thức của ba kỳ hạn được chọn từ 17 năm dữ
+              liệu và hơn mức nền ở cả trước lẫn sau 2019. Giới hạn đã đo: khi chọn công thức chỉ bằng dữ
+              liệu có trước năm đang chấm, chỉ kỳ 1 tháng còn hơn nền; kỳ 3 và 6 tháng thua nền. Hãy đọc
+              các tỉ lệ đó như mô tả quá khứ.
             </p>
             <p className="muted">
               Điểm tổng hợp tính lại ngay theo trọng số bạn chọn. Lưu trên máy bạn. Kéo

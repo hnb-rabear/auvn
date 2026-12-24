@@ -70,14 +70,13 @@ export default function PriceChart({
       <div className="pc-ranges">
         {!expanded ? (
           <>
-            <span className="pc-chip">{activeLabel}</span>
             <button
               className="iconbtn small-btn pc-toggle"
               onClick={() => setExpanded(true)}
-              aria-label="Mở rộng bộ chọn khoảng thời gian"
+              aria-label={`Khoảng thời gian: ${activeLabel}. Bấm để đổi`}
               aria-expanded={false}
             >
-              ◂
+              {activeLabel} ▾
             </button>
           </>
         ) : (
@@ -110,7 +109,7 @@ export default function PriceChart({
               aria-label="Thu gọn bộ chọn khoảng thời gian"
               aria-expanded={true}
             >
-              ▸
+              ✕
             </button>
           </>
         )}
@@ -164,8 +163,7 @@ export default function PriceChart({
       />
 
       <p className="muted small pc-note">
-        ● ngày đồng thuận MUA · ◆ khởi đầu vùng đáy (walk-forward) · chạm chart để xem cả trang
-        as-of ngày đó
+        ● ngày báo mua · ◆ bắt đầu vùng đáy · chạm biểu đồ để xem cả trang theo ngày đó
         {unit === "chi" && geom.xauPath === null && firstFxDate
           ? ` · XAU quy đổi: dữ liệu từ ${fmtDate(firstFxDate)}`
           : ""}

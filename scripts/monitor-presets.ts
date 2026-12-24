@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PRESETS, presetComposite, type PresetHealth, type PresetHealthFile, type Timeline } from "../src/lib/types";
+import { presetEvidence } from "../src/lib/evidence";
 import { stats, calendarBlockBootstrapCi, countClusters, SPLIT_DATE, MIN_SIGNALS, type H } from "./study-lib";
 
 const DATA_DIR = join(process.cwd(), "public", "data");
@@ -94,6 +95,7 @@ function main() {
         `recent=${recSig.n ? (recSig.fav * 100).toFixed(1) + "% (n=" + recSig.n + ", base " + (recBase.fav * 100).toFixed(1) + "%)" : "—"} ` +
         `CI95=${ci ? ci[0] + ".." + ci[1] + "%" : "—"} cụm=${trainClusters}/${testClusters}`
     );
+    console.log("  số hiển thị:", JSON.stringify(presetEvidence(tl.points, p)));
   }
 
   const out: PresetHealthFile = { generatedAt: new Date().toISOString(), items };

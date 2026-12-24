@@ -8,8 +8,9 @@ File được tạo cuối mỗi lần `npm run collect`. Consumer chỉ đọc 
 
 ## Phiên bản
 
-`schemaVersion` hiện là `"1.7"`. Consumer nên từ chối hoặc chuyển sang parser tương ứng khi major version không hỗ trợ. Thêm hoặc đổi nghĩa field phải cập nhật tài liệu và version.
+`schemaVersion` hiện là `"1.8"`. Consumer nên từ chối hoặc chuyển sang parser tương ứng khi major version không hỗ trợ. Thêm hoặc đổi nghĩa field phải cập nhật tài liệu và version.
 
+- `1.8`: `warnings` **đổi nghĩa (thu hẹp)** — theo tuổi dữ liệu thật thay vì theo từng lần gọi nguồn bị lỗi (trừ tỷ giá USD/VND). Không đổi tên/kiểu field; consumer cũ không cần sửa, chỉ thấy ít câu hơn.
 - `1.7`: thêm `dataQuality` (tuổi DỮ LIỆU từng đầu vào: `xau`, `dxy`, `yield10y`, `fed`, `sjc`, `ring`, `usdVnd` — mỗi mục `{asOfDate, source, ageDays, maxAgeDays, status}`, `status` = `ok` / `stale` / `missing`, tuổi tính theo ngày lịch VN của lần chạy (trường nội bộ `runDate` của analysis.json, ≈ ngày VN của `generatedAt`), không phải `dataDate` (ngày bar XAU cuối — nếu dùng nó thì XAU không bao giờ bị báo cũ và tuổi VN âm cuối tuần); ngưỡng `maxAgeDays` lấy từ `MAX_AGE_DAYS` trong `src/lib/data-quality.ts`: xau/dxy/yield10y 5, fed 45, sjc 4, ring 2, usdVnd 4 ngày) và `macro` (`levels`: `dxy`, `us10y` danh nghĩa, `fedFunds`, `fedAsOf`; `signals`: sub-signal vĩ mô y nguyên của engine, điểm −2..+2 + giải thích tiếng Việt). Cùng đợt, `market.vnPremiumPct` / `premiumGate.premiumP80` và lịch sử premium đổi MỘT LẦN vì premium giờ chỉ phụ thuộc ngày (close phiên trước ngày VN, tính lại từ chuỗi Yahoo hiện tại): p20/p50/p80 7,01/12,76/15,55 → 6,92/12,23/14,96 (595/620 dòng đổi). Không phải thị trường đổi. `market.worldVndPerLuong`, `vnPremiumPct`, `vnPremiumVnd` giờ cùng tính từ giá đóng cửa phiên trước ngày của dòng VN hiệu lực; `market.xauUsd` vẫn là bar mới nhất (có thể đang chạy) — đừng tự nhân `xauUsd × usdVnd` để so với `worldVndPerLuong`. Không bỏ field nào.
 - `1.6`: thêm `bottomHunter.cycle.tier` / `swing.tier` (`"high"` / `"normal"` / `"low"`) và `tierEvidence` (`{train, test}` mỗi bên `{favPct, basePct, n, clusters}`) — **trục nên đọc**. `prob` giữ nguyên nhưng giờ ghi rõ là số thô bị hiệu chuẩn ngược ở vùng cao (walk-forward: máy nói 60–80% thì đúng ~26%); chỉ thứ hạng bậc là bền ở cả hai giai đoạn. Khi `crashMode = true`, `tier` đã tự hạ `high` → `normal` (nhóm cao lúc sụp nhanh đo được chỉ ngang nền). Không bỏ field nào.
 - `1.5`: `bottomHunter.crashMode` **đổi nghĩa (mở rộng)** — bật khi pha `acute` HOẶC giá sụt ≥8% so với đỉnh 42 phiên (trước chỉ `acute`). Không đổi tên/kiểu field; consumer làm đúng hướng dẫn cũ (đọc `probUnweighted` khi `true`) không cần sửa code, chỉ sẽ thấy cờ bật thường hơn. Cùng đợt: lịch sử premium hợp nhất tỷ giá về Vietcombank nên `premiumP80` (và `vnPremiumPct` quá khứ) có một bước nhảy một lần (p80 16,2 → 15,67) — không phải thị trường đổi.
@@ -32,7 +33,7 @@ File được tạo cuối mỗi lần `npm run collect`. Consumer chỉ đọc 
   - `vnPremiumPct`: premium SJC so với giá thế giới, đơn vị `%`.
   - `changes`: biến động so mốc lịch sử liền trước, hoặc `null` khi lịch sử có dưới hai mốc.
     - `prevDate`: ngày của mốc dùng làm gốc so sánh — entry cuối cùng trong lịch sử VN có ngày nhỏ hơn `dataDate`.
-    - `xauUsd`, `sjcSell`, `ringSell`, `vnPremiumPct`: giá trị hôm nay trừ giá trị tại `prevDate`, cùng đơn vị với field gốc. Bên nào thiếu giá thì delta là `null`, không phải `0` — nhẫn thường thiếu, xem `warnings`.
+    - `xauUsd`, `sjcSell`, `ringSell`, `vnPremiumPct`: giá trị hôm nay trừ giá trị tại `prevDate`, cùng đơn vị với field gốc. Bên nào thiếu giá thì delta là `null`, không phải `0` — nhẫn thường thiếu, xem `dataQuality.ring`.
     - Lịch sử VN ghi cả ngày không có báo giá mới (cuối tuần, nghỉ lễ) bằng cách chép lại giá hôm trước. Delta bằng `0` vì vậy có thể là "thị trường đứng giá" HOẶC "hôm nay không có báo giá mới" — đối chiếu `dataDate` và `sourceFreshness.vnGold` trước khi kết luận.
 - `changed`: khác biệt so snapshot sinh lần trước. Dành cho consumer quét nhiều lần mỗi ngày: đọc field này thay vì tự lưu state cục bộ, tránh cảnh mất file là mất tín hiệu và hai máy báo lệch nhau.
   - `sincePrevRun`: `dataDate` đã đổi. Là `true` khi không có snapshot cũ để so — mặc định thiên về "có thể mới", không ru ngủ.
@@ -60,7 +61,7 @@ File được tạo cuối mỗi lần `npm run collect`. Consumer chỉ đọc 
   - `insufficient` chỉ khi thiếu bằng chứng preset (không đủ ba preset).
   - Lớp ở trạng thái `insufficient` KHÔNG ghim `overall`. `insufficient` nghĩa là chưa đủ chu kỳ để chấm điểm, không phải kết luận sai: Bear DCA nằm ở trạng thái này liên tục từ 2026-07 vì mới có 3 chu kỳ gấu trong khi cần 6. Bottom Hunter và phanh 2 năm là ngữ cảnh nên cũng không ghim `overall`.
 - `modelHealth.degradedLayers`, `modelHealth.insufficientLayers`: tên mọi lớp đang có vấn đề, kể cả lớp ngữ cảnh và lớp chưa đủ dữ liệu. Các health object gốc nằm cùng nhóm để consumer đọc chi tiết.
-- `warnings`: cảnh báo nguồn và độ mới dữ liệu từ phân tích.
+- `warnings`: câu tiếng Việt cho người đọc, chỉ xuất hiện khi một đầu vào thật sự quá hạn hoặc mất (cùng ngưỡng với `dataQuality`), khi lợi suất phải dùng nguồn dự phòng khác loại, hoặc khi Yahoo sửa giá quá khứ. Một lần gọi nguồn hỏng mà số đã lưu còn trong hạn KHÔNG tạo cảnh báo (từ 2026-12-24). SJC cũ báo ở `stale`/`staleDays`.
 - `sourceFreshness`: thời điểm từng nguồn, hoặc `null` khi analysis cũ chưa có thông tin này.
 
 - `dataQuality` (1.7): chất lượng từng đầu vào; `null` khi analysis cũ chưa ghi. Giá cũ KHÔNG bị null hóa — `market.ringSell` vẫn là giá nhẫn biết được gần nhất, `dataQuality.ring.status = "stale"` cho biết nó cũ bao nhiêu ngày.

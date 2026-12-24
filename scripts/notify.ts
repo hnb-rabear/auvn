@@ -12,10 +12,13 @@ import {
   PRESETS,
   ZONE_LABELS,
   type Analysis,
+  type Preset,
   type PresetHealthFile,
+  type Timeline,
   type Zone,
 } from "../src/lib/types";
 import { presetSignals } from "../src/lib/consensus";
+import { presetEvidence } from "../src/lib/evidence";
 import { dataQualityTransitions } from "../src/lib/data-quality";
 import type { AuvnSummary } from "../src/lib/summary";
 import type { BdoHealth } from "../src/lib/bear-downside-view";
@@ -38,6 +41,18 @@ async function sendTelegram(token: string, chatId: string, text: string): Promis
     return res.ok;
   } catch {
     return false;
+  }
+}
+
+/** " Lịch sử tín hiệu này đúng X%…" — chuỗi rỗng khi không tính được: thiếu một con số không
+ *  được làm hỏng cả lượt cảnh báo. */
+function historyNote(p: Preset): string {
+  try {
+    const { points }: Timeline = JSON.parse(readFileSync(join(DATA_DIR, "timeline.json"), "utf8"));
+    const { testFav } = presetEvidence(points, p);
+    return testFav === null ? "" : ` Lịch sử tín hiệu này đúng ${testFav}% từ 2019 tới nay.`;
+  } catch {
+    return "";
   }
 }
 
@@ -71,8 +86,7 @@ async function main() {
     const prev = (state[p.id] as Zone) ?? "neutral";
     if (isBuy(zone) && !isBuy(prev as Zone)) {
       lines.push(
-        `🟢 <b>${p.label}</b>: vào ${ZONE_LABELS[zone]} (điểm ${composite >= 0 ? "+" : ""}${composite}). ` +
-          `Lịch sử tín hiệu này đúng ${p.evidence.testFav}% giai đoạn 2019–2026.`
+        `🟢 <b>${p.label}</b>: vào ${ZONE_LABELS[zone]} (điểm ${composite >= 0 ? "+" : ""}${composite}).${historyNote(p)}`
       );
     } else if (!isBuy(zone) && isBuy(prev as Zone)) {
       lines.push(`⚪ <b>${p.label}</b>: rời vùng mua (điểm ${composite >= 0 ? "+" : ""}${composite}).`);

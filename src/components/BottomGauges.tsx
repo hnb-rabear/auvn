@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { BOTTOM_CONFIG, type BottomAnalysis, type BottomTierResult, type BottomCalibrationBucket } from "@/lib/types";
+import { BOTTOM_CONFIG, type BottomNow, type BottomTierResult, type BottomCalibrationBucket } from "@/lib/types";
 import {
   BOTTOM_TIER_LABEL,
   bottomTierOf,
@@ -56,7 +56,7 @@ function calibLine(buckets: BottomCalibrationBucket[] | undefined): string | nul
     .join(" · ");
 }
 
-export default function BottomGauges({ bottom, crashMode = false }: { bottom: BottomAnalysis; crashMode?: boolean }) {
+export default function BottomGauges({ bottom, crashMode = false }: { bottom: BottomNow; crashMode?: boolean }) {
   const [showInfo, setShowInfo] = useState(false);
   const calibCycle = calibLine(bottom.calibration?.cycle);
   const calibSwing = calibLine(bottom.calibration?.swing);

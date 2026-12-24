@@ -67,6 +67,22 @@ export function assessDataQuality(inputs: InputDates, today: string): DataQualit
   return out;
 }
 
+/**
+ * Cảnh báo cho người xem trang và cho Hermes (`analysis.warnings`): chỉ nói khi một đầu vào
+ * THẬT SỰ cũ hoặc mất. Một lần gọi nguồn hỏng mà số đã lưu còn trong hạn thì không phải tin:
+ * trước 2026-12-24 trang báo "không lấy được giá nhẫn hôm nay" ngay trên giá nhẫn hôm nay, và
+ * báo Fed "cũ 23 ngày" suốt tháng dù số liệu Fed chỉ ra mỗi tháng một lần.
+ * Không có SJC ở đây: `analysis.stale`/`staleDays` đã báo riêng, sớm hơn (quá 1 ngày).
+ */
+export function dataWarnings(dq: DataQuality): string[] {
+  return KEYS.filter((k) => k !== "sjc" && dq[k].status !== "ok").map((k) => {
+    const { asOfDate, ageDays } = dq[k];
+    return ageDays === null || asOfDate === null
+      ? `Chưa có dữ liệu ${LABELS[k]} — các tín hiệu cần số này tạm bỏ qua.`
+      : `Dữ liệu ${LABELS[k]} đã cũ ${ageDays} ngày (mốc ${asOfDate.split("-").reverse().join("/")}).`;
+  });
+}
+
 /** Tin Telegram chỉ khi trạng thái ĐỔI (hỏng 1 tin, phục hồi 1 tin) — cron chạy mỗi giờ. */
 export function dataQualityTransitions(
   prev: Record<string, string>,

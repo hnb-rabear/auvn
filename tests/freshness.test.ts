@@ -1,7 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { timeAgo, isGoldMarketClosed } from "../src/lib/freshness";
+import { timeAgo, isGoldMarketClosed, vnStamp } from "../src/lib/freshness";
 
 const NOW = Date.parse("2026-06-14T10:00:00Z");
+
+describe("vnStamp", () => {
+  it("đổi sang giờ VN, kể cả khi qua ngày và qua năm", () => {
+    expect(vnStamp("2026-12-24T06:31:47.988Z")).toBe("13:31 24/12");
+    expect(vnStamp("2026-12-31T18:05:00Z")).toBe("01:05 01/01");
+  });
+});
 
 describe("timeAgo", () => {
   it("vừa xong khi dưới 1 phút", () => {

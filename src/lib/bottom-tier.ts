@@ -104,7 +104,7 @@ export function computeTierEvidence(points: TimelinePoint[]): TierEvidence {
 export function tierEvidenceText(e: { train: TierEraStat; test: TierEraStat }): string {
   const f = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 0 });
   return (
-    `lịch sử bậc này đúng ${f(e.train.favPct)}% (2009–2018) / ${f(e.test.favPct)}% (2019–2026), ` +
+    `lịch sử bậc này đúng ${f(e.train.favPct)}% (2009–2018) / ${f(e.test.favPct)}% (2019–nay), ` +
     `so với nền ${f(e.train.basePct)}% / ${f(e.test.basePct)}% — ${e.train.clusters}/${e.test.clusters} đợt độc lập`
   );
 }

@@ -14,8 +14,8 @@
  *   (c) placebo       — cấu hình NGẪU NHIÊN trong lưới, cùng các năm, cùng số lần chọn
  *
  * ĐỌC KẾT QUẢ CHO ĐÚNG (giới hạn đã biết trước khi chạy): số fold năm không phải số mẫu độc
- * lập — cụm tín hiệu độc lập toàn lịch sử chỉ 10–15/giai đoạn (xem CLAUDE.md "Independent-
- * cluster counts"), nhiều fold sẽ có 0 tín hiệu. Vì vậy đầu ra chính của script này KHÔNG
+ * lập — cụm tín hiệu độc lập toàn lịch sử chỉ 10–15/giai đoạn (xem CLAUDE.md "Count
+ * independent clusters"), nhiều fold sẽ có 0 tín hiệu. Vì vậy đầu ra chính của script này KHÔNG
  * phải một con số % kèm CI, mà là:
  *   1. excess walk-forward gộp có > 0 không, và so với placebo thế nào;
  *   2. TÍNH ỔN ĐỊNH của việc tuyển chọn — mỗi fold chọn ra cấu hình gì, có hội tụ không.

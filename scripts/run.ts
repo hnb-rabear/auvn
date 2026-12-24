@@ -35,7 +35,7 @@ import {
 import { runBottom } from "../src/lib/bottom";
 import { computeTierEvidence } from "../src/lib/bottom-tier";
 import { effectiveRing } from "../src/lib/vn-gold";
-import { lastDateWhere, countRevisions, type InputDates } from "../src/lib/data-quality";
+import { assessDataQuality, countRevisions, dataWarnings, lastDateWhere, type InputDates } from "../src/lib/data-quality";
 import { closeBefore, worldVndPerLuong, premiumPct, rederivePremiums } from "../src/lib/premium";
 import { forwardFillBottomHistory, forwardFillBearAsOf } from "../src/lib/timeline";
 import { monitorBottom, type BottomHealth } from "./monitor-bottom";
@@ -135,7 +135,6 @@ async function main() {
     if (cached) {
       yieldRes = { ...cached, lastTs: null };
       console.log(`YIELD10Y: dùng cache nominal đã lưu (${cached.bars.length} phiên) — Yahoo không phản hồi.`);
-      warnings.push("Không lấy được lợi suất Mỹ 10 năm mới — dùng số liệu danh nghĩa đã lưu gần nhất.");
     } else {
       const fred = await fetchRealYield().catch(() => null);
       if (fred) {
@@ -158,11 +157,10 @@ async function main() {
     const cached = loadDxyCache();
     if (cached) {
       dxyRes = { bars: cached, source: "cache", lastTs: null };
-      warnings.push("Không lấy được DXY mới — dùng số liệu DXY đã lưu gần nhất.");
     }
   }
   if (dxyRes) console.log(`DXY: ${dxyRes.bars.length} bars (${dxyRes.source})`);
-  else warnings.push("Không lấy được DXY — tín hiệu USD tạm bỏ qua.");
+  else console.warn("DXY: không có nguồn lẫn cache.");
   // Fed: fetch được thì dùng + cache lại; hỏng thì lùi về chuỗi đã lưu để
   // macro không biến mất khỏi backtest chỉ vì FRED chập chờn một lần.
   let fed = fedRes;
@@ -180,33 +178,27 @@ async function main() {
         fedFromEffr = true;
         writeFileSync(FED_CACHE_FILE, JSON.stringify(fed, null, 1));
         console.log(`FED: cache + NY Fed EFFR (${fed.length} months) — FRED không phản hồi.`);
-        warnings.push("FRED không phản hồi — Fed lấy từ NY Fed EFFR (trung bình tháng).");
       } else {
-        console.log(`FED: dùng cache đã lưu (${fed.length} months) — FRED không phản hồi.`);
-        const lastFed = fed[fed.length - 1];
-        const fedAge = Math.round((Date.parse(today) - Date.parse(lastFed.date)) / 86_400_000);
-        warnings.push(
-          `Không lấy được lãi suất Fed mới — dùng số liệu đã lưu (mốc ${lastFed.date}, cũ ${fedAge} ngày).`
-        );
+        console.log(`FED: dùng cache đã lưu (${fed.length} months, mốc ${fed[fed.length - 1].date}) — FRED không phản hồi.`);
       }
     } else {
-      warnings.push("Không lấy được lãi suất Fed — tín hiệu lãi suất tạm bỏ qua.");
+      console.warn("FED: không có nguồn lẫn cache.");
     }
   }
   if (vnRes) console.log(`VN gold (${vnRes.source}):`, vnRes);
-  else
-    warnings.push(
-      `Không lấy được giá vàng VN hôm nay — dùng dữ liệu gần nhất. (${lastVnGoldError ?? "không rõ lỗi"})`
-    );
+  else console.warn(`VN gold: mọi nguồn lỗi, dùng dữ liệu gần nhất. (${lastVnGoldError ?? "không rõ lỗi"})`);
   // BTMC là nguồn DUY NHẤT còn báo giá nhẫn; fallback cafef vẫn trả SJC nên fetch
   // "thành công" trong khi nhẫn rơi về null và mất vĩnh viễn (8 phiên mất như vậy
-  // trước bản sửa https 2026-09-05). Ghi cảnh báo để lần sau thấy ngay tại analysis.json.
+  // trước bản sửa https 2026-09-05). Trên Actions đây là chuyện thường ngày (IP bị chặn, máy
+  // nhà bù) nên chỉ ghi log; giá nhẫn thật sự cũ thì dataWarnings() bên dưới báo.
   if (vnRes && vnRes.ringSell === null)
-    warnings.push(`Không lấy được giá nhẫn hôm nay (nguồn ${vnRes.source} không báo nhẫn).`);
+    console.warn(`Nhẫn: nguồn ${vnRes.source} không báo giá nhẫn lần này.`);
   if (usdVndRes) console.log(`USD/VND: ${usdVndRes.value} (${usdVndRes.source})`);
-  else warnings.push("Không lấy được tỷ giá USD/VND hôm nay.");
+  // Giữ cảnh báo theo lần gọi cho riêng tỷ giá: khi nguồn hỏng, tỷ giá gần nhất được chép vào
+  // dòng hôm nay nên tuổi trong dataQuality luôn là 0 và không thấy được nó cũ.
+  else warnings.push("Không lấy được tỷ giá USD/VND hôm nay — tạm dùng tỷ giá gần nhất.");
   if (yieldRes) console.log(`YIELD10Y: ${yieldRes.bars.length} bars (${yieldRes.source})`);
-  else warnings.push("Không lấy được lợi suất Mỹ 10 năm — tín hiệu lợi suất tạm bỏ qua.");
+  else console.warn("YIELD10Y: không có nguồn lẫn cache.");
 
   // xauUsd/premiumPct là cột DẪN XUẤT — tái suy ra từ bar hiện tại mỗi lần chạy để premium
   // chỉ phụ thuộc ngày (không phụ thuộc giờ cron) và tự lành khi Yahoo sửa lịch sử.
@@ -224,7 +216,7 @@ async function main() {
       const prevPts: { date: string; price: number }[] = JSON.parse(readFileSync(prevTlFile, "utf8")).points ?? [];
       const revised = countRevisions(prevPts, xauRes.bars);
       if (revised >= 5)
-        warnings.push(`Yahoo đã sửa ${revised} phiên GC=F quá khứ (lệch > 0,5%) — các số kiểm chứng có thể trôi, chạy lại test evidence.`);
+        warnings.push(`Yahoo vừa sửa ${revised} phiên giá vàng thế giới trong quá khứ (lệch > 0,5%) — điểm lịch sử và số kiểm chứng đã tính lại theo giá mới.`);
     } catch {
       /* timeline cũ hỏng: bỏ qua, lần sau so tiếp */
     }
@@ -366,6 +358,7 @@ async function main() {
     ring: { date: lastDateWhere(history, (e) => e.ringSell !== null), source: vnRes?.ringSell != null ? vnRes.source : "history" },
     usdVnd: { date: lastDateWhere(history, (e) => e.usdVnd !== null), source: usdVndRes?.source ?? "history" },
   };
+  warnings.push(...dataWarnings(assessDataQuality(inputDates, today)));
   const macroLevels = {
     dxy: lastBar(dxyRes?.bars)?.close ?? null,
     us10y: yieldRes && !yieldRes.real ? (lastBar(yieldRes.bars)?.close ?? null) : null,

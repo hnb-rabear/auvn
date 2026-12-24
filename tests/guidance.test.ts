@@ -66,7 +66,7 @@ describe("deriveGuidance — chênh VN cao = ghi chú chi phí, KHÔNG chặn", 
     expect(g.level).toBe("strong");
     expect(g.tone).toBe("buy");
     expect(g.how).toMatch(/Lưu ý chi phí/);
-    expect(g.how).toMatch(/đang mua đắt hơn giá thế giới/);
+    expect(g.how).toMatch(/SJC đang đắt hơn giá thế giới/);
     // không được tái xuất hiện lời khuyên timing đã bị bằng chứng bác
     expect(g.how).not.toMatch(/đợi chênh lệch hạ/);
   });

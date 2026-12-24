@@ -105,3 +105,9 @@ npx tsx scripts/bear-phase-cycles.ts            # chu kỳ acute→grind→recov
 ```
 
 Cấu hình + ngưỡng khai báo tại `src/lib/bear-dca.ts` — số evidence phải khớp doc này.
+
+## Ghi chép chuyển từ CLAUDE.md (2026-12-24)
+
+Giữ nguyên văn. CLAUDE.md chỉ còn quy tắc và lý do ngắn; chi tiết nằm ở đây.
+
+An independent **Bear DCA Advisor** layer (`src/lib/bear-dca.ts`, replaces AccumulationCard in the UI) classifies the market into 4 phases from drawdown-from-ATH + ddChange (bull / acute crash / recovery / grind) and suggests a buy-size multiplier per phase; hybrid (user can override the phase). Reaction-based, NOT prediction. Bottom Hunter, composite, presets, MA200, and multi-year trend prediction were all tested and REJECTED for this decision (forward-return signals don't help the 2–3yr cost objective; placebo near-matches). See `docs/bear-dca.md` (keep its evidence tables synced with the `bear-*-study.ts` scripts). Does NOT touch the composite, Bottom Hunter, or Accumulation brake. **Health monitor (`monitorBearDca`, fixed 2026-07-03):** scores ONLY bear cycles (≥6 required, else `insufficient` — bull cycles have q=1 and dilute the score to 0, which used to flag "degraded" spuriously), reports BOTH cost-basis (`recentImprPct`, bear cycles) and final-asset (`recentAssetImprPct`, whole window) vs flat, and `degraded` only below a −0.5pp noise band. **The Time Machine shows this layer's as-of multiplier via `bearDcaAt()`** (golden-tested ≡ `runBearDca`) — it previously surfaced the old Accumulation brake (×0.25) which contradicted this card on the same day. ddChange sign convention: positive = drawdown DEEPENING, unit "điểm %/tháng" (pp of dd, not price %).

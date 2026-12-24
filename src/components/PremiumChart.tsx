@@ -100,8 +100,7 @@ export default function PremiumChart({ analysis }: { analysis: Analysis }) {
       <p className="muted small">
         Đường vàng = SJC đắt hơn giá thế giới quy đổi bao nhiêu %. Vạch xanh (p20) / đỏ (p80) =
         chênh rẻ / đắt so với lịch sử tự thu thập — đây là <b>chi phí mua</b>, không phải điểm
-        mua-bán đã kiểm chứng (tự kiểm chứng:{" "}
-        <code>npx tsx scripts/premium-gate-study.ts</code>). Giai đoạn {series[0].date} →{" "}
+        mua-bán đã kiểm chứng. Giai đoạn {series[0].date} →{" "}
         {last.date}.
       </p>
     </section>

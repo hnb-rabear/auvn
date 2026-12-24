@@ -4,7 +4,7 @@
  * Câu hỏi: "chênh VN cao thì đợi chênh hạ rồi mua" có đúng không?
  * Trả lời bằng ĐÚNG kỳ hạn quyết định của nó (người mua hoãn vài ngày–vài tuần,
  * KHÔNG phải 126 phiên), đếm cụm độc lập trên lưới khối cố định như mọi CI khác
- * trong repo (xem CLAUDE.md "Cluster definition — use a fixed block grid").
+ * trong repo (xem CLAUDE.md "Count independent clusters, not days").
  *
  * Kết quả (2026-09-15, 583 phiên VN): H=5 SAI DẤU −5,2pt với 40 cụm — thừa công
  * suất để tin. Cổng bị HẠ CẤP thành ghi chú chi phí; xem docs/presets.md

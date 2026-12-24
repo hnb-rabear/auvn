@@ -120,8 +120,7 @@ Sau khi regenerate timeline walk-forward, `calc-fusion-evidence.ts` cho lại **
 ## Tái lập
 ```bash
 npx tsx scripts/fusion-study.ts        # A/B/C + 3 kiểm chứng robust cho B
-npx tsx scripts/calc-fusion-evidence.ts # 8 số HIGH_CONF_3M_EVIDENCE đúng cách test khóa
-npx tsx scripts/monitor-fusion.ts      # sức khỏe B-3m hiện tại
+npx tsx scripts/monitor-fusion.ts      # sức khỏe B-3m hiện tại + đúng các số trang đang hiển thị
 ```
 
-`HIGH_CONF_3M_EVIDENCE` trong `src/lib/fusion.ts` phải khớp section v4 này (khóa bằng `fusion.evidence.test.ts`).
+Từ 2026-12-24 số hiển thị trên trang do `fusionEvidence()` (`src/lib/evidence.ts`) tính từ timeline mỗi lần build, không còn hằng `HIGH_CONF_3M_EVIDENCE` chép tay. Các bảng ở trên là ảnh chụp theo ngày ghi trong đó: mỗi phiên có thêm một ngày đủ kỳ hạn nên số hiện tại lệch dần là bình thường (2026-12-24: 93,3% / 97,1%, 45/68 ngày = 9/7 đợt, toàn giai đoạn 95,6%). Bản cũ khóa hằng số bằng `toBe` nên CI đỏ 178 lượt liên tiếp từ 2026-11-16 mà không có lỗi code nào.

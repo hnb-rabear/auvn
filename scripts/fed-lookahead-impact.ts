@@ -105,9 +105,9 @@ for (const p of PRESETS) {
   );
 }
 
-// Khối evidence để dán vào PRESETS (đúng định dạng verify-preset-evidence sẽ chấm
-// sau khi cron dựng lại timeline bằng cache Fed đã sửa nhãn).
-console.log("\n=== evidence mới (dán vào src/lib/types.ts) ===");
+// Số kiểm chứng preset sau khi sửa nhãn Fed, để đối chiếu với docs/presets.md (trang tự tính
+// số hiển thị từ timeline: src/lib/evidence.ts).
+console.log("\n=== evidence mới ===");
 for (const p of PRESETS) {
   const h = String(p.horizonDays) as H;
   const pts = tl.points.filter((q) => q.returns[h] !== null);
