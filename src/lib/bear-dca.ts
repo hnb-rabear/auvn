@@ -40,22 +40,20 @@ export function qtyForPhase(phase: BearPhase, dd: number, pct2y: number | null):
   }
 }
 
-// Quy ước dấu THỐNG NHẤT với dòng "Gợi ý" trên card: ddChange dương = đáy SÂU THÊM
-// (điểm % của drawdown/tháng — không phải % giá, hai số lệch nhau khi dd sâu).
-function noteFor(phase: BearPhase, dd: number, ddChange: number, pct2y: number | null): string {
-  const ddP = Math.round(dd * 100);
-  const chP = Math.round(Math.abs(ddChange) * 100);
+/** Một câu giải thích mức mua của pha. Web gọi thẳng hàm này (đè pha thì đổi câu theo). */
+export function phaseNote(phase: BearPhase, dd: number, pct2y: number | null): string {
+  const lower = `thấp hơn đỉnh ${Math.round(dd * 100)}%`;
   switch (phase) {
     case "bull":
-      return "Thị trường không ở vùng Bear — gom đều tay.";
+      return `Giá gần đỉnh (${lower}): mua đều tay như mọi tháng.`;
     case "acute":
-      return `Giá đang sụp cấp tính (đáy sâu thêm +${chP} điểm %/tháng). Cách đỉnh ${ddP}% — dùng độ sâu để tính khối lượng.`;
+      return `Giá đang rơi nhanh, đã ${lower}. Rơi càng sâu thì mỗi tháng mua càng nhiều.`;
     case "recovery":
-      return `Giá đang hồi phục (đáy thu hẹp ${chP} điểm %/tháng). Gom mạnh ×1.5 — đây là cược giá tiếp tục lên.`;
+      return `Giá đang hồi từ đáy, còn ${lower}.`;
     case "grind":
       return pct2y !== null
-        ? `Bear rỉ máu. Giá ở percentile ${Math.round(pct2y * 100)}% của 2 năm gần — dùng vị trí giá để tính khối lượng.`
-        : "Bear rỉ máu. Chưa đủ dữ liệu pct2y — dùng mức trung bình.";
+        ? `Giá giảm chậm kéo dài, ${lower}. Hôm nay giá cao hơn ${Math.round(pct2y * 100)}% số ngày trong 2 năm qua; càng rẻ thì mua càng nhiều.`
+        : `Giá giảm chậm kéo dài, ${lower}. Chưa đủ 2 năm dữ liệu để xếp giá rẻ hay đắt.`;
   }
 }
 
@@ -162,7 +160,7 @@ export function runBearDca(points: BearDcaPoint[]): BearDcaAnalysis {
     dd42Pct: trailingDrawdownPct(prices, last),
     mult,
     recoveryRisk: phase === "recovery",
-    note: noteFor(phase, ddNow, ddChange, pct2y),
+    note: phaseNote(phase, ddNow, pct2y),
   };
 }
 

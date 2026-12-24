@@ -22,10 +22,10 @@ export const BOTTOM_TIER_LABEL: Record<BottomTier, string> = {
 };
 
 /** lớp màu CSS theo bậc (tái dùng lớp buy/neutral/sell sẵn có) */
-export const TIER_CLASS: Record<BottomTier, "buy" | "neutral" | "sell"> = {
+export const TIER_CLASS: Record<BottomTier, "buy" | "neutral"> = {
   high: "buy",
   normal: "neutral",
-  low: "sell",
+  low: "neutral", // xa đáy là bối cảnh, không phải lỗi hay thua lỗ
 };
 
 /** bin cao nhất của binEdges [-40,0,40] ⇒ 3. Khớp HIGH_CONFIDENCE_BIN của fusion. */
@@ -104,7 +104,7 @@ export function computeTierEvidence(points: TimelinePoint[]): TierEvidence {
 export function tierEvidenceText(e: { train: TierEraStat; test: TierEraStat }): string {
   const f = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 0 });
   return (
-    `lịch sử bậc này đúng ${f(e.train.favPct)}% (2009–2018) / ${f(e.test.favPct)}% (2019–nay), ` +
-    `so với nền ${f(e.train.basePct)}% / ${f(e.test.basePct)}% — ${e.train.clusters}/${e.test.clusters} đợt độc lập`
+    `Trong quá khứ, những ngày như hôm nay gần đáy ${f(e.train.favPct)}% số lần (2009–2018) và ${f(e.test.favPct)}% (2019–nay); ` +
+    `ngày bất kỳ là ${f(e.train.basePct)}% và ${f(e.test.basePct)}%. Đếm trên ${e.train.clusters} và ${e.test.clusters} đợt.`
   );
 }

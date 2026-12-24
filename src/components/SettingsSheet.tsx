@@ -1,139 +1,167 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
+  CRITERION_LABELS,
   PRESETS,
   type Preset,
-  type Zone,
   type CriterionKey,
   type CriterionResult,
   type PresetHealthFile,
 } from "@/lib/types";
-import { zoneClass } from "@/lib/settings";
-import type { Evidence } from "@/lib/evidence";
+import { HORIZON_LABEL, parseChi } from "@/lib/settings";
 
-interface SettingsSheetProps {
-  open: boolean;
-  onClose: () => void;
-  criteria: CriterionResult[];
-  weights: Record<CriterionKey, number>;
-  preset: Preset | null;
-  customized: boolean;
-  health: PresetHealthFile;
-  evidence: Evidence;
-  composite: number;
-  zone: Zone;
-  verdictLabel: string;
-  applyPreset: (id: string | null) => void;
-  setWeight: (k: CriterionKey, v: number) => void;
-}
+/** mở để làm gì: "chi" = thẳng tới ô số chỉ mỗi tháng */
+export type SheetTarget = "all" | "chi";
 
-const pct = (v: number | null) => (v === null ? "—" : `${v.toLocaleString("vi-VN")}%`);
-const fmt = (n: number) =>
-  (n > 0 ? "+" : "") + n.toLocaleString("vi-VN", { maximumFractionDigits: 1 });
+const fmtChi = (v: number) => v.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
 
+/**
+ * Hai điều chỉ người dùng biết: định giữ bao lâu và mỗi tháng mua bao nhiêu. Trọng số thô nằm
+ * trong phần gập, vì chạm nhầm một thanh trượt là rời khỏi mọi chế độ đã kiểm chứng.
+ * <dialog> gốc lo sẵn: khóa tiêu điểm trong hộp, Esc, lớp phủ, trả tiêu điểm về nút đã mở.
+ */
 export default function SettingsSheet({
-  open,
+  target,
   onClose,
   criteria,
   weights,
   preset,
   customized,
   health,
-  evidence,
-  composite,
-  zone,
-  verdictLabel,
   applyPreset,
   setWeight,
-}: SettingsSheetProps) {
-  const closeRef = useRef<HTMLButtonElement>(null);
-  // Mở: đưa tiêu điểm bàn phím vào sheet; đóng: trả về nút đã mở. Effect riêng chỉ theo `open`,
-  // vì `onClose` đổi mỗi lần trang vẽ lại và sẽ giật tiêu điểm khỏi slider.
-  useEffect(() => {
-    if (!open) return;
-    const opener = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus({ preventScroll: true });
-    return () => opener?.focus({ preventScroll: true });
-  }, [open]);
+  baseChi,
+  onBaseChiChange,
+}: {
+  /** null = đang đóng */
+  target: SheetTarget | null;
+  onClose: () => void;
+  criteria: CriterionResult[];
+  weights: Record<CriterionKey, number>;
+  preset: Preset | null;
+  customized: boolean;
+  health: PresetHealthFile;
+  applyPreset: (id: string | null) => void;
+  setWeight: (k: CriterionKey, v: number) => void;
+  baseChi: number;
+  onBaseChiChange: (chi: number) => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const chiRef = useRef<HTMLInputElement>(null);
+  const uid = useId();
+  // Chữ đang gõ chỉ lấy lại từ số đã lưu lúc MỞ hộp: đồng bộ theo baseChi thì "2,5" xóa thành
+  // "2," bị viết lại thành "2", gõ tiếp 7 ra 27 chỉ.
+  const [chiText, setChiText] = useState(fmtChi(baseChi));
+  useEffect(() => setChiText(fmtChi(baseChi)), [target]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** bấm giữ trong hộp rồi nhả ra ngoài (bôi đen số) không được đóng hộp */
+  const pressedBackdrop = useRef(false);
+  const chiBad = parseChi(chiText) === null;
 
-  // Khóa cuộn body + đóng bằng Esc khi sheet mở.
   useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
+    const d = dialogRef.current;
+    if (!d) return;
+    if (target === null) {
+      if (d.open) d.close();
+      return;
+    }
+    if (!d.open) d.showModal();
+    if (target === "chi") {
+      chiRef.current?.focus();
+      chiRef.current?.select();
+    }
+  }, [target]);
+
+  const holds: { id: string | null; label: string; hint: string }[] = [
+    { id: null, label: "Chưa biết", hint: "(xem cả ba kỳ hạn)" },
+    ...PRESETS.map((p) => ({
+      id: p.id,
+      label: `Khoảng ${HORIZON_LABEL[p.horizonDays]}`,
+      hint: health.items.find((i) => i.presetId === p.id)?.status === "degraded" ? "⚠ đang kém trên dữ liệu mới" : "",
+    })),
+  ];
 
   return (
-    <>
-      <div
-        className={`sheet-overlay ${open ? "open" : ""}`}
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div
-        className={`sheet ${open ? "open" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Thiết lập preset và trọng số"
-        aria-hidden={!open}
-        // Đóng = ẩn hẳn khỏi luồng Tab: aria-hidden + dịch ra ngoài màn hình vẫn để
-        // slider/nút nhận focus, người dùng bàn phím lạc vào panel vô hình.
-        inert={!open}
-      >
-        <div className="sheet-handle" />
+    <dialog
+      ref={dialogRef}
+      className="sheet"
+      aria-labelledby={`${uid}-title`}
+      onClose={onClose}
+      onPointerDown={(e) => {
+        pressedBackdrop.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => e.target === e.currentTarget && pressedBackdrop.current && onClose()}
+    >
+      <div className="sheet-body">
         <div className="sheet-head">
-          <strong>Thiết lập</strong>
-          <button ref={closeRef} className="sheet-close" onClick={onClose} aria-label="Đóng">
+          <h2 id={`${uid}-title`}>Thiết lập</h2>
+          <button className="sheet-close" onClick={onClose} aria-label="Đóng">
             ✕
           </button>
         </div>
 
-        {/* Dải verdict ghim — cập nhật realtime theo prop từ Dashboard */}
-        <div className="sheet-verdict">
-          <span className={`v-zone ${zoneClass(zone)}`}>{verdictLabel}</span>
-          <span className="muted">điểm {fmt(composite)}</span>
-        </div>
-
-        {/* Chip preset */}
-        <div className="preset-row">
-          <button
-            className={`iconbtn ${!preset && !customized ? "active" : ""}`}
-            onClick={() => applyPreset(null)}
-          >
-            Toàn cảnh
-          </button>
-          {PRESETS.map((p) => {
-            const ev = evidence.presets[p.id];
-            const hStatus = health.items.find((i) => i.presetId === p.id)?.status;
-            return (
-              <button
-                key={p.id}
-                className={`iconbtn ${preset?.id === p.id ? "active" : ""}`}
-                onClick={() => applyPreset(p.id)}
-                title={`Đúng ${pct(ev.trainFav)} (2009–2018) / ${pct(ev.testFav)} (2019–nay)`}
-              >
-                {hStatus === "degraded" ? "⚠ " : ""}
-                {p.label}
+        <fieldset className="hold">
+          <legend>Bạn định giữ vàng bao lâu?</legend>
+          {holds.map((h) => (
+            <label key={h.label}>
+              <input
+                type="radio"
+                name={`${uid}-hold`}
+                checked={!customized && (preset?.id ?? null) === h.id}
+                onChange={() => applyPreset(h.id)}
+              />
+              <span>
+                {h.label}
+                {h.hint && <span className="muted"> {h.hint}</span>}
+              </span>
+            </label>
+          ))}
+          {customized && (
+            <p className="hold-custom">
+              Đang dùng trọng số bạn tự chỉnh, chưa kiểm chứng.{" "}
+              <button className="iconbtn small-btn" onClick={() => applyPreset(null)}>
+                Về mặc định
               </button>
-            );
-          })}
+            </p>
+          )}
+          <p className="muted">
+            Thử lại trên những năm chưa dùng để chọn công thức, chỉ kỳ 1 tháng còn hơn mua vào ngày bất kỳ; kỳ 3 và
+            6 tháng thì không.
+          </p>
+        </fieldset>
+
+        <div className="chi-field">
+          <label htmlFor={`${uid}-chi`}>Mỗi tháng bạn thường mua bao nhiêu chỉ?</label>
+          <input
+            ref={chiRef}
+            id={`${uid}-chi`}
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            value={chiText}
+            aria-invalid={chiBad}
+            aria-describedby={`${uid}-chi-note`}
+            onChange={(e) => {
+              setChiText(e.target.value);
+              const n = parseChi(e.target.value);
+              if (n !== null && n !== baseChi) onBaseChiChange(n);
+            }}
+            onKeyDown={(e) => e.key === "Enter" && !chiBad && onClose()}
+          />
+          <p id={`${uid}-chi-note`} className={chiBad ? "field-error" : "muted"} role={chiBad ? "alert" : undefined}>
+            {chiBad
+              ? `Nhập số từ 0,1 đến 100. Trang vẫn tính theo ${fmtChi(baseChi)} chỉ.`
+              : "Trang nhân số này với mức mua gợi ý của tháng. Chỉ lưu trên máy bạn."}
+          </p>
         </div>
 
-        {/* Slider trọng số */}
-        <div className="settings">
+        <details className="answer-more sheet-weights">
+          <summary>Tự chỉnh trọng số (chưa kiểm chứng)</summary>
+          <p className="muted">Kéo một thanh là trang chấm theo trọng số của bạn, không theo kỳ hạn đã chọn ở trên.</p>
           {criteria.map((c) => (
             <label key={c.key} className="slider-row">
               <span>
-                {c.label} — {Math.round(weights[c.key] * 100)}%
+                {CRITERION_LABELS[c.key]}: {Math.round(weights[c.key] * 100)}%
               </span>
               <input
                 type="range"
@@ -144,31 +172,8 @@ export default function SettingsSheet({
               />
             </label>
           ))}
-        </div>
-
-        {/* Giải thích thu gọn — sheet mặc định ngắn, không cuộn */}
-        <details className="acc">
-          <summary className="acc-sum">
-            <span className="acc-sum-text">
-              <span className="acc-sum-title">Giải thích</span>
-            </span>
-            <span className="acc-chev">▸</span>
-          </summary>
-          <div className="acc-body">
-            <p className="muted small">
-              <b>Toàn cảnh</b> đếm xem mấy trong ba kỳ hạn (1, 3, 6 tháng) đang báo mua. Chọn riêng{" "}
-              <b>một kỳ hạn</b> thì trang chỉ nhìn kỳ đó. Công thức của ba kỳ hạn được chọn từ 17 năm dữ
-              liệu và hơn mức nền ở cả trước lẫn sau 2019. Giới hạn đã đo: khi chọn công thức chỉ bằng dữ
-              liệu có trước năm đang chấm, chỉ kỳ 1 tháng còn hơn nền; kỳ 3 và 6 tháng thua nền. Hãy đọc
-              các tỉ lệ đó như mô tả quá khứ.
-            </p>
-            <p className="muted">
-              Điểm tổng hợp tính lại ngay theo trọng số bạn chọn. Lưu trên máy bạn. Kéo
-              slider sẽ thoát chế độ preset. Lưu ý: bảng % kiểm chứng tính theo trọng số mặc định.
-            </p>
-          </div>
         </details>
       </div>
-    </>
+    </dialog>
   );
 }

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #0e0c08;
   --card: #181410;
   --card2: #1f1a14;
@@ -9,6 +10,58 @@
   --sell: #e05c5c;
   --neutral: #b0a890;
   --border: #2c251c;
+  --warn-text: #ffd27a;
+  --warn-bg: #3a2c12;
+  --warn-border: #8a6a20;
+  --info-bg: #1d2330;
+  --info-border: #34415c;
+  --sjc: #7fb1e0;
+  --exp: #5ca8e0;
+  --gauge-mid: #6d6a55;
+  --needle-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+  --track: rgba(255, 255, 255, 0.1);
+  --buy-tint: rgba(76, 201, 122, 0.15);
+  --buy-edge: rgba(76, 201, 122, 0.4);
+  --neutral-tint: rgba(176, 168, 144, 0.12);
+  --neutral-edge: rgba(176, 168, 144, 0.35);
+  --gold-edge: #e6b84c33;
+  /* độ mờ: nền sáng cần đậm hơn mới đủ tương phản */
+  --tail-opacity: 0.5;
+  --ref-opacity: 0.6;
+}
+
+/* nền sáng theo cài đặt máy (xem ngoài trời) */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f6f2ea;
+    --card: #fffdf9;
+    --card2: #f3eee4;
+    --text: #221d15;
+    --muted: #625949;
+    --gold: #755300;
+    --buy: #176636;
+    --sell: #a82828;
+    --neutral: #5c5540;
+    --border: #ddd5c6;
+    --warn-text: #8a4200;
+    --warn-bg: #fceccb;
+    --warn-border: #b98426;
+    --info-bg: #e8eef9;
+    --info-border: #b4c2dd;
+    --sjc: #2a68a0;
+    --exp: #1c6a99;
+    --gauge-mid: #bdb69c;
+    --needle-shadow: 0 0 0 2px var(--card); /* viền phẳng, không đổ bóng */
+    --track: rgba(34, 29, 21, 0.1);
+    --buy-tint: color-mix(in srgb, var(--buy) 15%, transparent);
+    --buy-edge: color-mix(in srgb, var(--buy) 40%, transparent);
+    --neutral-tint: color-mix(in srgb, var(--neutral) 12%, transparent);
+    --neutral-edge: color-mix(in srgb, var(--neutral) 35%, transparent);
+    --gold-edge: color-mix(in srgb, var(--gold) 20%, transparent);
+    --tail-opacity: 0.8;
+    --ref-opacity: 0.85;
+  }
 }
 
 * {
@@ -54,10 +107,14 @@ body {
   color: var(--muted);
 }
 
+.freshness-top.asof {
+  color: var(--gold);
+}
+
 .freshness-top.warn {
-  color: #ffd27a;
-  background: #3a2c12;
-  border: 1px solid #8a6a20;
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
   border-radius: 8px;
   padding: 8px 12px;
 }
@@ -70,19 +127,6 @@ body {
   border-radius: 12px;
   margin-bottom: 12px;
   font-size: 0.95rem;
-}
-.answer-asof {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 0;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  background: var(--card2);
-  border-radius: 12px 12px 0 0;
-  color: var(--gold);
 }
 .answer-pair {
   display: grid;
@@ -125,11 +169,15 @@ body {
   white-space: nowrap;
   line-height: 1.25;
 }
+.answer-edit {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .answer-cell.buy .answer-main {
   color: var(--buy);
-}
-.answer-cell.sell .answer-main {
-  color: var(--sell);
 }
 .answer.stale .answer-main {
   color: var(--muted);
@@ -155,6 +203,13 @@ body {
 .price-block dt {
   color: var(--muted);
 }
+/* giá trị ngắn không xuống dòng, nhãn nhường chỗ trước */
+.answer-rows dt {
+  flex: 1 0 min(8.4rem, 40%);
+}
+.answer-rows dd {
+  flex: 0 1 auto;
+}
 .answer-rows dd,
 .price-block dd {
   margin: 0;
@@ -165,6 +220,9 @@ body {
 .answer-more,
 .price-more {
   padding: 0 14px;
+}
+.card .answer-more {
+  padding: 0;
 }
 .answer-more > summary,
 .price-more > summary {
@@ -211,7 +269,7 @@ body {
 .price-warn {
   margin: 4px 14px 8px;
   font-size: 0.875rem;
-  color: #ffd27a;
+  color: var(--warn-text);
 }
 
 /* ── Bảng kiểm chứng tín hiệu mua ── */
@@ -265,6 +323,9 @@ body {
 .asof-bar b.buy {
   color: var(--buy);
 }
+.asof-bar b.sell {
+  color: var(--sell);
+}
 .evidence > p {
   margin: 12px 0 0;
 }
@@ -289,7 +350,12 @@ body {
   font-size: 0.9rem;
 }
 
-.iconbtn:hover {
+.iconbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.iconbtn:not(:disabled):hover {
   border-color: var(--gold);
 }
 
@@ -301,26 +367,17 @@ body {
 }
 
 .banner.warn {
-  background: #3a2c12;
-  border: 1px solid #8a6a20;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
 }
 
 .banner.info {
-  background: #1d2330;
-  border: 1px solid #34415c;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
 }
 
 .banner.small {
   font-size: 0.875rem;
-}
-
-.verdict {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px 16px;
-  text-align: center;
-  margin-bottom: 14px;
 }
 
 .gauge {
@@ -332,7 +389,7 @@ body {
   position: relative;
   height: 10px;
   border-radius: 5px;
-  background: linear-gradient(90deg, var(--sell), #6d6a55 50%, var(--buy));
+  background: linear-gradient(90deg, var(--gauge-mid) 50%, var(--buy));
   opacity: 0.9;
 }
 
@@ -353,7 +410,7 @@ body {
   margin-left: -2px;
   background: var(--text);
   border-radius: 2px;
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--needle-shadow);
 }
 
 .gauge-scale {
@@ -362,42 +419,6 @@ body {
   font-size: 0.875rem;
   color: var(--muted);
   margin-top: 4px;
-}
-
-.customized {
-  color: var(--gold);
-  font-size: 0.875rem;
-}
-
-.freshness {
-  margin-top: 10px;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.price-item {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.price-item span {
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.price-item b {
-  font-size: 0.98rem;
-}
-/* .price-item là flex-column nên chip con sẽ kéo hết bề rộng — bó lại vừa nội dung. */
-.price-item .chip {
-  align-self: flex-start;
-  font-size: 0.875rem;
-  padding: 1px 7px;
 }
 
 .card {
@@ -414,45 +435,6 @@ body {
   align-items: baseline;
   gap: 10px;
   flex-wrap: wrap;
-}
-
-.guidance {
-  border-left: 4px solid var(--neutral);
-}
-.guidance.buy {
-  border-left-color: var(--buy);
-}
-.guidance.sell {
-  border-left-color: var(--sell);
-}
-.guidance-when {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 4px 0 6px;
-}
-.guidance.buy .guidance-when {
-  color: var(--buy);
-}
-.guidance.sell .guidance-when {
-  color: var(--sell);
-}
-.guidance-how {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 8px;
-}
-.guidance-reasons {
-  list-style: none;
-  margin: 0 0 6px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.guidance-reasons li::before {
-  content: "· ";
 }
 
 .card h2 {
@@ -504,21 +486,15 @@ button.chip {
 }
 
 .chip.buy {
-  background: rgba(76, 201, 122, 0.15);
+  background: var(--buy-tint);
   color: var(--buy);
-  border: 1px solid rgba(76, 201, 122, 0.4);
-}
-
-.chip.sell {
-  background: rgba(224, 92, 92, 0.13);
-  color: var(--sell);
-  border: 1px solid rgba(224, 92, 92, 0.4);
+  border: 1px solid var(--buy-edge);
 }
 
 .chip.neutral {
-  background: rgba(176, 168, 144, 0.12);
+  background: var(--neutral-tint);
   color: var(--neutral);
-  border: 1px solid rgba(176, 168, 144, 0.35);
+  border: 1px solid var(--neutral-edge);
 }
 
 .sig-label {
@@ -539,58 +515,32 @@ button.chip {
   font-size: 0.875rem;
 }
 
-td.buy {
-  color: var(--buy);
-}
-
-td.sell {
-  color: var(--sell);
-}
-
-td.neutral {
-  color: var(--neutral);
-}
-
-.bt-table-wrap {
-  overflow-x: auto;
-}
-
 .bt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
-
 .bt-table th,
 .bt-table td {
   text-align: left;
-  padding: 6px 8px;
+  vertical-align: top;
+  padding: 8px 8px 8px 0;
   border-bottom: 1px solid var(--border);
-  white-space: nowrap;
 }
-
-.bt-table th {
+.bt-table thead th {
+  font-size: 0.875rem;
+  font-weight: 400;
   color: var(--muted);
+}
+.bt-table tbody th {
   font-weight: 600;
 }
-
-@media (max-width: 520px) {
-  /* 5 cột phải lọt màn 320px: hẹp lề, cho chữ xuống dòng */
-  .bt-table th,
-  .bt-table td {
-    padding: 6px 4px;
-    white-space: normal;
-  }
-  .bt-table td:nth-child(2) {
-    white-space: nowrap;
-  }
-}
-
-.preset-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+.bt-table tbody th span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .iconbtn.active {
@@ -598,7 +548,7 @@ td.neutral {
   color: var(--gold);
 }
 
-.settings .slider-row {
+:is(.sheet, .pc) .slider-row {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -606,60 +556,8 @@ td.neutral {
   font-size: 0.9rem;
 }
 
-.settings input[type="range"] {
+:is(.sheet, .pc) input[type="range"] {
   accent-color: var(--gold);
-}
-
-/* slider ngưỡng thử trong máy thời gian — ngoài .settings nên cần tự trải hết bề ngang */
-.tm-exp {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 8px 0 10px;
-  font-size: 0.9rem;
-}
-
-.tm-exp input[type="range"] {
-  width: 100%;
-  accent-color: var(--gold);
-}
-
-/* chọn khung thời gian hiển thị bằng 2 ô ngày from/to */
-.tm-daterange {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.tm-daterange input[type="date"] {
-  color-scheme: dark;
-  background: var(--card2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-size: 0.875rem;
-  font-family: inherit;
-}
-
-.tm-daterange input[type="date"]:focus-visible {
-  outline: 1px solid var(--gold);
-}
-
-/* ô "mức thường" (chỉ/tháng) trên card Mức mua tháng này */
-.dca-chi input {
-  width: 4.5em;
-  background: var(--card2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-size: 0.9rem;
-  font-family: inherit;
-}
-
-.dca-chi input:focus-visible {
-  outline: 1px solid var(--gold);
 }
 
 .spark {
@@ -671,25 +569,42 @@ td.neutral {
   margin-bottom: 8px;
 }
 
-/* chart TimeMachine — class riêng, KHÔNG đụng .spark (dùng chung PremiumChart) */
-/* biểu đồ pan/zoom dùng chung (PanZoomChart — PriceChart · TimeMachine · BearDownsideCard).
-   margin ở wrapper, KHÔNG ở svg, để wrapper cao đúng bằng SVG ⇒ overlay marker khớp tuyệt đối. */
+/* biểu đồ pan/zoom (PanZoomChart).
+   margin ở wrapper, KHÔNG ở svg, để .pzc-plot cao đúng bằng SVG ⇒ overlay marker khớp tuyệt đối. */
 .pzc-wrap {
-  position: relative;
   margin-bottom: 6px;
+}
+/* vùng vẽ: SVG, marker và nhãn cùng 1 hộp */
+.pzc-plot,
+.premium-plot {
+  position: relative;
+}
+/* lề phải dành cho nhãn giá / percentile — ngoài vùng vẽ */
+.pzc-wrap.axis .pzc-plot,
+.pzc-wrap.axis .pzc-dates,
+.premium-plot {
+  margin-right: 4rem;
+}
+.pzc-dates {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 .pzc-chart {
   width: 100%;
+  height: 160px;
   display: block;
   background: var(--card2);
   border-radius: 8px;
-  touch-action: none; /* pan/pinch không cuộn trang */
+  touch-action: pan-y; /* vuốt dọc vẫn cuộn trang; kéo ngang + pinch do code xử lý */
   user-select: none;
   cursor: crosshair;
 }
 
 /* marker overlay — luôn tròn (SVG circle bị preserveAspectRatio:none kéo méo).
-   inset:0 phủ đúng chiều cao SVG (.pzc-wrap cao bằng SVG) ⇒ chấm khớp đường giá. */
+   inset:0 phủ đúng chiều cao SVG (.pzc-plot cao bằng SVG) ⇒ chấm khớp đường giá. */
 .tm-markers {
   position: absolute;
   inset: 0;
@@ -706,201 +621,112 @@ td.neutral {
   transform: translate(-50%, -50%);
 }
 .tm-mk.buy,
-.tm-mk.sell,
+.tm-mk.low,
 .tm-mk.cursor {
   border-radius: 50%;
 }
 .tm-mk.buy {
   width: 7px;
   height: 7px;
-  background: #4cc97a;
+  background: var(--buy);
   opacity: 0.85;
 }
-.tm-mk.sell {
+.tm-mk.low {
   width: 7px;
   height: 7px;
-  background: #e05c5c;
+  background: var(--neutral);
   opacity: 0.8;
 }
 .tm-mk.exp {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  border: 1.3px solid #5ca8e0;
+  border: 1.3px solid var(--exp);
   box-sizing: border-box;
   opacity: 0.85;
 }
 .tm-mk.cursor {
   width: 8px;
   height: 8px;
-  background: #ece5d8;
+  background: var(--text);
 }
 .tm-markers.dense .tm-mk.buy,
-.tm-markers.dense .tm-mk.sell {
+.tm-markers.dense .tm-mk.low {
   width: 5px;
   height: 5px;
+}
+.tm-markers.dense .tm-mk.start {
+  width: 6px;
+  height: 6px;
 }
 .tm-markers.dense .tm-mk.exp {
   width: 6px;
   height: 6px;
 }
-/* nút nổi nhảy tín hiệu mua — 2 mép chart */
-.tm-fab {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(21, 19, 15, 0.82);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.tm-fab.left { left: 6px; }
-.tm-fab.right { right: 6px; }
-.tm-fab:disabled { opacity: 0.3; cursor: default; }
-
-/* nhãn ngày ở 2 góc trên của chart — biết khung thời gian khi vuốt */
-.tm-edge {
-  position: absolute;
-  top: 6px;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  background: rgba(21, 19, 15, 0.7);
-  padding: 1px 6px;
-  border-radius: 5px;
-  pointer-events: none;
-  white-space: nowrap;
-}
-.tm-edge.from { left: 6px; }
-.tm-edge.to { right: 6px; }
-
-/* BearDownsideCard v3 — bảng 3 dòng thay khối kỳ hạn (hết scroll ngang mobile, CSS riêng không đụng .bt-table) */
-.bdo-table-wrap {
-  overflow-x: auto;
-}
+/* Triển vọng: bảng khi đủ rộng; mỗi kỳ hạn một khối trên điện thoại và trong cột trái của màn 2 cột */
 .bdo-table {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
 }
 .bdo-table th,
 .bdo-table td {
   text-align: left;
-  padding: 6px 6px;
+  vertical-align: top;
+  padding: 8px 10px 8px 0;
   border-bottom: 1px solid var(--border);
 }
-.bdo-table th:first-child,
-.bdo-table td:first-child {
-  width: 12%;
+.bdo-table thead th {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
-@media (max-width: 480px) {
-  .bdo-table {
-    font-size: 0.875rem;
+@media (max-width: 640px), (min-width: 1000px) {
+  .bdo-table thead {
+    display: none;
+  }
+  .bdo-table tr {
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
   }
   .bdo-table th,
   .bdo-table td {
-    padding: 4px 4px;
+    display: block;
+    border: 0;
+    padding: 2px 0;
   }
-}
-/* khung thời gian — chạm: cuộn ngang gốc trình duyệt (pan-x, không code kéo tay riêng);
-   chuột: kéo-thả để cuộn (xem .bdo-sparkwrap pointer handlers trong component) vì
-   overflow-x:auto gốc không tự hỗ trợ kéo bằng chuột như chạm/trackpad. Kéo dọc vẫn
-   nổi lên cuộn trang bình thường. */
-.bdo-winbtns {
-  display: flex;
-  gap: 6px;
-  margin: 0.2rem 0;
-}
-.bdo-dateband {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 0.6rem;
-}
-.bdo-dateband input[type="date"] {
-  color-scheme: dark;
-  background: var(--card2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-size: 0.875rem;
-  font-family: inherit;
-}
-.bdo-dateband input[type="date"]:focus-visible {
-  outline: 1px solid var(--gold);
-}
-
-/* dải ngày + zone dán ngay dưới chart */
-.tm-dateband {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 2px 0 10px;
-}
-.tm-dateband .d { font-weight: 700; }
-
-/* hàng kết quả 1T/3T/6T gọn 1 dải */
-.tm-results {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  font-size: 0.875rem;
-  margin: 8px 0;
-}
-.tm-results .r b.buy { color: var(--buy); }
-.tm-results .r b.sell { color: var(--sell); }
-.tm-results .r.hl { font-weight: 700; }
-
-/* gauge săn đáy as-of-ngày trong Time Machine (mượn màu .bottom-gauge-pct, cỡ nhỏ hơn) */
-.tm-bottom {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin: 6px 0 10px;
-}
-.tm-bottom-item {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.tm-bottom .bottom-gauge-pct {
-  font-size: 1.15rem;
-}
-
-/* panel ⚙ tùy chọn phụ */
-.tm-gear {
-  background: var(--card2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  .bdo-table td[data-label] {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+  }
+  .bdo-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+  }
 }
 
 .premium-spark {
   height: 160px;
+  margin-bottom: 0;
 }
-
-.tm-zoom {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+.premium-label,
+.premium-dot {
+  position: absolute;
+  left: 100%;
+  transform: translateY(-50%);
+}
+.premium-label {
+  padding-left: 6px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.premium-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text);
+  transform: translate(-50%, -50%);
 }
 
 .iconbtn.small-btn {
@@ -908,99 +734,10 @@ td.neutral {
   font-size: 0.875rem;
 }
 
-/* khung thời gian ngắn: mobile hiện "1T/3T", PC hiện đầy đủ */
-.tm-zoom-full {
-  display: none;
-}
-.tm-zoom-short {
-  display: inline;
-}
-@media (min-width: 520px) {
-  .tm-zoom-full {
-    display: inline;
-  }
-  .tm-zoom-short {
-    display: none;
-  }
-}
-
-.tm-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-left: auto;
-  cursor: pointer;
-  user-select: none;
-}
-
-.tm-toggle input {
-  accent-color: var(--sell);
-}
-
-.tm-zone {
-  font-weight: 800;
-  font-size: 1.05rem;
-}
-
-.tm-zone.buy {
-  color: var(--buy);
-}
-
-.tm-zone.sell {
-  color: var(--sell);
-}
-
-.tm-zone.neutral {
-  color: var(--neutral);
-}
-
-.tm-scores {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 10px 0;
-  font-size: 0.875rem;
-}
-
-.tm-score b.buy {
-  color: var(--buy);
-}
-
-.tm-score b.sell {
-  color: var(--sell);
-}
-
-.tm-score b.neutral {
-  color: var(--neutral);
-}
-
-.tm-verdict {
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.tm-verdict.buy {
-  color: var(--buy);
-}
-
-.tm-verdict.sell {
-  color: var(--sell);
-}
-
-.bottom-gauges { display: flex; gap: 16px; flex-wrap: wrap; }
-.bottom-gauge { flex: 1; min-width: 220px; }
-.bottom-gauge-title { font-weight: 600; margin-bottom: 4px; }
-.bottom-gauge-pct { font-size: 28px; font-weight: 700; }
-.bottom-gauge-pct.buy { color: var(--buy); }
-.bottom-gauge-pct.sell { color: var(--sell); }
-.bottom-gauge-pct.neutral { color: var(--neutral); }
-.bottom-gauge-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; margin: 4px 0; }
+.bottom-gauge-bar { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; margin: 4px 0; }
 .bottom-gauge-fill { height: 100%; }
 .bottom-gauge-fill.buy { background: var(--buy); }
-.bottom-gauge-fill.sell { background: var(--sell); }
 .bottom-gauge-fill.neutral { background: var(--neutral); }
-.bottom-gauge-drivers { font-size: 0.875rem; padding-left: 16px; margin: 4px 0; }
-
 .disclaimer {
   margin-top: 18px;
   font-size: 0.875rem;
@@ -1014,11 +751,9 @@ td.neutral {
   margin-top: 8px;
   font-size: 0.875rem;
   color: var(--muted);
-  opacity: 0.6;
 }
 
-/* ── Hero: dòng cô đọng zone · điểm · gần đáy dưới phần gợi ý ── */
-/* ── Accordion (details/summary) cho 6 phần phân tích ── */
+/* ── Phần gập (Acc) ── */
 .acc {
   background: var(--card);
   border: 1px solid var(--border);
@@ -1027,7 +762,7 @@ td.neutral {
   overflow: hidden;
 }
 .acc[open] {
-  border-color: #e6b84c33;
+  border-color: var(--gold-edge);
 }
 .acc-sum {
   display: flex;
@@ -1072,6 +807,60 @@ td.neutral {
 }
 .acc-body {
   padding: 0 14px 14px;
+  font-size: 0.95rem;
+}
+.acc-body p,
+.acc-body table {
+  margin: 0 0 12px;
+}
+.plain-list {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+.plain-list li {
+  margin-bottom: 6px;
+}
+.dca-action {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.dca-action.buy {
+  color: var(--buy);
+}
+.phase-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tiers,
+.score-list {
+  margin: 0 0 12px;
+}
+.tiers dt {
+  color: var(--muted);
+}
+.tiers dd {
+  margin: 0 0 10px;
+}
+.tiers b {
+  font-size: 1.1rem;
+}
+.tiers b.buy {
+  color: var(--buy);
+}
+.score-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.score-list dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 /* Phần chứa một component tự-đóng-khung (.card): làm phẳng để không lồng khung */
 .acc-body.flat > .card {
@@ -1080,44 +869,82 @@ td.neutral {
   padding: 0;
   margin: 0;
 }
-/* ── as-of (task 4: chọn ngày trên PriceChart lật cả trang) ── */
-.asof-bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
-  flex-wrap: wrap;
-  background: var(--card2);
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  padding: 0.4rem 0.6rem;
-  margin: 0.4rem 0;
+.acc-body.flat > .card + .card {
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
 }
-.asof-rets {
+.answer-since {
+  margin: 6px 14px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.answer-sell {
+  border-top: 1px solid var(--border);
+}
+/* ── xem một ngày đã qua: thanh ghim đáy màn hình ── */
+.asof-bar {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px calc(env(safe-area-inset-bottom) + 10px);
+  background: var(--card2);
+  border-top: 2px solid var(--gold);
+}
+.asof-bar > * {
+  max-width: 732px;
+  margin: 0 auto;
+}
+.asof-nav {
   display: flex;
-  gap: 0.6rem;
+  gap: 6px;
+}
+.asof-nav .iconbtn,
+.asof-nav input {
+  min-height: 44px;
+}
+.asof-nav .iconbtn {
+  flex: none;
+  min-width: 40px;
+  padding: 7px 10px;
+  background: var(--card);
+}
+.asof-nav input {
+  flex: 0 1 170px;
+  min-width: 0;
+  padding: 0 8px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.asof-nav .asof-back {
   margin-left: auto;
+  white-space: nowrap;
+}
+.asof-bar .asof-rets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 8px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .asof-long {
+    display: none;
+  }
 }
 main.wrap.asof-mode {
-  outline: 2px solid #3a2c12;
-  outline-offset: -2px;
-}
-
-/* Mục giá phụ (XAU/USD, USD/VND) trong accordion chi tiết điểm số */
-.acc-prices {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-top: 10px;
+  padding-bottom: 140px;
 }
 
 /* ── Vùng tích lũy (DCA) card ── */
-.accum-why {
-  margin: 6px 0 12px;
-  line-height: 1.45;
-}
 .accum-bar-wrap {
   position: relative;
   margin: 4px 0 2px;
@@ -1127,74 +954,53 @@ main.wrap.asof-mode {
   top: -3px;
   bottom: -3px;
   width: 2px;
-  background: #e6b84c;
+  background: var(--gold);
   transform: translateX(-50%);
 }
-.accum-info p {
-  margin: 0 0 10px;
-  line-height: 1.45;
-}
-.accum-info p:last-child {
-  margin-bottom: 0;
-}
-
-/* nhóm tiêu đề + nút (i) bên trái card-head (giữ chip/score bên phải) */
-.card-head-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ── bottom sheet thiết lập ── */
-.sheet-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: rgba(0, 0, 0, 0.55);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-.sheet-overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
+/* ── thiết lập: <dialog>, dưới đáy trên điện thoại, giữa màn hình khi rộng ── */
 .sheet {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 60;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
-  padding: 8px 16px calc(env(safe-area-inset-bottom) + 20px);
+  width: 100%;
+  max-width: none;
   max-height: 92vh;
+  margin: auto 0 0;
+  padding: 0;
   overflow-y: auto;
-  transform: translateY(100%);
-  transition: transform 0.25s ease;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-width: 1px 0 0;
+  border-radius: 16px 16px 0 0;
 }
-.sheet.open {
-  transform: translateY(0);
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.55);
 }
-
-.sheet-handle {
-  width: 40px;
-  height: 4px;
-  margin: 6px auto 4px;
-  border-radius: 2px;
-  background: var(--border);
+/* chỉ khóa cuộn nền trên điện thoại: máy tính có thanh cuộn, khóa là trang nhảy ngang hoặc chừa một dải không mờ */
+@media (max-width: 759px) {
+  html:has(.sheet[open]) {
+    overflow: hidden;
+  }
 }
-
+.sheet-body {
+  padding: 0 16px calc(env(safe-area-inset-bottom) + 20px);
+}
 .sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: 8px;
+  background: var(--card);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-
+.sheet-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
 .sheet-close {
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: -14px;
   background: none;
   border: none;
   color: var(--muted);
@@ -1202,60 +1008,74 @@ main.wrap.asof-mode {
   line-height: 1;
   cursor: pointer;
 }
-
-.sheet-verdict {
-  position: sticky;
-  top: 0;
-  z-index: 1;
+.hold {
+  border: 0;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.hold legend,
+.chi-field label {
+  padding: 0;
+  font-weight: 600;
+}
+.hold label {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
-  padding: 8px 0 12px;
-  margin-bottom: 12px;
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
+  min-height: 44px;
+  cursor: pointer;
 }
-.sheet-verdict .v-zone {
-  font-weight: 700;
-  font-size: 1.1rem;
+.hold label + label {
+  border-top: 1px solid var(--border);
 }
-.sheet-verdict .v-zone.buy {
-  color: var(--buy);
+.hold input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--gold);
 }
-.sheet-verdict .v-zone.sell {
+.hold p,
+.chi-field p {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+}
+.chi-field {
+  margin-top: 20px;
+}
+.chi-field input {
+  display: block;
+  width: 7em;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 12px;
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+.chi-field input[aria-invalid="true"] {
+  border-color: var(--sell);
+}
+.field-error {
   color: var(--sell);
 }
-.sheet-verdict .v-zone.neutral {
-  color: var(--neutral);
+.sheet-weights {
+  margin-top: 16px;
+  padding: 0;
+  font-size: 0.9rem;
 }
-
-/* Màn rộng: canh sheet vào giữa như modal (tùy chọn, app mobile-first) */
+.sheet :is(button, input, summary):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 @media (min-width: 760px) {
   .sheet {
-    left: 50%;
-    right: auto;
-    bottom: auto;
-    top: 50%;
     width: 480px;
-    max-width: 92vw;
+    margin: auto;
+    border-width: 1px;
     border-radius: 16px;
-    border: 1px solid var(--border);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -42%);
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-  .sheet.open {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate(-50%, -50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sheet,
-  .sheet-overlay {
-    transition: none;
   }
 }
 
@@ -1263,36 +1083,18 @@ main.wrap.asof-mode {
 .up { color: var(--buy); }
 .down { color: var(--sell); }
 
-/* Khối ⓘ nhiều đoạn: khoảng cách gọn, dễ đọc */
-.banner p {
-  margin: 0 0 6px;
-}
-.banner p:last-child {
-  margin-bottom: 0;
-}
-.banner .info-defs {
-  margin: 4px 0 8px;
-  padding-left: 18px;
-}
-.banner .info-defs li {
-  margin: 2px 0;
-}
-
 /* ── PriceChart ── */
 /* giữ đúng chỗ của biểu đồ khi dữ liệu lịch sử chưa tới, để phần dưới không nhảy */
 .pc-wait {
   display: grid;
   place-items: center;
-  min-height: 264px;
+  min-height: 305px;
 }
-@media (max-width: 520px) {
-  .pc-wait { min-height: 285px; }
+@media (max-width: 417px) {
+  .pc-wait { min-height: 333px; }
 }
-@media (max-width: 389px) {
-  .pc-wait { min-height: 313px; }
-}
-@media (max-width: 360px) {
-  .pc-wait { min-height: 334px; }
+@media (max-width: 335px) {
+  .pc-wait { min-height: 354px; }
 }
 .pc-ranges {
   display: flex;
@@ -1302,35 +1104,95 @@ main.wrap.asof-mode {
   flex-wrap: wrap;
 }
 .pc-legend { margin-left: auto; display: flex; gap: 0.5rem; align-items: center; flex: 0 0 auto; white-space: nowrap; }
-.pc-toggle { flex: 0 0 auto; }
-
-/* chọn khoảng ngày tuỳ chỉnh (Custom) — cùng kiểu .tm-daterange */
-.pc-dates {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 0.4rem;
-}
-
-.pc-dates input[type="date"] {
-  color-scheme: dark;
+.pc-legend > span { white-space: nowrap; }
+.pc-ranges select {
+  min-height: 36px;
+  padding: 4px 6px;
   background: var(--card2);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 6px;
+  border-radius: 8px;
+  font: inherit;
   font-size: 0.875rem;
-  font-family: inherit;
 }
+.pc-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pc-more {
+  padding: 0;
+  margin-top: 4px;
+}
+.pc-check {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.pc-check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--gold);
+}
+.pc-key {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.pc-key.buy { background: var(--buy); }
+.pc-key.low { background: var(--neutral); }
+.pc-key.start { width: 8px; height: 8px; border-radius: 0; background: var(--gold); transform: rotate(45deg); }
+.pc-key.exp { border: 1.5px solid var(--exp); }
 
-.pc-dates input[type="date"]:focus-visible {
-  outline: 1px solid var(--gold);
+.pc-line { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--gold); }
+.pc-line.sjc { border-top-color: var(--sjc); }
+.pc-axis { position: absolute; left: 100%; padding-left: 6px; font-size: 0.75rem; white-space: nowrap; pointer-events: none; }
+.pc-axis.top { top: 0; }
+.pc-axis.bottom { bottom: 0; }
+.pc-wheel-hint { display: none; }
+@media (pointer: fine) {
+  .pc-wheel-hint { display: inline; }
 }
-.pc-line { display: inline-block; width: 14px; height: 0; border-top: 2px solid #e6b84c; }
-.pc-line.sjc { border-top-color: #7fb1e0; }
-.pc-axis { position: absolute; pointer-events: none; }
-.pc-axis.right { right: 4px; }
-.pc-axis.left { left: 4px; }
-.pc-axis.top { top: 22px; }
-.pc-axis.bottom { bottom: 16px; }
 .pc-note { margin-top: 0.3rem; }
+
+/* ── màn rộng: chọn ngày trên biểu đồ (phải) và thấy ngay câu trả lời đổi (trái) ── */
+@media (min-width: 1000px) {
+  .wrap {
+    max-width: 1200px;
+  }
+  .asof-bar > * {
+    max-width: 1172px; /* .wrap trừ lề hai bên */
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+  }
+  .cols > * {
+    grid-column: 1;
+  }
+  /* biểu đồ trải hết các hàng của cột trái để có chỗ mà ghim; số hàng dư không tốn chỗ */
+  .cols > .chart-col {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  .asof-mode .chart-col {
+    max-height: calc(100vh - 32px - 100px); /* chừa thanh ngày ở đáy */
+  }
+  .chart-col .card {
+    margin-bottom: 0;
+  }
+  .chart-col .pzc-chart {
+    height: clamp(180px, 38vh, 360px);
+  }
+}

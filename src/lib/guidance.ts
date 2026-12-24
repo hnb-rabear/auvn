@@ -30,8 +30,6 @@ export interface BottomDescriptor {
   high: boolean;
   /** có dữ liệu kiểm chứng / đã qua warmup; false ⇒ ghi "chưa đủ dữ liệu kiểm chứng" */
   verified: boolean;
-  /** chuỗi lý do hiển thị, do caller dựng (live: prob%; history: bin) */
-  label: string;
 }
 
 export interface GuidanceInput {
@@ -43,13 +41,6 @@ export interface GuidanceInput {
   premiumPct: number | null;
   /** ngưỡng p80 của chênh lệch lịch sử; null nếu chưa đủ lịch sử (<90 ngày) để xếp hạng */
   premiumP80: number | null;
-  /**
-   * Câu lý do "Điểm mua: …" do caller tự dựng — dùng khi trục mua KHÔNG phải là
-   * composite (chế độ đồng thuận preset: zone dựng từ k/3 preset, composite chỉ là
-   * radar ngữ cảnh nên câu mặc định "vùng MUA (+13)" sẽ nói dối). Không đổi logic
-   * level/tone — chỉ thay chuỗi hiển thị đầu tiên trong reasons.
-   */
-  scoreReason?: string;
 }
 
 export interface Guidance {
@@ -59,12 +50,7 @@ export interface Guidance {
   when: string;
   /** MUA NHƯ THẾ NÀO — cách thực thi */
   how: string;
-  /** lý do ngắn từ 3 tín hiệu, hiển thị dạng danh sách */
-  reasons: string[];
 }
-
-const fmt = (n: number, d = 1) => n.toLocaleString("vi-VN", { maximumFractionDigits: d });
-const signed = (n: number) => (n >= 0 ? `+${fmt(n)}` : fmt(n));
 
 /**
  * Chênh VN ≥ p80 lịch sử tự thu thập = đang MUA ĐẮT hơn giá thế giới quy đổi.
@@ -96,41 +82,8 @@ export function isPremiumHigh(
 export function deriveGuidance(inp: GuidanceInput): Guidance {
   const isSell = inp.zone === "sell" || inp.zone === "strong-sell";
   const isBuy = inp.zone === "buy" || inp.zone === "strong-buy";
-  const strongBuy = inp.zone === "strong-buy";
   const bottomHigh = inp.bottom.verified && inp.bottom.high;
-  const anyVerified = inp.bottom.verified;
-
-  const premiumKnown = inp.premiumPct !== null && inp.premiumP80 !== null;
   const premiumHigh = isPremiumHigh(inp.premiumPct, inp.premiumP80);
-
-  // --- lý do từ 3 tín hiệu (luôn hiển thị để giải thích được)
-  const reasons: string[] = [];
-  reasons.push(
-    inp.scoreReason ??
-      (isBuy
-        ? `Điểm mua: vùng MUA${strongBuy ? " mạnh" : ""} (${signed(inp.composite)}).`
-        : isSell
-          ? `Điểm mua: âm sâu (${signed(inp.composite)}) — gió ngược ngắn hạn, với người mua tương đương trung tính.`
-          : `Điểm mua: trung tính (${signed(inp.composite)}) — chưa có tín hiệu mua.`)
-  );
-  reasons.push(
-    anyVerified ? inp.bottom.label : "Săn đáy: chưa đủ dữ liệu kiểm chứng."
-  );
-  if (!premiumKnown) {
-    reasons.push(
-      inp.premiumPct === null
-        ? "Chênh VN: chưa có dữ liệu."
-        : `Chênh VN: ${fmt(inp.premiumPct as number)}% (chưa đủ lịch sử để xếp hạng).`
-    );
-  } else {
-    reasons.push(
-      `Chênh VN: ${fmt(inp.premiumPct as number)}% — ${
-        premiumHigh
-          ? "CAO (≥ p80 lịch sử): đang mua đắt hơn giá thế giới quy đổi. Đây là chi phí, không phải tín hiệu đợi — chưa có bằng chứng đợi chênh hạ thì mua được rẻ hơn"
-          : "chưa cao"
-      }.`
-    );
-  }
 
   // --- composite âm sâu: với người MUA đối xử như vùng quan sát (gộp 2026-07-04),
   // chỉ khác ở ngữ cảnh. Bằng chứng — TÁI LẬP bằng scripts/sellzone-regime-study.ts
@@ -148,11 +101,10 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
     return {
       level: "headwind",
       tone: "neutral",
-      when: "Gió ngược ngắn hạn — chưa phải lúc mua",
+      when: "Ngược gió ngắn hạn",
       how:
-        "Với người mua: như vùng quan sát — các đợt như này giá 1 tháng tới thường đi ngang/giảm nhẹ, không cần vội đuổi giá. " +
-        "KHÔNG phải tín hiệu bán: kết cục 6 tháng phụ thuộc thị trường (sai gần như 100% trong năm bull, chỉ đúng ở thị trường yếu) — bán theo kế hoạch kỳ hạn của bạn.",
-      reasons,
+        "Không cần vội: những đợt như thế này giá 1 tháng tới thường đi ngang hoặc giảm nhẹ. " +
+        "Đây không phải tín hiệu bán: ai bán theo nó thì sau 6 tháng gần như lần nào cũng sai trong những năm giá tăng, chỉ đúng khi thị trường yếu.",
     };
   }
 
@@ -161,9 +113,8 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
   // chứng 2 giai đoạn, kèm cảnh báo mình đang trả đắt. Lời khuyên "đợi chênh hạ" cũ đo
   // ra SAI DẤU ở kỳ hạn của chính nó (H=5, 40 cụm, −5,2pt).
   const premiumNote = premiumHigh
-    ? " Lưu ý chi phí: SJC đang đắt hơn giá thế giới nhiều hơn thường lệ;" +
-      " cân nhắc nhẫn nếu nhẫn rẻ hơn SJC, và mua rải từng phần nhỏ." +
-      " Chưa có bằng chứng đợi chênh hạ thì mua được rẻ hơn."
+    ? " Lưu ý chi phí: SJC đang đắt hơn giá thế giới nhiều hơn thường lệ, hãy cân nhắc nhẫn nếu nhẫn rẻ hơn SJC." +
+      " Chưa có bằng chứng là chờ chênh lệch giảm thì mua được rẻ hơn."
     : "";
 
   // --- ma trận điểm mua × săn đáy
@@ -175,23 +126,21 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
     return {
       level: "strong",
       tone: "buy",
-      when: "Định giá thuận, XAU cũng đang ở vùng dò đáy",
+      when: "Các tín hiệu thuận để mua, giá có thể đang gần đáy",
       how:
-        "Gom theo kế hoạch, chia nhiều đợt như bình thường — KHÔNG gom mạnh tay hơn: " +
-        "kiểm toán lịch sử cho thấy xác suất đáy cao không đúng nhiều hơn xác suất trung bình." +
+        "Mua theo kế hoạch, chia nhiều đợt như bình thường, không mua mạnh tay hơn: " +
+        "trong quá khứ, những lúc trông gần đáy nhất không đúng nhiều hơn lúc khác." +
         premiumNote,
-      reasons,
     };
   }
   if (isBuy && !bottomHigh) {
     return {
       level: "buy",
       tone: "buy",
-      when: "Định giá / kỹ thuật đang thuận",
+      when: "Các tín hiệu đang thuận để mua",
       how:
-        "Gom theo kế hoạch. XAU chưa xác nhận đáy nên đừng kỳ vọng bắt đúng đáy — chia nhiều đợt vẫn an toàn hơn." +
+        "Mua theo kế hoạch, chia nhiều đợt. Chưa có dấu hiệu gần đáy, nên giá vẫn có thể rẻ hơn sau khi bạn mua." +
         premiumNote,
-      reasons,
     };
   }
   return {
@@ -199,8 +148,7 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
     tone: "neutral",
     when: "Chưa có tín hiệu rõ",
     how:
-      "Quan sát, chưa cần hành động. Tín hiệu mua chỉ xuất hiện vài đợt mỗi năm — im lặng là bình thường." +
+      "Chưa cần mua thêm ngoài mức mua đều. Tín hiệu mua chỉ xuất hiện vài đợt mỗi năm, nên phần lớn thời gian trang sẽ nói như vậy." +
       premiumNote,
-    reasons,
   };
 }

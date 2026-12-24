@@ -17,11 +17,13 @@ const CHI_GRAMS = LUONG_GRAMS / 10;
 export type PriceUnit = "oz" | "chi";
 
 export const RANGES: { label: string; months: number | null }[] = [
-  { label: "1T", months: 1 },
-  { label: "3T", months: 3 },
-  { label: "6T", months: 6 },
-  { label: "1N", months: 12 },
-  { label: "3N", months: 36 },
+  { label: "1 tháng", months: 1 },
+  { label: "3 tháng", months: 3 },
+  { label: "6 tháng", months: 6 },
+  { label: "1 năm", months: 12 },
+  { label: "3 năm", months: 36 },
+  { label: "5 năm", months: 60 },
+  { label: "10 năm", months: 120 },
   { label: "Tất cả", months: null },
 ];
 
@@ -30,6 +32,22 @@ export function windowFor(total: number, months: number | null): { start: number
   const span =
     months === null ? total : Math.min(total, Math.max(Math.min(MIN_SPAN, total), months * POINTS_PER_MONTH));
   return { start: Math.max(0, total - span), span };
+}
+
+/** Đơn vị mặc định theo NÚT khoảng thời gian: ₫/chỉ khi cả cửa sổ mặc định đã có tỷ giá VN, không thì $/oz.
+ *  Pan/zoom không đi qua đây nên không bao giờ đổi đơn vị. */
+export function defaultUnit(points: TimelinePoint[], rows: VnGoldEntry[], months: number | null): PriceUnit {
+  const firstFx = rows.find((r) => r.usdVnd !== null)?.date;
+  const from = points[windowFor(points.length, months).start]?.date;
+  return firstFx && from && from >= firstFx ? "chi" : "oz";
+}
+
+/** Giãn các nhãn dọc (ys tăng dần) cách nhau ít nhất gap, nằm trong [lo, hi]. */
+export function spreadLabels(ys: number[], gap: number, lo: number, hi: number): number[] {
+  const out: number[] = [];
+  for (const y of ys) out.push(Math.max(y, out.length ? out[out.length - 1] + gap : lo));
+  for (let i = out.length - 1; i >= 0; i--) out[i] = Math.min(out[i], i === out.length - 1 ? hi : out[i + 1] - gap);
+  return out;
 }
 
 /** Index tại vị trí ngang tương đối frac∈[0,1] của cửa sổ [start, start+span) — kẹp frac.

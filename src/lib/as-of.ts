@@ -13,11 +13,11 @@ import {
   type Zone,
   type BearPhase,
 } from "./types";
-import { consensusLabel, consensusZone } from "./consensus";
+import { consensusZone } from "./consensus";
 import { deriveGuidance, type Guidance } from "./guidance";
 import { highConfidenceBuy3m } from "./fusion";
 import { bearDcaAt, isCrashDisplayMode, trailingDrawdownPct } from "./bear-dca";
-import { bottomTierOf, BOTTOM_TIER_LABEL, type BottomTier } from "./bottom-tier";
+import { bottomTierOf, type BottomTier } from "./bottom-tier";
 import {
   composites,
   presetComposites,
@@ -45,7 +45,6 @@ export interface AsOfDay {
   zone: Zone;
   isBuy: boolean;
   isSell: boolean;
-  verdictLabel: string;
   highConf: boolean;
   dca: { phase: BearPhase; mult: number };
   crashDay: boolean;
@@ -75,32 +74,13 @@ export interface AsOfEngine {
   day(idx: number): AsOfDay;
 }
 
-const fmtNum = (v: number | null, d = 1) =>
-  v === null ? "—" : v.toLocaleString("vi-VN", { maximumFractionDigits: d });
-
-/** Nhãn pha Bear DCA — dùng chung TimeMachine + Dashboard as-of (2026-07-10, chuyển từ TimeMachine.tsx). */
+/** Nhãn pha Bear DCA — dùng chung thẻ hôm nay và ngày đã qua. */
 export const DCA_PHASE_LABEL: Record<BearPhase, string> = {
-  bull: "Tăng",
-  acute: "Sụp cấp tính",
-  grind: "Rỉ máu",
-  recovery: "Hồi phục",
+  bull: "Đang tăng",
+  acute: "Sụp nhanh",
+  grind: "Giảm chậm",
+  recovery: "Đang hồi",
 };
-
-/**
- * Đúng/sai của quyết định: mua đúng khi giá tăng, bán đúng khi giá giảm.
- * Tín hiệu bán chỉ chấm ở 1 tháng — kỳ hạn dài nó NGƯỢC là chính (docs/sell-zone.md).
- * (chuyển nguyên từ TimeMachine.tsx)
- */
-export function verdictFor(
-  zone: Zone,
-  ret: number | null,
-  h: "21" | "63" | "126"
-): "right" | "wrong" | "n/a" | null {
-  if (ret === null || zone === "neutral") return null;
-  const buyish = zone === "buy" || zone === "strong-buy";
-  if (!buyish && h !== "21") return "n/a";
-  return (buyish ? ret > 0 : ret < 0) ? "right" : "wrong";
-}
 
 export function createAsOfEngine(points: TimelinePoint[], mode: AsOfMode): AsOfEngine {
   const { preset, weights, consensusMode, fusionDegraded } = mode;
@@ -161,39 +141,16 @@ export function createAsOfEngine(points: TimelinePoint[], mode: AsOfMode): AsOfE
     // nhanh hạ high → normal. prob vẫn trả ra cho consumer cũ nhưng không quyết định nữa.
     const cycleTier = bottomTierOf(p.cycleBin, crashDay);
     const high = verified && cycleTier === "high";
-    const signedC = `${composite > 0 ? "+" : ""}${fmtNum(composite)}`;
-    const scoreReason = buyKs
-      ? kDay >= 1
-        ? `Điểm mua: ${kDay}/3 preset kỳ hạn đang báo MUA.`
-        : isSell
-          ? `Điểm mua: chưa preset nào báo mua; radar âm sâu (${signedC}) — gió ngược ngắn hạn, với người mua tương đương trung tính.`
-          : `Điểm mua: chưa preset nào trong vùng mua (radar ${signedC}).`
-      : undefined;
     const guidance = deriveGuidance({
       zone: rawZone,
       composite,
       bottom: {
         high,
         verified,
-        label: verified
-          ? `Săn đáy: chu kỳ ${BOTTOM_TIER_LABEL[cycleTier].toLowerCase()}${crashDay ? " (đang sụp nhanh — đã hạ một bậc)" : ""}.`
-          : "Săn đáy: chưa đủ dữ liệu kiểm chứng.",
       },
       premiumPct: null, // world-only ở as-of — cổng premium tắt (trung thực)
       premiumP80: null,
-      scoreReason,
     });
-    const verdictLabel = buyKs
-      ? kDay >= 1
-        ? consensusLabel(kDay)
-        : "CHƯA CÓ TÍN HIỆU MUA"
-      : preset && !isBuy
-        ? "CHƯA CÓ TÍN HIỆU MUA"
-        : isBuy
-          ? rawZone === "strong-buy"
-            ? "VÙNG MUA MẠNH"
-            : "VÙNG MUA"
-          : "TRUNG LẬP";
     return {
       idx,
       point: p,
@@ -203,7 +160,6 @@ export function createAsOfEngine(points: TimelinePoint[], mode: AsOfMode): AsOfE
       zone,
       isBuy,
       isSell,
-      verdictLabel,
       highConf,
       dca: { phase: dcaAt.phase, mult: dcaAt.mult },
       crashDay,

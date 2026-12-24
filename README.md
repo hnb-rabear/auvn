@@ -27,19 +27,19 @@ Các yếu tố tin tức/địa chính trị (GPR) và VIX đã được test v
 
 ## Giám sát thoái hóa tự động
 
-Mỗi cron, app chạy lại đúng cấu hình các preset trên dữ liệu mới nhất (`scripts/monitor-presets.ts` → `preset-health.json`). Preset mất phong độ (lợi thế sụp dưới 5pt, hoặc 2 năm gần nhất thua baseline quá 5pt) → badge ⚠ trên nút, banner cảnh báo, và tin Telegram. App tự khai khi chính nó hết đáng tin.
+Mỗi cron, app chạy lại đúng cấu hình các preset trên dữ liệu mới nhất (`scripts/monitor-presets.ts` → `preset-health.json`). Preset mất phong độ (lợi thế sụp dưới 5pt, hoặc 2 năm gần nhất thua baseline quá 5pt) → dấu ⚠ cạnh kỳ hạn trong Thiết lập, banner cảnh báo, và tin Telegram. App tự khai khi chính nó hết đáng tin.
 
-## Máy thời gian — xét lại lịch sử
+## Xem lại một ngày đã qua
 
-Bấm vào biểu đồ giá để chọn bất kỳ ngày nào trong ~17 năm: engine chấm điểm **theo chế độ đang chọn, chỉ bằng dữ liệu có đến ngày đó** (không nhìn trước tương lai), rồi đối chiếu giá thực tế sau 1/3/6 tháng và phán ✓ đúng / ✗ sai. Công cụ đi kèm:
+Chạm vào một ngày trên biểu đồ giá: cả trang lật sang ngày đó trong ~17 năm, chấm điểm **theo kỳ hạn đang chọn, chỉ bằng dữ liệu có đến ngày đó** (không nhìn trước tương lai).
 
-- Zoom 6 tháng / 1 / 2 / 5 năm / tất cả; slider cuộn cửa sổ trái–phải
-- Chấm xanh = ngày có tín hiệu mua của chế độ đang chọn; nút ◀ ▶ nhảy thẳng giữa các tín hiệu
-- Toggle "Hiện vùng bán (chỉ tham khảo 1 tháng)" — chấm đỏ + verdict bán, nhưng chỉ chấm đúng/sai ở kỳ hạn 1 tháng; 3–6 tháng ghi "không chấm" vì lịch sử cho thấy bán dài hạn thường ngược
+- Thanh ghim đáy màn hình: đổi từng phiên, nhập ngày, xem giá thế giới sau 1/3/6 tháng, về hôm nay
+- Chấm xanh = ngày báo mua; nút "Đợt báo mua trước / Đợt sau" nhảy giữa các đợt
+- "Thêm dấu trên biểu đồ": ngày điểm rất thấp (chỉ tham khảo cho người bán) và ngưỡng thử của bạn
 
 ## Biểu đồ chênh lệch VN — thế giới
 
-Đường premium ~490 ngày kèm vạch percentile p20/p50/p80: dưới vạch xanh = chênh rẻ lịch sử (mua VN ít thiệt), trên vạch đỏ = chênh đắt bất thường. Khi chênh hiện tại vượt p80, app hiện banner **VÙNG BÁN VN theo chênh lệch** — tín hiệu bán đáng tin nhất cho vàng vật chất VN (bằng chứng: `npx tsx scripts/premium-exit-study.ts`); dưới p20 hiện ghi chú vùng mua ít thiệt.
+Đường cho biết SJC đắt hơn giá thế giới quy đổi bao nhiêu %, kèm ba vạch: thấp (20% số ngày rẻ hơn), giữa, cao (20% số ngày đắt hơn). Đây là chi phí mua, không phải tín hiệu mua, bán hay đợi: chưa có bằng chứng đợi chênh hạ thì mua được rẻ hơn (`npx tsx scripts/premium-gate-study.ts`).
 
 ## Chạy local
 

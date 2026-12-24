@@ -6,6 +6,8 @@ import {
   fmtPrice,
   buildGeom,
   idxAtFrac,
+  defaultUnit,
+  spreadLabels,
   MIN_SPAN,
   POINTS_PER_MONTH,
 } from "./price-chart";
@@ -29,6 +31,31 @@ describe("windowFor", () => {
   });
   it("3N (36 tháng) vượt total ⇒ kẹp về total", () => {
     expect(windowFor(200, 36)).toEqual({ start: 0, span: 200 }); // 36*21=756 > 200
+  });
+});
+
+describe("defaultUnit", () => {
+  // 40 phiên 2025-01-01.. ; cửa sổ 1T = 21 phiên cuối, bắt đầu ở index 19
+  const pts = Array.from({ length: 40 }, (_, i) => mkPt(new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(0, 10), 2800));
+  const fx = (i: number) => [mkVn("2024-12-01", 100_000_000, null), mkVn(pts[i].date, 100_000_000, 25_000)];
+
+  it("cửa sổ của nút bắt đầu từ ngày có tỷ giá đầu tiên trở đi ⇒ chi", () => {
+    expect(defaultUnit(pts, fx(19), 1)).toBe("chi");
+    expect(defaultUnit(pts, fx(0), null)).toBe("chi");
+  });
+  it("cửa sổ bắt đầu trước đó, hoặc không có tỷ giá ⇒ oz", () => {
+    expect(defaultUnit(pts, fx(20), 1)).toBe("oz");
+    expect(defaultUnit(pts, fx(19), null)).toBe("oz");
+    expect(defaultUnit(pts, [], 1)).toBe("oz");
+    expect(defaultUnit([], fx(0), 1)).toBe("oz");
+  });
+});
+
+describe("spreadLabels", () => {
+  it("đẩy nhãn sát nhau ra, giữ trong biên", () => {
+    expect(spreadLabels([20, 80, 140], 16, 8, 152)).toEqual([20, 80, 140]);
+    expect(spreadLabels([50, 52, 54], 16, 8, 152)).toEqual([50, 66, 82]);
+    expect(spreadLabels([150, 151, 156], 16, 8, 152)).toEqual([120, 136, 152]);
   });
 });
 

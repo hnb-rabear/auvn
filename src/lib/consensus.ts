@@ -70,8 +70,3 @@ export function consensusZone(k: number): Zone {
 export function consensusLabel(k: number): string {
   return k >= 1 ? `${k}/3 PRESET BÁO MUA` : "CHƯA CÓ TÍN HIỆU MUA";
 }
-
-/** Tên các preset đang báo mua — dùng cho câu lý do trong guidance. */
-export function buyNames(signals: PresetSignal[]): string[] {
-  return signals.filter((s) => s.isBuy).map((s) => s.preset.label);
-}

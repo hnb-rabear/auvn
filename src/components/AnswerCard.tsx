@@ -1,12 +1,20 @@
 "use client";
 import type { ReactNode } from "react";
 import type { Guidance } from "@/lib/guidance";
-import { LEVEL_TAG } from "./ActionGuidance";
+
+export const LEVEL_TAG: Record<Guidance["level"], string> = {
+  strong: "GOM",
+  buy: "GOM",
+  dca: "GOM RẢI",
+  wait: "QUAN SÁT",
+  // không còn bắn (hạ cấp 2026-09-15) — giữ nhãn để union type đủ nhánh
+  "premium-wait": "QUAN SÁT",
+  headwind: "QUAN SÁT",
+};
 
 export interface AnswerRow {
   label: string;
   value: string;
-  tone?: "buy" | "sell";
 }
 
 /**
@@ -14,8 +22,6 @@ export interface AnswerRow {
  * nhiêu, và ba lý do. Mỗi điều nói một lần — phần giải thích dài nằm trong "Nên làm gì".
  */
 export default function AnswerCard({
-  asOfDate,
-  onBackToToday,
   guidance,
   verdictNote,
   monthLabel,
@@ -25,38 +31,32 @@ export default function AnswerCard({
   rows,
   stale,
   children,
+  seller,
+  sinceLast,
   onOpenSignals,
-  onOpenMonthly,
+  onEditAmount,
 }: {
-  /** khác null = kết luận của một ngày quá khứ: phải nói rõ ngay trên thẻ */
-  asOfDate: string | null;
-  onBackToToday: () => void;
   guidance: Guidance;
   /** thêm sau câu trạng thái, vd "đã kiểm chứng ở kỳ 3 tháng" */
   verdictNote?: string;
   monthLabel: string;
   monthAmount: string;
   monthNote: string;
-  monthTone: "buy" | "neutral" | "sell";
+  monthTone: "buy" | "neutral";
   rows: AnswerRow[];
   /** dữ liệu cũ: kết luận mờ đi, không đứng ngang hàng kết luận trên số mới */
   stale: boolean;
   children?: ReactNode;
+  /** lời khuyên cho người phải bán, mục riêng để không phải đọc qua phần của người mua */
+  seller?: ReactNode;
+  /** một câu: có gì đổi từ lần xem trước */
+  sinceLast?: string | null;
   onOpenSignals: () => void;
-  onOpenMonthly: () => void;
+  /** mở ô "mỗi tháng thường mua" */
+  onEditAmount: () => void;
 }) {
   return (
     <section className={`answer${stale ? " stale" : ""}`} aria-label="Kết luận">
-      {asOfDate && (
-        <p className="answer-asof">
-          <span>
-            Đang xem ngày <b>{asOfDate}</b>
-          </span>
-          <button className="iconbtn small-btn" onClick={onBackToToday}>
-            Về hôm nay
-          </button>
-        </p>
-      )}
       <div className="answer-pair">
         <button className={`answer-cell ${guidance.tone}`} onClick={onOpenSignals}>
           <span className="answer-q">Canh đợt mua</span>
@@ -66,26 +66,33 @@ export default function AnswerCard({
             {verdictNote ? `, ${verdictNote}` : ""}
           </span>
         </button>
-        <button className={`answer-cell ${monthTone}`} onClick={onOpenMonthly}>
+        <button className={`answer-cell ${monthTone}`} onClick={onEditAmount}>
           <span className="answer-q">{monthLabel}</span>
           <b className="answer-main">{monthAmount}</b>
           <span className="answer-sub">{monthNote}</span>
+          <span className="answer-edit">Đổi mức thường</span>
         </button>
       </div>
       <dl className="answer-rows">
         {rows.map((r) => (
           <div key={r.label}>
             <dt>{r.label}</dt>
-            <dd className={r.tone}>{r.value}</dd>
+            <dd>{r.value}</dd>
           </div>
         ))}
       </dl>
+      {sinceLast && <p className="answer-since">{sinceLast}</p>}
       <details className="answer-more">
         <summary>Nên làm gì</summary>
         <p>{guidance.how}</p>
         {children}
-        <p className="muted">Hỗ trợ quyết định, không phải khuyến nghị đầu tư.</p>
       </details>
+      {seller && (
+        <details className="answer-more answer-sell">
+          <summary>Nếu bạn cần bán</summary>
+          {seller}
+        </details>
+      )}
     </section>
   );
 }

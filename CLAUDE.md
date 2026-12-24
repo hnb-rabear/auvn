@@ -65,8 +65,8 @@ Composite: weighted sum normalized to −100..+100. `zoneOf`: ≥+40 buy (≥+70
 ### Presets and consensus (`docs/presets.md`)
 
 - **Presets are v4.1 (owner-approved, do not revert to v3):** `PRESETS` carry `macroSub`, separate weights for DXY / Fed / yield. Only the 1m preset drops Fed; 3m has `fed: 0.1`, 6m `fed: 0.2`. FED=0 everywhere killed the buy signal across presets.
-- **`presetComposite` (`src/lib/types.ts`) is the SINGLE scoring function for presets**: page, Time Machine, notify, monitors, studies, evidence. Missing sub keys fold their weight onto the macro score; never drop the macro signal silently.
-- **"Toàn cảnh" = preset consensus (do not silently revert):** the default verdict is "k/3 horizon presets signal BUY" (`src/lib/consensus.ts`), not the default-weight composite, which fired 0 buys in 2019–2026. The composite stays only as the "radar" score and the headwind state. Time Machine scores the same axis (chart ≡ card).
+- **`presetComposite` (`src/lib/types.ts`) is the SINGLE scoring function for presets**: page, past-day view, notify, monitors, studies, evidence. Missing sub keys fold their weight onto the macro score; never drop the macro signal silently.
+- **"Toàn cảnh" = preset consensus (do not silently revert):** the default verdict is "k/3 horizon presets signal BUY" (`src/lib/consensus.ts`), not the default-weight composite, which fired 0 buys in 2019–2026. The composite stays only as the "radar" score and the headwind state. The past-day view (tap a day on the chart, `src/lib/as-of.ts`) scores the same axis (chart ≡ card); the newest session shows the live numbers. In the UI this mode is called "Cả 3 kỳ hạn".
 - **Claim discipline:** consensus did not beat a same-n placebo. Every evidence number is per preset; never claim "more presets agreeing = more accurate". Any degraded preset shows a banner in the default mode.
 - **"MUA độ tin cao" (fusion, `docs/fusion.md`)** is hidden while `fusion-health.json` says `degraded`. `monitor-fusion` ignores a tie with the preset at the 100% ceiling: it cannot beat 100%, so a tie there is not a lost edge.
 - **Selection bias is measured, do NOT re-tune to fix it** (`scripts/preset-walkforward-study.ts`): with honest selection only the 1-month preset keeps an edge (+11.3pt); 3m and 6m go negative (−7.0 / −8.0pt) and lose to random configs. Lower the confidence in the numbers; every new grid search reuses the same exploited data.
@@ -87,7 +87,7 @@ Composite: weighted sum normalized to −100..+100. `zoneOf`: ≥+40 buy (≥+70
 - **Crash gate** (`isCrashDisplayMode`): Bear DCA phase `acute` OR ≥8% below the 42-session peak demotes `high` to `normal`. Every reader of the tier uses the same gate. It warns; it does not fix.
 - `prob` uses recency weights 0.5^(age/504) and its CI the same weights: a bias correction, not a significant accuracy gain. Never present the CI as covering a regime change.
 
-**Bear DCA Advisor** (`docs/bear-dca.md`, `src/lib/bear-dca.ts`) — four phases from drawdown (bull / acute / recovery / grind), each with a purchase multiplier; the user can override the phase. A reaction, not a prediction. Time Machine shows the same number through `bearDcaAt()` (golden-tested ≡ `runBearDca`). `monitorBearDca` scores bear cycles only (≥6 needed) and says degraded only below −0.5pp. `ddChange` positive = drawdown getting deeper, in percentage points per month.
+**Bear DCA Advisor** (`docs/bear-dca.md`, `src/lib/bear-dca.ts`) — four phases from drawdown (bull / acute / recovery / grind), each with a purchase multiplier; the user can override the phase. A reaction, not a prediction. The past-day view shows the same number through `bearDcaAt()` (golden-tested ≡ `runBearDca`). `monitorBearDca` scores bear cycles only (≥6 needed) and says degraded only below −0.5pp. `ddChange` positive = drawdown getting deeper, in percentage points per month.
 
 **Bear Downside** (`docs/bear-downside.md`, `src/lib/bear-downside.ts`) — "Triển vọng 1/3/6 tháng tới".
 - Always two-sided: worst dip AND end result. A one-sided card misled.
@@ -143,6 +143,6 @@ DCA research code: `src/lib/dca-sim.ts`, `src/lib/dca-zone.ts`, `src/lib/dca-win
 
 ## Conventions
 
-- UI language: Vietnamese. Signal explanations are user-facing Vietnamese strings, not codes. Say each thing once; readable text is at least 14px (labels drawn on a chart may be smaller).
+- UI language: Vietnamese, plain words: no preset, percentile, radar, bear/bull, backtest or composite in rendered text. Colours are tokens in `src/app/globals.css`, defined once for dark and once for light; red means a loss or an error only. Signal explanations are user-facing Vietnamese strings, not codes. Say each thing once; readable text is at least 14px (labels drawn on a chart may be smaller).
 - Everything must run on free tiers (GitHub Actions, GitHub Pages, FRED). Reject designs requiring paid infrastructure.
 - Historical VN gold data is scarce: the daily cron commit IS the accumulation strategy. Protect `public/data/` history, never rewrite it.

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buyCount, buyNames, consensusLabel, consensusZone, presetSignals } from "./consensus";
+import { buyCount, consensusLabel, consensusZone, presetSignals } from "./consensus";
 import {
   presetComposite,
   scoreMapFromCriteria,
@@ -89,7 +89,6 @@ describe("presetSignals (v4: macroSub)", () => {
     const criteria = crit({ technical: 0, premium: 0, macro: 2, stats: 1, momentum: 2 });
     const signals = presetSignals(criteria);
     expect(buyCount(signals)).toBe(3);
-    expect(buyNames(signals)).toEqual(PRESETS.map((p) => p.label));
   });
 
   it("mọi tiêu chí trung tính → 0 preset báo mua", () => {

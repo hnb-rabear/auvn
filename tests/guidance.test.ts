@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { deriveGuidance, type GuidanceInput, type BottomDescriptor } from "../src/lib/guidance";
 
-const bottomLow: BottomDescriptor = { high: false, verified: true, label: "Săn đáy: xác suất gần đáy thấp (chu kỳ 40%, sóng 40%)." };
-const bottomHigh: BottomDescriptor = { high: true, verified: true, label: "Săn đáy: xác suất gần đáy cao (chu kỳ 72%, sóng 40%)." };
+const bottomLow: BottomDescriptor = { high: false, verified: true };
+const bottomHigh: BottomDescriptor = { high: true, verified: true };
 
 const base: GuidanceInput = {
   zone: "neutral",
@@ -17,9 +17,9 @@ describe("deriveGuidance — ma trận điểm mua × săn đáy", () => {
     const g = deriveGuidance({ ...base, zone: "sell", composite: -45 });
     expect(g.level).toBe("headwind");
     expect(g.tone).toBe("neutral");
-    expect(g.how).toMatch(/KHÔNG phải tín hiệu bán/);
+    expect(g.how).toMatch(/không phải tín hiệu bán/);
     // regime caveat: không được hứa hẹn kết cục 6 tháng
-    expect(g.how).toMatch(/năm bull/);
+    expect(g.how).toMatch(/năm giá tăng/);
   });
 
   it("composite âm sâu + đáy cao → vẫn headwind (không gợi ý gom rải trong gió ngược, giữ hành vi cũ)", () => {
@@ -33,7 +33,7 @@ describe("deriveGuidance — ma trận điểm mua × săn đáy", () => {
     expect(g.tone).toBe("buy");
     // Kiểm toán walk-forward: nhóm prob 60–80% chỉ đúng 31% ⇒ không được khuyên gom dứt khoát hơn
     expect(g.how).not.toMatch(/dứt khoát/);
-    expect(g.how).toMatch(/KHÔNG gom mạnh tay hơn/);
+    expect(g.how).toMatch(/không mua mạnh tay hơn/);
   });
 
   it("mua + đáy thấp → buy theo kế hoạch", () => {
@@ -83,26 +83,19 @@ describe("deriveGuidance — chênh VN cao = ghi chú chi phí, KHÔNG chặn", 
     expect(g.how).not.toMatch(/Lưu ý chi phí/);
   });
 
-  it("chênh cao ghi rõ trong reasons là chi phí, không phải tín hiệu đợi", () => {
-    const g = deriveGuidance({ ...base, zone: "buy", composite: 50, bottom: bottomHigh, premiumPct: 18, premiumP80: 16 });
-    expect(g.reasons.some((r) => /đang mua đắt hơn giá thế giới quy đổi/.test(r))).toBe(true);
-  });
-
   it("composite âm sâu vẫn ưu tiên hơn ghi chú premium", () => {
     const g = deriveGuidance({ ...base, zone: "sell", composite: -50, premiumPct: 18, premiumP80: 16 });
     expect(g.level).toBe("headwind");
   });
 
-  it("chưa đủ lịch sử premium (p80 null) → không chặn, ghi chú chưa xếp hạng", () => {
+  it("chưa đủ lịch sử premium (p80 null) → không chặn", () => {
     const g = deriveGuidance({ ...base, zone: "buy", composite: 45, bottom: bottomHigh, premiumPct: 18, premiumP80: null });
     expect(g.level).toBe("strong");
-    expect(g.reasons.some((r) => /chưa đủ lịch sử/.test(r))).toBe(true);
   });
 
-  it("premium null (lịch sử world-only) → cổng tắt, ghi 'chưa có dữ liệu'", () => {
+  it("premium null (lịch sử world-only) → không ghi chú", () => {
     const g = deriveGuidance({ ...base, zone: "buy", composite: 50, bottom: bottomHigh, premiumPct: null, premiumP80: null });
     expect(g.level).toBe("strong");
-    expect(g.reasons.some((r) => /Chênh VN: chưa có dữ liệu/.test(r))).toBe(true);
   });
 });
 
@@ -112,34 +105,11 @@ describe("deriveGuidance — kiểm chứng đáy", () => {
       ...base,
       zone: "neutral",
       composite: 5,
-      bottom: { high: true, verified: false, label: "(không dùng vì chưa verified)" },
+      bottom: { high: true, verified: false },
     });
     expect(g.level).toBe("wait");
-    expect(g.reasons.some((r) => /chưa đủ dữ liệu kiểm chứng/.test(r))).toBe(true);
   });
 
-  it("dùng label do caller dựng khi đã verified", () => {
-    const g = deriveGuidance({ ...base, bottom: { high: false, verified: true, label: "Săn đáy: nhóm điểm đáy chưa cao (chu kỳ bin 1/3)." } });
-    expect(g.reasons.some((r) => /nhóm điểm đáy chưa cao/.test(r))).toBe(true);
-  });
-
-  it("luôn có đủ 3 lý do (điểm mua, săn đáy, chênh VN)", () => {
-    expect(deriveGuidance(base).reasons).toHaveLength(3);
-  });
-});
-
-describe("deriveGuidance — scoreReason (chế độ đồng thuận preset)", () => {
-  it("thay câu 'Điểm mua' mặc định, không đổi level/tone", () => {
-    const custom = "Điểm mua: 2/3 preset kỳ hạn đang báo MUA.";
-    const g = deriveGuidance({ ...base, zone: "buy", composite: 10, scoreReason: custom });
-    expect(g.reasons[0]).toBe(custom);
-    expect(g.reasons).toHaveLength(3);
-    expect(g.level).toBe("buy");
-    // không có scoreReason → câu mặc định nói theo composite (sẽ nói dối ở chế độ đồng thuận)
-    const g2 = deriveGuidance({ ...base, zone: "buy", composite: 10 });
-    expect(g2.reasons[0]).not.toBe(custom);
-    expect(g2.level).toBe("buy");
-  });
 });
 
 /**
@@ -153,7 +123,7 @@ describe("trục đáy: chỉ tầng chu kỳ quyết định bottom.high", () =
       ...base,
       zone: "buy",
       composite: 45,
-      bottom: { high: false, verified: true, label: "Săn đáy: chu kỳ 50%, sóng 65%." },
+      bottom: { high: false, verified: true },
     });
     expect(g.level).toBe("buy");
   });

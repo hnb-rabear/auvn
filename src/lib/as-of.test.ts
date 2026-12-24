@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createAsOfEngine, verdictFor } from "./as-of";
+import { createAsOfEngine } from "./as-of";
 import { DEFAULT_WEIGHTS, PRESETS, type TimelinePoint } from "./types";
 import { presetComposites, composites } from "./timeline";
 import timelineJson from "../../public/data/timeline.json";
@@ -27,17 +27,15 @@ describe("createAsOfEngine — đồng thuận", () => {
     const d = createAsOfEngine(pts, MODE).day(1);
     expect(d.kDay).toBe(3);
     expect(d.zone).toBe("strong-buy");
-    expect(d.verdictLabel).toBe("3/3 PRESET BÁO MUA");
     expect(["buy", "strong"]).toContain(d.guidance.level);
     // as-of luôn tắt premium (world-only)
-    expect(d.guidance.reasons[2]).toBe("Chênh VN: chưa có dữ liệu.");
+    expect(d.guidance.how).not.toMatch(/Lưu ý chi phí/);
   });
 
   it("mọi tiêu chí 0 ⇒ k=0, wait", () => {
     const d = createAsOfEngine([mk("2020-01-01", 0)], MODE).day(0);
     expect(d.kDay).toBe(0);
     expect(d.zone).toBe("neutral");
-    expect(d.verdictLabel).toBe("CHƯA CÓ TÍN HIỆU MUA");
     expect(d.guidance.level).toBe("wait");
   });
 
@@ -97,17 +95,6 @@ describe("createAsOfEngine — dữ liệu thật (invariant, data append-only)"
     const got = eng.day(i).dca;
     expect(got.phase).toBe(want.phase);
     expect(got.mult).toBe(want.mult);
-  });
-});
-
-describe("verdictFor", () => {
-  it("mua đúng khi giá tăng; bán chỉ chấm 1 tháng", () => {
-    expect(verdictFor("buy", 3, "63")).toBe("right");
-    expect(verdictFor("buy", -3, "63")).toBe("wrong");
-    expect(verdictFor("sell", -3, "21")).toBe("right");
-    expect(verdictFor("sell", -3, "63")).toBe("n/a");
-    expect(verdictFor("neutral", 3, "21")).toBeNull();
-    expect(verdictFor("buy", null, "21")).toBeNull();
   });
 });
 

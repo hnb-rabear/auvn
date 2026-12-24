@@ -1,12 +1,14 @@
 import type { PresetSignal } from "@/lib/consensus";
 import type { Evidence } from "@/lib/evidence";
 import type { PresetHealthFile } from "@/lib/types";
+import { HORIZON_LABEL as HORIZON } from "@/lib/settings";
 import { VN_ROUND_TRIP } from "@/lib/vn-gold";
 
 const num = (v: number | null, d = 1) =>
   v === null ? "—" : v.toLocaleString("vi-VN", { maximumFractionDigits: d });
+/** "2025-02" → "02/2025" */
+const month = (ym: string) => ym.split("-").reverse().join("/");
 const signed = (v: number) => (v > 0 ? "+" : "") + num(v);
-const HORIZON = { 21: "1 tháng", 63: "3 tháng", 126: "6 tháng" } as const;
 
 /**
  * Điểm hôm nay và lịch sử của từng preset, mỗi preset một hàng. Mỗi % đi kèm "nền" (mua vào
@@ -67,9 +69,9 @@ export default function EvidenceTable({
         </table>
       </div>
       <p>
-        <b>Đọc % như mô tả quá khứ, không phải tỉ lệ đúng sắp tới.</b> Khi thử chọn cấu hình chỉ bằng
+        <b>Đọc % như mô tả quá khứ, không phải tỉ lệ đúng sắp tới.</b> Khi thử chọn công thức chỉ bằng
         dữ liệu cũ, kỳ 1 tháng còn hơn nền 11 điểm %, kỳ 3 và 6 tháng thua nền 7–8 điểm % và thua
-        cả cấu hình chọn ngẫu nhiên.
+        cả công thức chọn ngẫu nhiên.
       </p>
       <p>
         Đo trên giá vàng thế giới, chưa trừ chênh mua–bán của SJC (thường {num(VN_ROUND_TRIP.spreadMedianPct, 2)}%).
@@ -92,8 +94,8 @@ export default function EvidenceTable({
             <li>Nhiều kỳ hạn cùng báo mua không làm tín hiệu chính xác hơn: cả ba dùng chung dữ liệu USD và lợi suất nên thường sáng cùng lúc.</li>
           )}
           <li>
-            Mua SJC rồi bán lại sau 30 ngày ({VN_ROUND_TRIP.days} ngày đo, {VN_ROUND_TRIP.measuredFrom} đến{" "}
-            {VN_ROUND_TRIP.measuredThrough}): lãi giữa {num(VN_ROUND_TRIP.net30MedianPct, 2)}% sau chênh mua–bán,{" "}
+            Mua SJC rồi bán lại sau 30 ngày ({VN_ROUND_TRIP.days} ngày đo, {month(VN_ROUND_TRIP.measuredFrom)} đến{" "}
+            {month(VN_ROUND_TRIP.measuredThrough)}): lãi giữa {num(VN_ROUND_TRIP.net30MedianPct, 2)}% sau chênh mua–bán,{" "}
             {num(VN_ROUND_TRIP.net30PositivePct)}% số lần có lãi. Giai đoạn này ngắn và giá chủ yếu đi lên.
           </li>
         </ul>

@@ -1,4 +1,4 @@
-import type { CriterionKey, Preset, Zone } from "./types";
+import type { CriterionKey, Preset } from "./types";
 import { DEFAULT_WEIGHTS } from "./types";
 import { ringBrand, type RingBrand } from "./ring-gold";
 
@@ -19,9 +19,19 @@ export const DEFAULT_SETTINGS: Settings = {
   dcaBaseChi: 1,
 };
 
+const validChi = (v: unknown): v is number => typeof v === "number" && v >= 0.1 && v <= 100;
+
 /** Số chỉ hợp lệ (0.1..100), ngoài khoảng / không phải số ⇒ mặc định. */
 export function dcaBaseChi(v: unknown): number {
-  return typeof v === "number" && Number.isFinite(v) && v >= 0.1 && v <= 100 ? v : DEFAULT_SETTINGS.dcaBaseChi;
+  return validChi(v) ? v : DEFAULT_SETTINGS.dcaBaseChi;
+}
+
+/** Chữ người dùng gõ → số chỉ; nhận cả "1,5" lẫn "1.5". Không hợp lệ ⇒ null. */
+export function parseChi(text: string): number | null {
+  const t = text.trim();
+  if (!/^\d+([.,]\d{0,2})?$/.test(t)) return null;
+  const n = Number(t.replace(",", "."));
+  return validChi(n) ? n : null;
 }
 
 /** Số chỉ tháng này = mức thường × hệ số, làm tròn 0.05 chỉ (bội số nhỏ nhất tiệm hay bán). */
@@ -53,16 +63,11 @@ export function parseSettings(raw: string | null): Settings {
   }
 }
 
-/** Nhãn mode hiển thị trên FAB: preset > tùy chỉnh > toàn cảnh. */
-export function fabLabel(preset: Preset | null, customized: boolean): string {
-  if (preset) return preset.label;
-  if (customized) return "Tùy chỉnh";
-  return "Toàn cảnh";
-}
+/** Tên kỳ hạn theo số phiên — một chỗ duy nhất cho mọi thẻ. */
+export const HORIZON_LABEL: Record<Preset["horizonDays"], string> = { 21: "1 tháng", 63: "3 tháng", 126: "6 tháng" };
 
-/** Gộp 5 zone về 3 lớp màu (buy/sell/neutral). */
-export function zoneClass(zone: Zone): string {
-  if (zone === "buy" || zone === "strong-buy") return "buy";
-  if (zone === "sell" || zone === "strong-sell") return "sell";
-  return "neutral";
+/** Nhãn nút thiết lập: kỳ hạn đang chọn > tự chỉnh > cả ba kỳ hạn. */
+export function fabLabel(preset: Preset | null, customized: boolean): string {
+  if (preset) return `Giữ ${HORIZON_LABEL[preset.horizonDays]}`;
+  return customized ? "Tự chỉnh" : "Cả 3 kỳ hạn";
 }

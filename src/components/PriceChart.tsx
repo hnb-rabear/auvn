@@ -1,16 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { TimelinePoint, VnGoldEntry } from "@/lib/types";
 import {
   RANGES,
-  MIN_SPAN,
+  POINTS_PER_MONTH,
   windowFor,
   unitSeries,
   buildGeom,
+  defaultUnit,
   type PriceUnit,
 } from "@/lib/price-chart";
-import { indexOnOrAfter, indexOnOrBefore } from "@/lib/timeline";
+import { centerWindow } from "@/lib/brush";
+import { idxRuns, idxsAtOrAbove } from "@/lib/timeline";
+import type { AsOfEngine } from "@/lib/as-of";
 import PanZoomChart from "./PanZoomChart";
 
 const fmtDate = (iso: string) =>
@@ -22,41 +25,44 @@ const fmtDate = (iso: string) =>
   });
 const UNIT_TOGGLE_ARIA_LABEL = "Đơn vị biểu đồ: $/oz hoặc ₫/chỉ";
 
+/** Biểu đồ duy nhất của trang: chọn ngày ở đây thì mọi phần bên dưới lật sang ngày đó. */
 export default function PriceChart({
   points,
   vnRows,
   selectedIdx,
   onSelect,
-  buyDots,
-  bottomDots,
+  engine,
+  buyThreshold,
 }: {
   points: TimelinePoint[];
   vnRows: VnGoldEntry[];
   selectedIdx: number | null;
   onSelect: (idx: number) => void;
-  buyDots: number[];
-  bottomDots: number[];
+  engine: AsOfEngine;
+  buyThreshold: number;
 }) {
   const [months, setMonths] = useState<number | null>(1);
-  /** null = suy ra cửa sổ từ months qua windowFor (mặc định); không null = Custom (mọi cử chỉ) */
+  /** null = cửa sổ theo nút khoảng thời gian; khác null = người dùng đã kéo/phóng to */
   const [win, setWin] = useState<{ start: number; span: number } | null>(null);
-  const [expanded, setExpanded] = useState(false);
-  const [unit, setUnit] = useState<PriceUnit>("oz");
+  /** null = chưa bấm nút đơn vị ⇒ theo nút khoảng thời gian (defaultUnit) */
+  const [picked, setPicked] = useState<PriceUnit | null>(null);
+  const [showSell, setShowSell] = useState(false);
+  const [showTest, setShowTest] = useState(false);
+  const [testThr, setTestThr] = useState<number | null>(null);
+  const unit = picked ?? defaultUnit(points, vnRows, months);
 
-  const def = windowFor(points.length, months);
-  const span = win?.span ?? def.span;
-  const start = Math.max(0, Math.min(win?.start ?? def.start, points.length - span));
-  const end = start + span;
-  const dates = useMemo(() => points.map((p) => p.date), [points]);
-  const activeLabel = win !== null ? "Tùy chỉnh" : RANGES.find((r) => r.months === months)?.label ?? "Tùy chỉnh";
+  const total = points.length;
+  const def = windowFor(total, months);
+  const span = Math.min(total, win?.span ?? def.span);
+  const start = Math.max(0, Math.min(win?.start ?? def.start, total - span));
 
-  /** Áp cửa sổ tuỳ chỉnh theo cặp index [từ, đến], kẹp biên + MIN_SPAN — chuyển sang Custom. */
-  const applyCustomRange = (fromIdx: number, toIdx: number) => {
-    const lo = Math.max(0, Math.min(fromIdx, points.length - 1));
-    const hi = Math.max(lo, Math.min(toIdx, points.length - 1));
-    const sp = Math.min(points.length, Math.max(MIN_SPAN, hi - lo + 1));
-    setWin({ start: Math.max(0, Math.min(lo, points.length - sp)), span: sp });
-  };
+  // Ngày chọn từ thanh dưới / nút nhảy có thể nằm ngoài khung: đưa nó vào giữa. Về hôm nay thì
+  // khung cũng về cuối, để không nhìn một năm cũ bên cạnh kết luận của hôm nay.
+  useEffect(() => {
+    if (selectedIdx === null) setWin((w) => (w && w.start + w.span < total ? null : w));
+    else if (selectedIdx < start || selectedIdx >= start + span)
+      setWin({ start: centerWindow(selectedIdx, span, total), span });
+  }, [selectedIdx]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const series = useMemo(() => unitSeries(points, vnRows, unit), [points, vnRows, unit]);
   const geom = useMemo(
@@ -65,113 +71,130 @@ export default function PriceChart({
   );
   const firstFxDate = vnRows.find((row) => row.usdVnd !== null)?.date;
 
+  // Nhảy theo ĐỢT (các ngày báo mua liền nhau = 1 đợt), không theo từng ngày.
+  const buyStarts = useMemo(() => idxRuns(engine.signalIdxs).map(([a]) => a), [engine]);
+  const from = selectedIdx ?? total;
+  const prevBuy = buyStarts.findLast((i) => i < from);
+  const nextBuy = buyStarts.find((i) => i > from);
+
+  const thr = testThr ?? buyThreshold;
+  const testIdxs = useMemo(() => (showTest ? idxsAtOrAbove(engine.comps, thr) : []), [showTest, engine, thr]);
+
   return (
-    <section className="card pc">
+    <section className="card pc" aria-label="Biểu đồ giá">
       <div className="pc-ranges">
-        {!expanded ? (
-          <>
-            <button
-              className="iconbtn small-btn pc-toggle"
-              onClick={() => setExpanded(true)}
-              aria-label={`Khoảng thời gian: ${activeLabel}. Bấm để đổi`}
-              aria-expanded={false}
-            >
-              {activeLabel} ▾
-            </button>
-          </>
-        ) : (
-          <>
-            {RANGES.map((r) => (
-              <button
-                key={r.label}
-                className={`iconbtn small-btn ${win === null && months === r.months ? "active" : ""}`}
-                onClick={() => {
-                  setMonths(r.months);
-                  setWin(null); // range mới neo về cuối, thoát Custom
-                  setExpanded(false);
-                }}
-              >
-                {r.label}
-              </button>
-            ))}
-            <button
-              className={`iconbtn small-btn ${win !== null ? "active" : ""}`}
-              onClick={() => {
-                setWin(win ?? { start, span }); // giữ cửa sổ đang hiển thị làm mốc Custom
-                setExpanded(false);
-              }}
-            >
+        <select
+          aria-label="Khoảng thời gian"
+          value={win ? "custom" : String(months)}
+          onChange={(e) => {
+            const m = e.target.value === "null" ? null : Number(e.target.value);
+            const next = windowFor(total, m);
+            setMonths(m);
+            // đang xem ngày cũ thì khung mới vẫn phải chứa ngày đó
+            setWin(
+              selectedIdx === null || selectedIdx >= next.start
+                ? null
+                : { start: centerWindow(selectedIdx, next.span, total), span: next.span }
+            );
+          }}
+        >
+          {win && (
+            <option value="custom" disabled>
               Tùy chỉnh
-            </button>
-            <button
-              className="iconbtn small-btn pc-toggle"
-              onClick={() => setExpanded(false)}
-              aria-label="Thu gọn bộ chọn khoảng thời gian"
-              aria-expanded={true}
-            >
-              ✕
-            </button>
-          </>
-        )}
+            </option>
+          )}
+          {RANGES.map((r) => (
+            <option key={r.label} value={String(r.months)}>
+              {r.label}
+            </option>
+          ))}
+        </select>
         <button
-          className="iconbtn small-btn pc-toggle"
-          onClick={() => setUnit((u) => (u === "oz" ? "chi" : "oz"))}
+          className="iconbtn small-btn"
+          onClick={() => setPicked(unit === "oz" ? "chi" : "oz")}
           aria-pressed={unit === "chi"}
           aria-label={UNIT_TOGGLE_ARIA_LABEL}
         >
           {unit === "oz" ? "$/oz" : "₫/chỉ"}
         </button>
         <span className="pc-legend muted small">
-          <i className="pc-line xau" /> {unit === "oz" ? "XAU/USD" : "XAU (quy đổi ₫/chỉ)"}
-          <i className="pc-line sjc" /> {unit === "oz" ? "SJC (quy đổi $)" : "SJC (₫/chỉ)"}
+          <span>
+            <i className="pc-line xau" /> Thế giới
+          </span>
+          <span>
+            <i className="pc-line sjc" /> SJC
+          </span>
         </span>
       </div>
-      {win !== null && (
-        <div className="pc-dates muted small">
-          <input
-            type="date"
-            value={points[start].date}
-            min={points[0].date}
-            max={points[end - 1].date}
-            onChange={(e) => e.target.value && applyCustomRange(indexOnOrAfter(dates, e.target.value), end - 1)}
-          />
-          <span aria-hidden>→</span>
-          <input
-            type="date"
-            value={points[end - 1].date}
-            min={points[start].date}
-            max={points[points.length - 1].date}
-            onChange={(e) => e.target.value && applyCustomRange(start, indexOnOrBefore(dates, e.target.value))}
-          />
-        </div>
-      )}
 
       <PanZoomChart
         points={points}
         geom={geom}
         window={{ start, span }}
-        onWindowChange={(next) => setWin(next)} // pan/pinch/wheel ⇒ Custom tự động là nhãn đang chọn
+        onWindowChange={(next) => setWin(next)}
         onSelect={onSelect}
         selectedIdx={selectedIdx}
         markers={[
-          { key: "b", className: "buy", idxs: buyDots },
-          { key: "s", className: "start", idxs: bottomDots },
+          { key: "x", className: "exp", idxs: testIdxs },
+          { key: "v", className: "low", idxs: showSell ? engine.sellIdxs : [] },
+          { key: "s", className: "start", idxs: engine.bottomStarts },
+          { key: "b", className: "buy", idxs: engine.signalIdxs },
         ]}
-        height={160}
+        denseDots={span > 24 * POINTS_PER_MONTH}
         showAxis
-        ariaLabel="Biểu đồ giá — chạm để chọn ngày, kéo để trượt, chụm 2 ngón hoặc lăn chuột để zoom"
+        ariaLabel="Biểu đồ giá — chạm để chọn ngày, kéo để trượt, chụm 2 ngón hoặc Ctrl + lăn chuột để zoom"
       />
 
       <p className="muted small pc-note">
-        ● ngày báo mua · ◆ bắt đầu vùng đáy · chạm biểu đồ để xem cả trang theo ngày đó
+        <i className="pc-key buy" /> ngày báo mua, <i className="pc-key start" /> bắt đầu vùng đáy. Chạm một ngày để xem
+        cả trang theo ngày đó.
+        <span className="pc-wheel-hint"> Ctrl + lăn chuột để phóng to.</span>
         {unit === "chi" && geom.xauPath === null && firstFxDate
-          ? ` · XAU quy đổi: dữ liệu từ ${fmtDate(firstFxDate)}`
+          ? ` Giá thế giới theo ₫ có từ ${fmtDate(firstFxDate)}.`
           : ""}
-        {unit === "chi" && geom.xauFrom ? ` · XAU quy đổi: từ ${fmtDate(geom.xauFrom)}` : ""}
-        {geom.sjcPath === null && geom.sjcTailPath === null && vnRows.length > 0 ? ` · SJC: dữ liệu từ ${fmtDate(vnRows[0].date)}` : ""}
-        {geom.sjcFrom ? ` · SJC: từ ${fmtDate(geom.sjcFrom)}` : ""}
-        {geom.sjcAsOf ? ` · SJC: giữ giá ngày ${fmtDate(geom.sjcAsOf)} (nguồn chưa cập nhật)` : ""}
+        {unit === "chi" && geom.xauFrom ? ` Giá thế giới theo ₫ có từ ${fmtDate(geom.xauFrom)}.` : ""}
+        {geom.sjcPath === null && geom.sjcTailPath === null && vnRows.length > 0
+          ? ` Giá SJC có từ ${fmtDate(vnRows[0].date)}.`
+          : ""}
+        {geom.sjcFrom ? ` Giá SJC có từ ${fmtDate(geom.sjcFrom)}.` : ""}
+        {geom.sjcAsOf ? ` SJC giữ giá ngày ${fmtDate(geom.sjcAsOf)}, nguồn chưa cập nhật.` : ""}
       </p>
+
+      <div className="pc-jump">
+        <button className="iconbtn small-btn" disabled={prevBuy === undefined} onClick={() => onSelect(prevBuy!)}>
+          ‹ Đợt báo mua trước
+        </button>
+        {selectedIdx !== null && (
+          <button className="iconbtn small-btn" disabled={nextBuy === undefined} onClick={() => onSelect(nextBuy!)}>
+            Đợt sau ›
+          </button>
+        )}
+      </div>
+
+      <details className="answer-more pc-more">
+        <summary>Thêm dấu trên biểu đồ</summary>
+        <label className="pc-check">
+          <input type="checkbox" checked={showSell} onChange={(e) => setShowSell(e.target.checked)} />
+          <span>
+            Ngày điểm rất thấp <i className="pc-key low" />, chỉ tham khảo cho người bán: trong những năm giá tăng, dấu
+            này gần như luôn sai.
+          </span>
+        </label>
+        <label className="pc-check">
+          <input type="checkbox" checked={showTest} onChange={(e) => setShowTest(e.target.checked)} />
+          <span>
+            Ngày điểm tổng hợp đạt một ngưỡng bạn thử <i className="pc-key exp" />, chưa kiểm chứng.
+          </span>
+        </label>
+        {showTest && (
+          <label className="slider-row">
+            <span>
+              Ngưỡng +{thr}: <b>{testIdxs.length}</b> trên {total} ngày
+            </span>
+            <input type="range" min={0} max={100} step={1} value={thr} onChange={(e) => setTestThr(Number(e.target.value))} />
+          </label>
+        )}
+      </details>
     </section>
   );
 }

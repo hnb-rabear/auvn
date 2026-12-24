@@ -213,11 +213,11 @@ export const DEFAULT_WEIGHTS: Record<CriterionKey, number> = {
 };
 
 export const CRITERION_LABELS: Record<CriterionKey, string> = {
-  technical: "Kỹ thuật giá thế giới (XAU/USD)",
+  technical: "Kỹ thuật giá thế giới",
   premium: "Chênh lệch VN — thế giới",
   macro: "Vĩ mô (USD, lãi suất, tỷ giá)",
   stats: "Thống kê lịch sử",
-  momentum: "Động lượng XAU 12 tháng",
+  momentum: "Đà giá thế giới 12 tháng",
 };
 
 export const ZONE_LABELS: Record<Zone, string> = {

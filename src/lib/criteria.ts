@@ -213,7 +213,7 @@ export function premiumCriterion(inp: PremiumInputs): CriterionResult {
       else if (pr <= 20) score = 2;
       else if (pr <= 40) score = 1;
       else score = 0;
-      basis = `ở percentile ${fmt(pr, 0)} so với lịch sử tự thu thập (${inp.premiumHistory.length} ngày)`;
+      basis = `cao hơn ${fmt(pr, 0)}% số ngày đã ghi (${inp.premiumHistory.length} ngày)`;
     } else {
       const p = inp.premiumPct;
       if (p >= 18) score = -2;
@@ -248,13 +248,13 @@ export function premiumCriterion(inp: PremiumInputs): CriterionResult {
     let text: string;
     if (inp.spreadPct < 1.2) {
       score = 1;
-      text = "spread hẹp — thị trường ổn định, giao dịch thuận lợi";
+      text = "chênh hẹp — thị trường ổn định, giao dịch thuận lợi";
     } else if (inp.spreadPct < 2.5) {
       score = 0;
-      text = "spread bình thường";
+      text = "mức bình thường";
     } else {
       score = -1;
-      text = "spread giãn rộng — thị trường biến động/khan hàng, giao dịch bất lợi";
+      text = "chênh rộng — thị trường biến động/khan hàng, mua bán bất lợi";
     }
     signals.push({
       id: "spread",
@@ -491,7 +491,7 @@ export function momentumCriterion(closes: number[]): CriterionResult {
   const signals: SubSignal[] = [];
 
   if (closes.length < 253) {
-    signals.push(unavailable("mom12m", "Động lượng XAU 12 tháng"));
+    signals.push(unavailable("mom12m", "Đà giá thế giới 12 tháng"));
   } else {
     const last = closes[closes.length - 1];
     const prev = closes[closes.length - 253];
@@ -500,7 +500,7 @@ export function momentumCriterion(closes: number[]): CriterionResult {
     let text: string;
     if (mom > 20) {
       score = 2;
-      text = "đà tăng mạnh — xu hướng bull rõ, thuận mua theo trend";
+      text = "đà tăng mạnh — xu hướng lên rõ, thuận mua";
     } else if (mom > 5) {
       score = 1;
       text = "đà tăng vừa — xu hướng tích cực";
@@ -509,16 +509,16 @@ export function momentumCriterion(closes: number[]): CriterionResult {
       text = "không có xu hướng rõ 12 tháng";
     } else if (mom > -25) {
       score = -1;
-      text = "đà giảm — xu hướng bear 12 tháng";
+      text = "đà giảm — xu hướng xuống 12 tháng";
     } else {
       score = -2;
-      text = "đà giảm mạnh — thị trường bear sâu";
+      text = "đà giảm mạnh — xu hướng xuống sâu";
     }
     signals.push({
       id: "mom12m",
-      label: "Động lượng XAU 12 tháng",
+      label: "Đà giá thế giới 12 tháng",
       score,
-      explanation: `XAU/USD thay đổi ${mom >= 0 ? "+" : ""}${fmt(mom)}% so với 12 tháng trước: ${text}.`,
+      explanation: `Giá thế giới thay đổi ${mom >= 0 ? "+" : ""}${fmt(mom)}% so với 12 tháng trước: ${text}.`,
       available: true,
     });
   }
@@ -570,8 +570,8 @@ export function statsCriterion(
   };
 
   for (const [id, label, window] of [
-    ["pct1y", "Percentile giá so với 1 năm", 252],
-    ["pct3y", "Percentile giá so với 3 năm", 756],
+    ["pct1y", "Giá so với 1 năm qua", 252],
+    ["pct3y", "Giá so với 3 năm qua", 756],
   ] as const) {
     if (closes.length < window) {
       signals.push(unavailable(id, label));
@@ -626,7 +626,7 @@ export function statsCriterion(
 
   const vol = volatility30(closes);
   if (vol === null || closes.length < 756) {
-    signals.push(unavailable("vol", "Chế độ biến động 30 ngày"));
+    signals.push(unavailable("vol", "Biến động 30 ngày"));
   } else {
     const vols: number[] = [];
     for (let i = 756; i <= closes.length; i += 5) {
@@ -647,9 +647,9 @@ export function statsCriterion(
     }
     signals.push({
       id: "vol",
-      label: "Chế độ biến động 30 ngày",
+      label: "Biến động 30 ngày",
       score,
-      explanation: `Biến động 30 ngày (annualized) = ${fmt(vol)}%, percentile ${fmt(pr, 0)} so với lịch sử: ${text}`,
+      explanation: `Biến động 30 ngày (quy ra năm) là ${fmt(vol)}%, mạnh hơn ${fmt(pr, 0)}% số lần trong lịch sử: ${text}`,
       available: true,
     });
   }

@@ -1,15 +1,15 @@
 "use client";
 
 /**
- * Biểu đồ thời gian pan/zoom dùng chung (PriceChart · TimeMachine · BearDownsideCard) —
+ * Biểu đồ thời gian pan/zoom dùng chung (PriceChart) —
  * spec docs/superpowers/specs/2026-07-12-unified-panzoom-chart-design.md.
  *
  * Controlled component: cha giữ state cửa sổ {start, span} + selectedIdx và tính geom
  * qua buildGeom (cha cần meta sjcFrom/sjcAsOf/min/max cho chrome riêng). Lõi sở hữu
- * MỘT bản duy nhất của: SVG + cử chỉ (tap chọn ngày / kéo pan / pinch 2 ngón / lăn
- * chuột zoom) + marker overlay HTML + nhãn ngày 2 góc + nhãn trục $ (tùy chọn).
+ * MỘT bản duy nhất của: SVG + cử chỉ (tap chọn ngày / kéo pan / pinch 2 ngón / Ctrl + lăn
+ * chuột zoom) + marker overlay HTML + hàng ngày dưới đồ thị + nhãn trục giá ở lề phải (tùy chọn).
  */
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import type { TimelinePoint } from "@/lib/types";
 import { MIN_SPAN, idxAtFrac, fmtPrice, type ChartGeom } from "@/lib/price-chart";
 import { applyBrushDrag, zoomTo } from "@/lib/brush";
@@ -25,7 +25,7 @@ const fmtDate = (iso: string) =>
     timeZone: "UTC",
   });
 
-/** 1 lớp chấm marker — className là biến thể .tm-mk.* sẵn có (buy/sell/exp/start…) */
+/** 1 lớp chấm marker — className là biến thể .tm-mk.* sẵn có (buy/low/exp/start…) */
 export interface MarkerLayer {
   key: string;
   className: string;
@@ -40,14 +40,12 @@ export default function PanZoomChart({
   onSelect,
   selectedIdx = null,
   markers = [],
-  height,
   denseDots = false,
   showAxis = false,
   ariaLabel,
-  children,
 }: {
   points: TimelinePoint[];
-  /** cha tính qua buildGeom(points, start, span, sjcUsd?, W, H) với H === height */
+  /** cha tính qua buildGeom(points, start, span, sjcUsd?, W, H) */
   geom: ChartGeom;
   window: { start: number; span: number };
   /** pan/pinch/wheel gọi — gesture để cha quyết đổi nhãn nút range hay không */
@@ -56,21 +54,19 @@ export default function PanZoomChart({
   selectedIdx?: number | null;
   /** thứ tự mảng = thứ tự vẽ (lớp sau đè lớp trước); chấm cursor luôn trên cùng */
   markers?: MarkerLayer[];
-  /** px hiển thị — phải trùng H đã đưa vào buildGeom để stroke không bị kéo giãn */
-  height: number;
   denseDots?: boolean;
-  /** nhãn $ min/max mép phải (PriceChart) */
+  /** nhãn giá max/min ở lề phải, ngoài vùng vẽ (PriceChart) */
   showAxis?: boolean;
   ariaLabel: string;
-  /** phần tử absolute thêm trong wrapper (FAB ◀▶ của TimeMachine) */
-  children?: ReactNode;
 }) {
   const { start, span } = win;
   const end = start + span;
   const total = points.length;
   const svgRef = useRef<SVGSVGElement | null>(null);
   // trạng thái cử chỉ 1 ngón (pan/tap) — px màn hình
-  const drag = useRef<{ pointerId: number; originX: number; anchorStart: number; moved: boolean } | null>(null);
+  const drag = useRef<{ pointerId: number; originX: number; originY: number; anchorStart: number; moved: boolean; tap: boolean } | null>(
+    null
+  );
   // trạng thái pinch 2 ngón
   const pinch = useRef<{ startDist: number; anchorSpan: number; centerIdx: number } | null>(null);
   const pts = useRef<Map<number, number>>(new Map()); // pointerId -> clientX
@@ -106,7 +102,7 @@ export default function PanZoomChart({
       drag.current = null;
       return;
     }
-    drag.current = { pointerId: e.pointerId, originX: e.clientX, anchorStart: start, moved: false };
+    drag.current = { pointerId: e.pointerId, originX: e.clientX, originY: e.clientY, anchorStart: start, moved: false, tap: true };
   };
 
   const onPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -127,7 +123,11 @@ export default function PanZoomChart({
     const rect = svgRef.current?.getBoundingClientRect();
     if (!rect || rect.width === 0) return;
     const dxPx = e.clientX - d.originX;
-    if (!d.moved && Math.abs(dxPx) < TAP_PX) return;
+    const dyPx = Math.abs(e.clientY - d.originY);
+    // đi quá TAP_PX theo BẤT KỲ hướng nào thì lúc nhả không còn là chạm chọn ngày
+    if (Math.abs(dxPx) >= TAP_PX || dyPx >= TAP_PX) d.tap = false;
+    // đang đi dọc nhiều hơn ngang = người dùng cuộn trang, chưa pan
+    if (!d.moved && (Math.abs(dxPx) < TAP_PX || dyPx > Math.abs(dxPx))) return;
     d.moved = true;
     const deltaIdx = -Math.round((dxPx / rect.width) * span);
     const next = applyBrushDrag("pan", d.anchorStart, span, deltaIdx, total, MIN_SPAN);
@@ -135,7 +135,7 @@ export default function PanZoomChart({
   };
 
   const onPointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
-    const wasTap = drag.current?.pointerId === e.pointerId && drag.current?.moved === false;
+    const wasTap = drag.current?.pointerId === e.pointerId && drag.current.tap;
     if (wasTap && onSelect) {
       const i = xToIdx(e.clientX);
       if (i !== null) onSelect(i);
@@ -148,25 +148,28 @@ export default function PanZoomChart({
       // còn đúng 1 ngón sau khi nhả khỏi pinch ⇒ tiếp tục cho phép pan bằng ngón đó
       if (pts.current.size === 1) {
         const [pid, clientX] = [...pts.current.entries()][0];
-        drag.current = { pointerId: pid, originX: clientX, anchorStart: view.current.start, moved: false };
+        // tap: false ⇒ nhả ngón còn lại sau pinch không bị tính là chạm chọn ngày
+        drag.current = { pointerId: pid, originX: clientX, originY: 0, anchorStart: view.current.start, moved: true, tap: false };
       }
     }
   };
 
-  const onPointerCancel = (e: React.PointerEvent<SVGSVGElement>) => {
-    pts.current.delete(e.pointerId);
-    svgRef.current?.releasePointerCapture(e.pointerId);
-    if (drag.current?.pointerId === e.pointerId) drag.current = null;
-    if (pts.current.size < 2) pinch.current = null;
+  // trình duyệt giành cử chỉ để cuộn dọc (touch-action: pan-y) ⇒ bỏ sạch, không chọn ngày
+  const onPointerCancel = () => {
+    pts.current.clear();
+    drag.current = null;
+    pinch.current = null;
   };
 
-  // wheel zoom — listener gốc non-passive để preventDefault chặn cuộn trang
+  // Ctrl/⌘ + lăn (pinch trên trackpad cũng tới dạng này) mới zoom, lăn thường để cuộn trang.
+  // Listener gốc non-passive để preventDefault chặn zoom trang
   // (React onWheel là passive ⇒ preventDefault vô hiệu). view/callback đọc qua ref
   // để không gắn/gỡ listener mỗi lần span/start đổi.
   useEffect(() => {
     const el = svgRef.current;
     if (!el) return;
     const handler = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const rect = el.getBoundingClientRect();
       if (rect.width === 0) return;
@@ -196,67 +199,68 @@ export default function PanZoomChart({
   };
 
   return (
-    <div className="pzc-wrap">
-      <svg
-        ref={svgRef}
-        className="pzc-chart"
-        style={{ height }}
-        viewBox={`0 0 ${geom.W} ${geom.H}`}
-        preserveAspectRatio="none"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerCancel}
-        aria-label={ariaLabel}
-      >
-        {geom.xauPath && <path d={geom.xauPath} fill="none" stroke="#e6b84c" strokeWidth="1.5" opacity="0.85" />}
-        {geom.sjcPath && (
-          <path d={geom.sjcPath} fill="none" stroke="#7fb1e0" strokeWidth="1.2" opacity="0.8" />
+    <div className={`pzc-wrap${showAxis ? " axis" : ""}`}>
+      <div className="pzc-plot">
+        <svg
+          ref={svgRef}
+          className="pzc-chart"
+          viewBox={`0 0 ${geom.W} ${geom.H}`}
+          preserveAspectRatio="none"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerCancel}
+          aria-label={ariaLabel}
+        >
+          {geom.xauPath && <path d={geom.xauPath} fill="none" style={{ stroke: "var(--gold)" }} strokeWidth="1.5" opacity="0.85" />}
+          {geom.sjcPath && (
+            <path d={geom.sjcPath} fill="none" style={{ stroke: "var(--sjc)" }} strokeWidth="1.2" opacity="0.8" />
+          )}
+          {geom.sjcTailPath && (
+            <path
+              d={geom.sjcTailPath}
+              fill="none"
+              style={{ stroke: "var(--sjc)", opacity: "var(--tail-opacity)" }}
+              strokeWidth="1.2"
+              strokeDasharray="3 3"
+            />
+          )}
+          {selectedIdx !== null && inWin(selectedIdx) && (
+            <line
+              x1={geom.x(selectedIdx)}
+              y1="0"
+              x2={geom.x(selectedIdx)}
+              y2={geom.H}
+              style={{ stroke: "var(--text)" }}
+              strokeWidth="1"
+              opacity="0.5"
+            />
+          )}
+        </svg>
+        <div className={`tm-markers${denseDots ? " dense" : ""}`} aria-hidden>
+          {markers.map((layer) =>
+            layer.idxs.filter(inWin).map((i) => {
+              const style = dotStyle(i);
+              return style ? <span key={`${layer.key}${i}`} className={`tm-mk ${layer.className}`} style={style} /> : null;
+            })
+          )}
+          {selectedIdx !== null && inWin(selectedIdx) && (() => {
+            const style = dotStyle(selectedIdx);
+            return style ? <span className="tm-mk cursor" style={style} /> : null;
+          })()}
+        </div>
+        {showAxis && geom.hasData && (
+          <>
+            <span className="pc-axis top muted">{fmtPrice(geom.max, geom.unit)}</span>
+            <span className="pc-axis bottom muted">{fmtPrice(geom.min, geom.unit)}</span>
+          </>
         )}
-        {geom.sjcTailPath && (
-          <path
-            d={geom.sjcTailPath}
-            fill="none"
-            stroke="#7fb1e0"
-            strokeWidth="1.2"
-            strokeDasharray="3 3"
-            opacity="0.5"
-          />
-        )}
-        {selectedIdx !== null && inWin(selectedIdx) && (
-          <line
-            x1={geom.x(selectedIdx)}
-            y1="0"
-            x2={geom.x(selectedIdx)}
-            y2={geom.H}
-            stroke="#ece5d8"
-            strokeWidth="1"
-            opacity="0.5"
-          />
-        )}
-      </svg>
-      <div className={`tm-markers${denseDots ? " dense" : ""}`} aria-hidden>
-        {markers.map((layer) =>
-          layer.idxs.filter(inWin).map((i) => {
-            const style = dotStyle(i);
-            return style ? <span key={`${layer.key}${i}`} className={`tm-mk ${layer.className}`} style={style} /> : null;
-          })
-        )}
-        {selectedIdx !== null && inWin(selectedIdx) && (() => {
-          const style = dotStyle(selectedIdx);
-          return style ? <span className="tm-mk cursor" style={style} /> : null;
-        })()}
       </div>
-      {showAxis && geom.hasData && (
-        <>
-          <span className="pc-axis right top muted small">{fmtPrice(geom.max, geom.unit)}</span>
-          <span className="pc-axis right bottom muted small">{fmtPrice(geom.min, geom.unit)}</span>
-        </>
-      )}
-      {/* dải ngày 2 góc: biết đang xem khung thời gian nào khi vuốt */}
-      <span className="tm-edge from" aria-hidden>{fmtDate(points[start].date)}</span>
-      <span className="tm-edge to" aria-hidden>{fmtDate(points[Math.min(end, total) - 1].date)}</span>
-      {children}
+      {/* khung thời gian đang xem — dưới đồ thị để không che đường giá */}
+      <div className="pzc-dates muted" aria-hidden>
+        <span>{fmtDate(points[start].date)}</span>
+        <span>{fmtDate(points[Math.min(end, total) - 1].date)}</span>
+      </div>
     </div>
   );
 }

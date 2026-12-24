@@ -1,28 +1,21 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
-import type { BearDownsideAnalysis, BearAsOfBand, BearHorizonStat, Timeline } from "@/lib/types";
+import { useMemo } from "react";
+import type { BearAsOfBand, Timeline } from "@/lib/types";
 import {
   ddAsOfPct, actualWorstDipPct, pUpTenths, coverageStats,
   ewmaSigma, stormRatio, stormAt, stormEvidenceRows, stormEvidenceAt, STORM_RATIO, type BdoHealth,
 } from "@/lib/bear-downside-view";
-import { centerWindow } from "@/lib/brush";
-import { buildGeom } from "@/lib/price-chart";
-import { enoughSamples } from "@/lib/bear-downside";
-import PanZoomChart from "./PanZoomChart";
 
-const HSHORT: Record<string, string> = { "21": "1T", "63": "3T", "126": "6T" };
-/** nút cửa sổ khung thời gian — số phiên giao dịch; "all" = toàn bộ lịch sử */
-const WINDOW_SESSIONS = { "6T": 126, "1N": 252, "3N": 756 } as const;
-type WinKey = keyof typeof WINDOW_SESSIONS | "all";
-/** card không vẽ SJC — map rỗng cố định cho buildGeom */
-const EMPTY_SJC = new Map<string, number>();
+const HSHORT: Record<string, string> = { "21": "1 tháng", "63": "3 tháng", "126": "6 tháng" };
 const HS = ["21", "63", "126"] as const;
 const fmt1 = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 1 });
 const signed = (n: number) => `${n >= 0 ? "+" : ""}${fmt1(n)}%`;
 const usd = (n: number) => `$${Math.round(n).toLocaleString("vi-VN")}`;
 /** Làm tròn ~$100 → "~$4,3k" (chống ảo giác giả-chính-xác). */
 const usdK = (n: number) => `~$${(Math.round(n / 100) / 10).toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}k`;
-const signedInt = (n: number) => `${n >= 0 ? "+" : ""}${Math.round(n)}%`;
+/** làm tròn về 0 thì không dấu, không màu */
+const signedInt = (n: number) => `${Math.round(n) > 0 ? "+" : ""}${Math.round(n) || 0}%`;
+const dir = (n: number) => (Math.round(n) > 0 ? "up" : Math.round(n) < 0 ? "down" : "muted");
 const fmtDate = (iso: string) =>
   new Date(iso + "T00:00:00Z").toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
 
@@ -30,19 +23,20 @@ const fmtDate = (iso: string) =>
  * Một hàng kỳ hạn — đáy điển hình (đỏ, rủi ro) · kết cục điển hình (xanh/đỏ) ·
  * THỰC TẾ (đáy + kết cục thực tế khi xem ngày quá khứ đã đáo hạn) · khả năng (bậc 1/10).
  */
-function Row({ H, band, price, actualDip, actualTerm }: {
+function Row({ H, band, price, actualDip, actualTerm, showActual }: {
   H: (typeof HS)[number];
   band: BearAsOfBand | null;
   price: number;
   actualDip: number | null;
   actualTerm: number | null;
+  showActual: boolean;
 }) {
   const label = HSHORT[H];
   if (!band) {
     return (
       <tr>
-        <td>{label}</td>
-        <td className="muted" colSpan={4}>chưa đủ dữ liệu</td>
+        <th scope="row">{label}</th>
+        <td className="muted" colSpan={showActual ? 4 : 3}>chưa đủ dữ liệu</td>
       </tr>
     );
   }
@@ -51,149 +45,58 @@ function Row({ H, band, price, actualDip, actualTerm }: {
   const matured = actualDip != null && actualTerm != null;
   return (
     <tr>
-      <td>{label}</td>
-      <td>
-        {usdK(px(band.median))} <span className="down small">({signedInt(band.median)})</span>
+      <th scope="row">{label}</th>
+      <td data-label="Đáy điển hình">
+        <div>
+          {usdK(px(band.median))} <span className={`small ${dir(band.median)}`}>({signedInt(band.median)})</span>
+        </div>
       </td>
-      <td>
-        {usdK(px(band.endP25))}<span className="muted"> → </span>{usdK(px(band.endP75))}
-        <div className="small muted">{signedInt(band.endP25)}…{signedInt(band.endP75)}</div>
+      <td data-label="Kết cục điển hình">
+        <div>
+          {usdK(px(band.endP25))} đến {usdK(px(band.endP75))}
+          <div className="small muted">{signedInt(band.endP25)} đến {signedInt(band.endP75)}</div>
+        </div>
       </td>
-      <td>
-        {matured ? (
-          <>
-            <div>đáy {usdK(px(actualDip!))} <span className="down small">({signedInt(actualDip!)})</span></div>
-            <div>kết {usdK(px(actualTerm!))} <span className={`small ${actualTerm! >= 0 ? "up" : "down"}`}>({signedInt(actualTerm!)})</span></div>
-          </>
-        ) : (
-          <span className="muted">chưa đáo hạn</span>
-        )}
-      </td>
-      <td>
-        <span className="up">≈{t}/10↑</span> <span className="muted">·</span> <span className="down">{10 - t}/10↓</span>
-      </td>
-    </tr>
-  );
-}
-
-/** Hàng UI cho fallback (timeline.json cũ không có bearAsOf) — chỉ ngày mới nhất nên không có thực tế. */
-function LegacyRow({ s, price }: { s: BearHorizonStat; price: number }) {
-  const label = HSHORT[String(s.horizonDays)] ?? String(s.horizonDays);
-  if (!enoughSamples(s.n, s.horizonDays)) {
-    return (<tr><td>{label}</td><td className="muted" colSpan={4}>chưa đủ dữ liệu (n={s.n})</td></tr>);
-  }
-  const at = (pv: number) => usd(price * (1 + pv / 100));
-  const t = pUpTenths(s.pUp);
-  return (
-    <tr>
-      <td>{label}</td>
-      <td>{at(s.median)} <span className="down">({signed(s.median)})</span></td>
-      <td>{at(s.endMedian)} <span className={s.endMedian >= 0 ? "up" : "down"}>({signed(s.endMedian)})</span></td>
-      <td className="muted">chưa đáo hạn</td>
-      <td>
-        <span className="up">≈{t}/10↑</span> <span className="muted">·</span> <span className="down">{10 - t}/10↓</span>
+      {showActual && (
+        <td data-label="Thực tế">
+          <div>
+            {matured ? (
+              <>
+                <div>đáy {usdK(px(actualDip!))} <span className={`small ${dir(actualDip!)}`}>({signedInt(actualDip!)})</span></div>
+                <div>kết {usdK(px(actualTerm!))} <span className={`small ${dir(actualTerm!)}`}>({signedInt(actualTerm!)})</span></div>
+              </>
+            ) : (
+              <span className="muted">chưa đáo hạn</span>
+            )}
+          </div>
+        </td>
+      )}
+      <td data-label="Khả năng">
+        <div>
+          <span className="up">≈{t}/10 tăng</span>, <span className="down">{10 - t}/10 giảm</span>
+        </div>
       </td>
     </tr>
   );
 }
 
 export default function BearDownsideCard({
-  bd,
   timeline,
   asOfIdx,
   health,
 }: {
-  bd: BearDownsideAnalysis;
   timeline: Timeline;
-  /** đồng bộ với ngày as-of chọn ở PriceChart (task 4) — null/undefined = giữ nguyên slider nội bộ (mới nhất) */
-  asOfIdx?: number | null;
+  /** ngày đang chọn trên biểu đồ của trang; null = mới nhất */
+  asOfIdx: number | null;
   health?: BdoHealth | null;
 }) {
-  const [showInfo, setShowInfo] = useState(false);
   const points = timeline.points;
-  const total = points.length;
-  const hasAsOf = total > 0 && points[total - 1].bearAsOf !== undefined;
-  const [idx, setIdx] = useState(Math.max(0, total - 1));
-  const X = Math.min(idx, total - 1);
+  const X = asOfIdx ?? points.length - 1;
   const p = points[X];
-
-  // khung thời gian: PanZoomChart dùng chung (kéo pan / chạm chọn ngày / pinch + wheel zoom)
-  // — thay cơ chế cuộn ngang mật độ px cố định của spec v3 (spec 2026-07-12 thống nhất chart).
-  // Trục Y co giãn theo cửa sổ đang xem = hành vi mặc định của buildGeom.
-  const [winKey, setWinKey] = useState<WinKey | null>("6T");
-  const [view, setView] = useState(() => {
-    const sp = Math.min(WINDOW_SESSIONS["6T"], Math.max(2, total));
-    return { start: Math.max(0, total - sp), span: sp };
-  });
-  const span = Math.min(total, Math.max(2, view.span));
-  const start = Math.max(0, Math.min(view.start, total - span));
-
-  /** đặt cửa sổ theo nút (căn giữa quanh ngày đang chọn) */
-  const applyWin = (k: WinKey) => {
-    const sp = Math.min(total, k === "all" ? total : WINDOW_SESSIONS[k]);
-    setWinKey(k);
-    setView({ start: centerWindow(X, sp, total), span: sp });
-  };
-  /** chọn ngày ngoài cửa sổ (date input / asOfIdx) ⇒ căn giữa lại, giữ span */
-  const revealIdx = (target: number) =>
-    setView((v) => {
-      const sp = Math.min(total, Math.max(2, v.span));
-      const st = Math.max(0, Math.min(v.start, total - sp));
-      return target < st || target >= st + sp ? { start: centerWindow(target, sp, total), span: sp } : v;
-    });
-
-  useEffect(() => {
-    const target = asOfIdx != null ? Math.min(asOfIdx, total - 1) : Math.max(0, total - 1);
-    setIdx(target);
-    revealIdx(target);
-  }, [asOfIdx, total]); // eslint-disable-line react-hooks/exhaustive-deps
-
+  const isLatest = asOfIdx === null;
   const prices = useMemo(() => points.map((q) => q.price), [points]);
   const sigma = useMemo(() => ewmaSigma(prices), [prices]);
   const stormRows = useMemo(() => stormEvidenceRows(points, sigma), [points, sigma]);
-  const geom = useMemo(() => buildGeom(points, start, span, EMPTY_SJC, 700, 200), [points, start, span]);
-  const hasChart = total >= 2;
-
-  // fallback: timeline.json cũ không có bearAsOf -> giữ nguyên UI cũ (dải hiện tại, không thanh thời gian)
-  if (!hasAsOf || !p) {
-    const tailOld = bd.shown.filter((s) => enoughSamples(s.n, s.horizonDays)).map((s) => `${HSHORT[String(s.horizonDays)] ?? s.horizonDays} ${signed(s.p10)}`).join(" · ");
-    return (
-      <section className="card">
-        <div className="card-head">
-          <h2>Triển vọng 1/3/6 tháng tới</h2>
-          <span className="muted">{bd.currentPrice > 0 && <>{usd(bd.currentPrice)} · </>}−{fmt1(bd.currentDdPct)}% dưới đỉnh</span>
-          <button className="iconbtn small-btn" aria-label="Giải thích ô này" aria-expanded={showInfo} onClick={() => setShowInfo((v) => !v)}>
-            {showInfo ? "✕" : "ⓘ"}
-          </button>
-        </div>
-        {showInfo && (
-          <div className="banner info">
-            <p>Nếu mua/giữ vàng hôm nay, mỗi cột nghĩa là:</p>
-            <ul className="info-defs">
-              <li><b className="down">Đáy điển hình</b> — nhịp dúi sâu nhất <i>giữa</i> kỳ (rủi ro phải chịu).</li>
-              <li><b className="up">Kết cục điển hình</b> — giá <i>kết</i> tại mốc kỳ hạn.</li>
-              <li><b>Thực tế</b> — đáy sâu nhất & giá kết THỰC TẾ đã xảy ra (khi xem ngày quá khứ đã đủ tương lai).</li>
-              <li><b>Cơ hội tăng</b> — % số lần giá cao hơn hôm nay.</li>
-            </ul>
-            {tailOld && <p>Hiếm gặp (~1/10 lần tệ nhất), giá có lúc dúi sâu tới: {tailOld}.</p>}
-            <p className="muted">Phân phối theo trọng số hồi quy (ưu tiên ~2 năm gần) để bám chế độ hiện tại — tham khảo rủi ro, không phải dự đoán.</p>
-          </div>
-        )}
-        <div className="bdo-table-wrap">
-          <table className="bdo-table">
-            <thead>
-              <tr><th>Kỳ hạn</th><th>Đáy điển hình</th><th>Kết cục điển hình</th><th>Thực tế</th><th>Cơ hội tăng</th></tr>
-            </thead>
-            <tbody>
-              {bd.shown.map((s) => <LegacyRow key={s.horizonDays} s={s} price={bd.currentPrice} />)}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    );
-  }
-
-  const isLatest = X === points.length - 1;
   const ddPct = ddAsOfPct(prices, X);
   // calibration đo được của dải trên toàn lịch sử đã đáo hạn (walk-forward)
   const coverage = useMemo(
@@ -201,7 +104,7 @@ export default function BearDownsideCard({
     [points]
   );
   const tail = HS.filter((H) => p.bearAsOf?.[H])
-    .map((H) => `${HSHORT[H]} ${signed(p.bearAsOf![H]!.p10)}`).join(" · ");
+    .map((H) => `${HSHORT[H]} ${signed(p.bearAsOf![H]!.p10)}`).join(", ");
   const storm = stormAt(sigma, X);
   const ratio = stormRatio(sigma, X);
   const ev3 = stormEvidenceAt(stormRows, X)["63"]; // as-of X: chỉ outcome đã đáo hạn tới X
@@ -210,133 +113,83 @@ export default function BearDownsideCard({
   const stormShown = storm && stormEvOk;
   const drifting = isLatest ? (health?.items ?? []).filter((h) => h.status === "degraded") : [];
 
+  const rows = HS.map((H) => ({ H, dip: actualWorstDipPct(prices, X, Number(H)), term: p.returns[H] }));
+  // hôm nay chưa kỳ nào tới hạn: cột "Thực tế" chỉ hiện khi có gì để đối chiếu
+  const anyMatured = rows.some((r) => r.dip != null && r.term != null);
+
   return (
     <section className="card">
-      <div className="card-head">
-        <h2>Triển vọng 1/3/6 tháng tới</h2>
-        <button className="iconbtn small-btn" aria-label="Giải thích ô này" aria-expanded={showInfo} onClick={() => setShowInfo((v) => !v)}>
-          {showInfo ? "✕" : "ⓘ"}
-        </button>
-      </div>
-
-      {/* khung thời gian: nút cửa sổ + biểu đồ pan/zoom dùng chung — chạm chọn ngày */}
-      {hasChart && (
-        <>
-          <div className="bdo-winbtns">
-            {(["6T", "1N", "3N", "all"] as WinKey[]).map((k) => (
-              <button
-                key={k}
-                className={`iconbtn small-btn${winKey === k ? " active" : ""}`}
-                onClick={() => applyWin(k)}
-                aria-pressed={winKey === k}
-              >
-                {k === "all" ? "Tất cả" : k}
-              </button>
-            ))}
-          </div>
-          <PanZoomChart
-            points={points}
-            geom={geom}
-            window={{ start, span }}
-            onWindowChange={(next, gesture) => {
-              setView(next);
-              if (gesture === "zoom") setWinKey(null); // zoom rời preset; pan giữ nhãn nút
-            }}
-            onSelect={setIdx}
-            selectedIdx={X}
-            height={200}
-            ariaLabel="Biểu đồ giá — kéo để trượt, chạm để chọn ngày, chụm 2 ngón hoặc lăn chuột để zoom"
-          />
-        </>
-      )}
-      <div className="bdo-dateband muted small">
-        <span>
-          {fmtDate(p.date)}{isLatest ? " (mới nhất)" : ""} · {usd(p.price)} · −{fmt1(ddPct)}% dưới đỉnh
-        </span>
-        <input
-          type="date"
-          value={p.date}
-          min={points[0].date}
-          max={points[points.length - 1].date}
-          aria-label="Chọn ngày chính xác"
-          onChange={(e) => {
-            const v = e.target.value;
-            if (!v) return;
-            let lo = 0, hi = points.length - 1;
-            while (lo < hi) { const m = (lo + hi) >> 1; if (points[m].date < v) lo = m + 1; else hi = m; }
-            setIdx(lo);
-            revealIdx(lo);
-          }}
-        />
-      </div>
-
-      {showInfo && (
-        <div className="banner info">
-          <p>Số liệu là phân phối lịch sử walk-forward tính CHỈ từ dữ liệu tới ngày đang xem. Mỗi cột:</p>
-          <ul className="info-defs">
-            <li><b className="down">Đáy điển hình</b> — nhịp dúi sâu nhất <i>giữa</i> kỳ (rủi ro phải chịu), giá làm tròn.</li>
-            <li><b className="up">Kết cục điển hình</b> — <i>khoảng</i> giá kết rơi vào 50% số lần (p25–p75), KHÔNG phải một mức.</li>
-            <li><b>Thực tế</b> — đáy sâu nhất & giá kết THỰC TẾ đã xảy ra (khi xem ngày quá khứ đã đủ tương lai).</li>
-            <li><b>Khả năng</b> — số lần giá kết cao hơn (↑) / thấp hơn (↓) hôm nay, làm tròn bậc 1/10: số cửa sổ lịch sử độc lập ít nên chi tiết hơn là độ chính xác ảo.</li>
-          </ul>
-          {tail && <p>Hiếm gặp (~1/10 lần tệ nhất), giá có lúc dúi sâu tới: {tail}.</p>}
-          {coverage.length > 0 && (
-            <p>
-              <b>Độ khớp đo được</b> (đối chiếu dải với thực tế trên toàn lịch sử đã đáo hạn):
-              kết cục thực rơi vào dải điển hình — {coverage.map(({ H, c }) => `${HSHORT[H]} ${c!.endIn50}%`).join(" · ")} (kỳ vọng ~50%);
-              đáy thực thủng mức hiếm gặp — {coverage.map(({ H, c }) => `${HSHORT[H]} ${c!.dipBeyond10}%`).join(" · ")} (kỳ vọng ~10%).
-            </p>
-          )}
-          <p>
-            <b>Cảnh báo tự động:</b>{" "}
-            {stormEvOk ? (
-              <>
-                (1) khi biến động ≥{fmt1(STORM_RATIO)}× mức 2 năm trước, đáy thực thường sâu hơn bảng (3T: thủng {ev3!.onDip10}% vs {ev3!.offDip10}% ngày thường);
-                (2) khi dải 2 năm gần đây trượt khỏi thực tế quá mức nhiễu.
-              </>
-            ) : (
-              <>khi dải 2 năm gần đây trượt khỏi thực tế quá mức nhiễu.</>
-            )}{" "}
-            Đã thử 6 cách dựng dải khác — không cách nào tốt hơn nhất quán ở cả hai giai đoạn.
-          </p>
-          <p className="muted">Phân phối tính theo trọng số hồi quy (ưu tiên ~2 năm gần) để bám chế độ thị trường hiện tại — nên cột kết cục nghiêng theo xu hướng gần đây; cột đáy là đối trọng rủi ro. Tái hiện lịch sử để đối chiếu, KHÔNG phải dự đoán.</p>
-        </div>
-      )}
-
+      <p className="muted small">
+        Tính từ giá thế giới {fmtDate(p.date)}: {usd(p.price)}, thấp hơn đỉnh {fmt1(ddPct)}%.
+      </p>
       {stormShown && (
         <div className="banner warn small">
-          ⚠ Thị trường đang dao động mạnh bất thường (≈{fmt1(ratio!)}× mức thường của 2 năm trước). Lịch sử: những lần như vậy, đáy thực 3T thủng
-          mức hiếm gặp <b>{ev3!.onDip10}%</b> số lần (bình thường {ev3!.offDip10}%) — đáy có thể sâu hơn bảng.
+          ⚠ Giá đang dao động mạnh, khoảng {fmt1(ratio!)} lần mức thường của 2 năm trước. Những lần như vậy, trong 3 tháng
+          giá rơi sâu hơn cả mức hiếm gặp <b>{ev3!.onDip10}%</b> số lần (bình thường {ev3!.offDip10}%), nên đáy có thể sâu
+          hơn bảng.
         </div>
       )}
       {drifting.length > 0 && (
         <div className="banner warn small">
-          ⚠ Dải {drifting.map((h) => HSHORT[h.H]).join(", ")} đang trượt so với thực tế 2 năm gần đây
-          ({drifting.map((h) => `${HSHORT[h.H]}: kết cục trong dải ${h.endIn50}% (kỳ vọng ~50%), đáy thủng mức hiếm gặp ${h.dipBeyond10}% (kỳ vọng ~10%)`).join("; ")}) — đọc thận trọng.
+          ⚠ Hai năm gần đây bảng này khớp kém với thực tế:{" "}
+          {drifting
+            .map((h) => `kỳ ${HSHORT[h.H]}, giá cuối kỳ nằm trong khoảng điển hình ${h.endIn50}% số lần (đúng ra khoảng 50%), rơi quá mức hiếm gặp ${h.dipBeyond10}% (đúng ra khoảng 10%)`)
+            .join("; ")}
+          .
         </div>
       )}
-      <div className="bdo-table-wrap">
-        <table className="bdo-table">
+              <table className="bdo-table">
           <thead>
-            <tr><th>Kỳ hạn</th><th>Đáy điển hình</th><th>Kết cục điển hình</th><th>Thực tế</th><th>Khả năng</th></tr>
+            <tr>
+              <th scope="col">Sau</th>
+              <th scope="col">Đáy điển hình</th>
+              <th scope="col">Kết cục điển hình</th>
+              {anyMatured && <th scope="col">Thực tế</th>}
+              <th scope="col">Khả năng</th>
+            </tr>
           </thead>
           <tbody>
-            {HS.map((H) => (
+            {rows.map(({ H, dip, term }) => (
               <Row
                 key={H}
                 H={H}
                 band={p.bearAsOf?.[H] ?? null}
                 price={p.price}
-                actualDip={actualWorstDipPct(prices, X, Number(H))}
-                actualTerm={p.returns[H]}
+                actualDip={dip}
+                actualTerm={term}
+                showActual={anyMatured}
               />
             ))}
           </tbody>
         </table>
-      </div>
-      <p className="muted small" style={{ marginTop: "0.4rem" }}>
-        ⚠ Khoảng &amp; tần suất theo lịch sử, nghiêng ~2 năm gần (đang bull) · khoảng rộng = bất định cao · <b>KHÔNG phải dự đoán</b>
+      <p className="muted small">
+        Đây là những gì từng xảy ra, <b>không phải dự đoán</b>, và nghiêng về 2 năm gần đây khi giá chủ yếu đi lên. Khoảng
+        càng rộng thì càng khó nói trước.
       </p>
+      <details className="answer-more">
+        <summary>Cách đọc bảng</summary>
+        <ul className="plain-list">
+          <li>Đáy điển hình: giữa kỳ, giá thường rơi tới đâu. Đây là mức lỗ tạm thời bạn phải chịu được.</li>
+          <li>Kết cục điển hình: khoảng giá cuối kỳ của một nửa số lần, không phải một mức giá.</li>
+          <li>Thực tế: chỉ có khi xem một ngày cũ đã đủ thời gian, là đáy và giá cuối kỳ đã xảy ra.</li>
+          <li>Khả năng: bao nhiêu lần trong 10 lần giá cuối kỳ cao hơn hoặc thấp hơn lúc đầu.</li>
+        </ul>
+        {tail && <p>Khoảng 1 trong 10 lần, giữa kỳ giá rơi ít nhất tới: {tail}.</p>}
+        {coverage.length > 0 && (
+          <p>
+            Đối chiếu với toàn bộ lịch sử: giá cuối kỳ nằm trong khoảng điển hình{" "}
+            {coverage.map(({ H, c }) => `${c!.endIn50}% (${HSHORT[H]})`).join(", ")}, đúng ra khoảng 50%; giá rơi quá mức
+            hiếm gặp {coverage.map(({ H, c }) => `${c!.dipBeyond10}% (${HSHORT[H]})`).join(", ")}, đúng ra khoảng 10%.
+          </p>
+        )}
+        <p>
+          Trang tự cảnh báo khi bảng khớp kém với thực tế 2 năm gần đây
+          {stormEvOk ? ` và khi giá dao động từ ${fmt1(STORM_RATIO)} lần mức thường trở lên` : ""}.
+        </p>
+        <p className="muted">
+          Mỗi ngày chỉ tính bằng dữ liệu có tới ngày đó, lấy nhiều hơn từ khoảng 2 năm gần nhất.
+        </p>
+      </details>
     </section>
   );
 }

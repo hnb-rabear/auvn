@@ -71,7 +71,7 @@ export function bottomFeatures(inp: BottomFeatureInputs): BottomDriver[] {
     const score = spd <= -15 ? 2 : spd <= -7 ? 1 : spd < 3 ? 0 : spd < 10 ? -1 : -2;
     out.push({
       id: "spd", label: "Tốc độ rơi 3 tháng", score,
-      explanation: `XAU thay đổi ${spd >= 0 ? "+" : ""}${fmt(spd)}% trong 3 tháng: ${score > 0 ? "đang rơi, vùng dò đáy" : score < 0 ? "đang tăng nóng" : "đi ngang"}.`,
+      explanation: `Giá thế giới thay đổi ${spd >= 0 ? "+" : ""}${fmt(spd)}% trong 3 tháng: ${score > 0 ? "đang rơi, vùng dò đáy" : score < 0 ? "đang tăng nóng" : "đi ngang"}.`,
       available: true,
     });
   }
@@ -135,7 +135,7 @@ export function bottomFeatures(inp: BottomFeatureInputs): BottomDriver[] {
     const score = mom > 20 ? -1 : mom > 0 ? 0 : mom > -15 ? 1 : 2;
     out.push({
       id: "mom", label: "Động lượng 12 tháng", score: clamp2(score),
-      explanation: `XAU ${mom >= 0 ? "+" : ""}${fmt(mom)}% so với 12 tháng trước: ${mom < 0 ? "đã giảm dài, gần vùng kiệt" : "đang trên cao, ít khả năng đáy lớn"}.`,
+      explanation: `Giá thế giới ${mom >= 0 ? "+" : ""}${fmt(mom)}% so với 12 tháng trước: ${mom < 0 ? "đã giảm dài, gần vùng kiệt" : "đang trên cao, ít khả năng đáy lớn"}.`,
       available: true,
     });
   }
@@ -164,7 +164,7 @@ export function bottomFeatures(inp: BottomFeatureInputs): BottomDriver[] {
     const score = pct >= 0.85 ? 2 : pct >= 0.7 ? 1 : pct > 0.3 ? 0 : pct > 0.15 ? -1 : -2;
     out.push({
       id: "gsr", label: "Tỉ lệ Vàng/Bạc cực đoan", score: clamp2(score),
-      explanation: `Vàng/Bạc ${fmt(last, 1)} (percentile ${(pct * 100).toFixed(0)}% trong 2 năm): ${score > 0 ? "bạc bị bán tháo, capitulation nhóm kim loại quý" : score < 0 ? "chưa cực đoan" : "trung tính"}.`,
+      explanation: `Vàng/Bạc ${fmt(last, 1)} (cao hơn ${(pct * 100).toFixed(0)}% số ngày trong 2 năm): ${score > 0 ? "bạc bị bán tháo mạnh" : score < 0 ? "chưa cực đoan" : "trung tính"}.`,
       available: true,
     });
   }

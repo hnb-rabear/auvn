@@ -1,31 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { fabLabel, zoneClass, parseSettings, dcaChiThisMonth } from "./settings";
+import { fabLabel, parseSettings, parseChi, dcaChiThisMonth } from "./settings";
 import { PRESETS } from "./types";
 
 describe("fabLabel", () => {
-  it("trả label preset khi có preset", () => {
-    const p = PRESETS.find((q) => q.id === "3m")!;
-    expect(fabLabel(p, false)).toBe(p.label);
-  });
-  it("trả 'Tùy chỉnh' khi không preset nhưng đã chỉnh", () => {
-    expect(fabLabel(null, true)).toBe("Tùy chỉnh");
-  });
-  it("trả 'Toàn cảnh' khi mặc định", () => {
-    expect(fabLabel(null, false)).toBe("Toàn cảnh");
-  });
-});
-
-describe("zoneClass", () => {
-  it("gộp strong-buy/buy thành 'buy'", () => {
-    expect(zoneClass("buy")).toBe("buy");
-    expect(zoneClass("strong-buy")).toBe("buy");
-  });
-  it("gộp strong-sell/sell thành 'sell'", () => {
-    expect(zoneClass("sell")).toBe("sell");
-    expect(zoneClass("strong-sell")).toBe("sell");
-  });
-  it("còn lại là 'neutral'", () => {
-    expect(zoneClass("neutral")).toBe("neutral");
+  it("nói kỳ hạn đang chọn, tự chỉnh, hoặc cả ba", () => {
+    expect(PRESETS.map((p) => fabLabel(p, false))).toEqual(["Giữ 1 tháng", "Giữ 3 tháng", "Giữ 6 tháng"]);
+    expect(fabLabel(null, true)).toBe("Tự chỉnh");
+    expect(fabLabel(null, false)).toBe("Cả 3 kỳ hạn");
   });
 });
 
@@ -38,6 +19,13 @@ describe("dcaBaseChi", () => {
     expect(withBase("2")).toBe(1);
     expect(withBase(0)).toBe(1);
     expect(withBase(500)).toBe(1);
+  });
+  it("nhận chữ gõ kiểu Việt lẫn Anh, từ chối chữ sai", () => {
+    expect(parseChi("1,5")).toBe(1.5);
+    expect(parseChi(" 0.5 ")).toBe(0.5);
+    for (const bad of ["", " ", "abc", "0", "101", "1,2,3", "-1", "Infinity", "1e1", "0x10", "1,234"])
+      expect(parseChi(bad)).toBeNull();
+    expect(parseChi("1,")).toBe(1); // đang gõ dở "1,5" thì chưa báo lỗi
   });
   it("số chỉ tháng này = mức thường × hệ số, làm tròn 0.05", () => {
     expect(dcaChiThisMonth(1.5, 0.75)).toBe(1.15);
