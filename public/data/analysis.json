@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-24T03:27:14.929Z",
+ "generatedAt": "2026-12-24T06:31:43.511Z",
  "dataDate": "2026-12-24",
  "stale": false,
  "staleDays": 0,
  "prices": {
-  "sjcBuy": 131100000,
-  "sjcSell": 135100000,
-  "ringBuy": 130000000,
-  "ringSell": 134000000,
+  "sjcBuy": 131500000,
+  "sjcSell": 135500000,
+  "ringBuy": 130200000,
+  "ringSell": 134200000,
   "ringDate": null,
-  "xauUsd": 3641.800048828125,
+  "xauUsd": 3672.5,
   "usdVnd": 26250,
   "worldVndPerLuong": 114522871,
-  "premiumPct": 17.97,
-  "premiumVnd": 20577129
+  "premiumPct": 18.32,
+  "premiumVnd": 20977129
  },
  "criteria": [
   {
@@ -24,28 +24,28 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 42,5: trung tính.",
+     "explanation": "RSI ngày = 45: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 34,9: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 35,7: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 14,9%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 14,2%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 2,
-     "explanation": "Giá ở mức 7% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
+     "explanation": "Giá ở mức 9% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
      "available": true
     },
     {
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 18%, ở percentile 96 so với lịch sử tự thu thập (683 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 18,3%, ở percentile 96 so với lịch sử tự thu thập (683 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -81,7 +81,7 @@
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
      "score": 1,
-     "explanation": "Nhẫn rẻ hơn miếng 0,8% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
+     "explanation": "Nhẫn rẻ hơn miếng 1% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
      "available": true
     }
    ],
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Chế độ biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 30,3%, percentile 95 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (annualized) = 30,6%, percentile 96 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Động lượng XAU 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -19,2% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "XAU/USD thay đổi -18,5% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
      "available": true
     }
    ],
@@ -2922,7 +2922,7 @@
   },
   {
    "date": "2026-12-24",
-   "value": 17.97
+   "value": 18.32
   }
  ],
  "premiumPercentiles": {
@@ -2931,11 +2931,11 @@
   "p80": 15.15
  },
  "sourceTimes": {
-  "world": "2026-12-24T03:16:09.000Z",
-  "dxy": "2026-12-24T03:16:12.000Z",
+  "world": "2026-12-24T06:20:41.000Z",
+  "dxy": "2026-12-24T06:20:41.000Z",
   "yield10y": "2026-12-23T13:20:00.000Z",
-  "vnGold": "2026-12-24T03:27:14.929Z",
-  "usdVnd": "2026-12-24T03:27:14.929Z",
+  "vnGold": "2026-12-24T06:31:43.511Z",
+  "usdVnd": "2026-12-24T06:31:43.511Z",
   "fed": null
  },
  "inputDates": {
@@ -2970,7 +2970,7 @@
  },
  "runDate": "2026-12-24",
  "macroLevels": {
-  "dxy": 106.24600219726562,
+  "dxy": 106.23300170898438,
   "us10y": 5.0279998779296875,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
