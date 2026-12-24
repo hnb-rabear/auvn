@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-23T23:14:33.033Z",
- "dataDate": "2026-12-23",
+ "generatedAt": "2026-12-24T02:03:50.868Z",
+ "dataDate": "2026-12-24",
  "cycle": {
   "prob": 49.1,
   "ci": [
@@ -23,35 +23,35 @@
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -15,4% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -15,8% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 42: trung tính.",
+    "explanation": "RSI ngày = 42,1: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +1,41: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +0,87: động lượng đang đảo lên.",
     "available": true
    },
    {
     "id": "macro",
     "label": "Vĩ mô đảo chiều",
     "score": -2,
-    "explanation": "USD trên MA50, lợi suất -0,09đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
+    "explanation": "USD trên MA50, lợi suất -0,13đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
     "available": true
    },
    {
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "XAU -18,6% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -19,3% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -71,15 +71,15 @@
   ]
  },
  "swing": {
-  "prob": 31.2,
+  "prob": 30.5,
   "ci": [
-   18.9,
-   44
+   18.7,
+   43.2
   ],
-  "probUnweighted": 33.6,
+  "probUnweighted": 33.5,
   "ess": 97,
   "bin": 0,
-  "n": 262,
+  "n": 263,
   "drivers": [
    {
     "id": "dd",
@@ -92,35 +92,35 @@
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "XAU thay đổi -15,4% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "XAU thay đổi -15,8% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 42: trung tính.",
+    "explanation": "RSI ngày = 42,1: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +1,41: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +0,87: động lượng đang đảo lên.",
     "available": true
    },
    {
     "id": "macro",
     "label": "Vĩ mô đảo chiều",
     "score": -2,
-    "explanation": "USD trên MA50, lợi suất -0,09đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
+    "explanation": "USD trên MA50, lợi suất -0,13đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
     "available": true
    },
    {
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "XAU -18,6% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "XAU -19,3% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -22774,6 +22774,11 @@
   },
   {
    "date": "2026-12-23",
+   "cycleBin": 0,
+   "swingBin": 0
+  },
+  {
+   "date": "2026-12-24",
    "cycleBin": 0,
    "swingBin": 0
   }
@@ -55429,7 +55434,7 @@
    }
   },
   {
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "cycle": {
     "bin": 0,
     "prob": 49.1,
@@ -55442,13 +55447,13 @@
    },
    "swing": {
     "bin": 0,
-    "prob": 31.2,
+    "prob": 30.5,
     "ci": [
-     18.9,
-     44
+     18.7,
+     43.2
     ],
-    "probUnweighted": 33.6,
-    "n": 262
+    "probUnweighted": 33.5,
+    "n": 263
    }
   }
  ],
@@ -55472,8 +55477,8 @@
     "lo": 40,
     "hi": 60,
     "pred": 48.2,
-    "real": 43.5,
-    "n": 370
+    "real": 43.4,
+    "n": 371
    },
    {
     "lo": 60,
@@ -55503,7 +55508,7 @@
     "hi": 40,
     "pred": 32.7,
     "real": 38.8,
-    "n": 605
+    "n": 606
    },
    {
     "lo": 40,
@@ -55540,7 +55545,7 @@
     },
     "test": {
      "favPct": 69.8,
-     "basePct": 48.2,
+     "basePct": 48.1,
      "n": 53,
      "clusters": 9
     }
@@ -55553,9 +55558,9 @@
      "clusters": 19
     },
     "test": {
-     "favPct": 50.7,
-     "basePct": 48.2,
-     "n": 298,
+     "favPct": 50.5,
+     "basePct": 48.1,
+     "n": 299,
      "clusters": 16
     }
    },
@@ -55568,7 +55573,7 @@
     },
     "test": {
      "favPct": 41.3,
-     "basePct": 48.2,
+     "basePct": 48.1,
      "n": 276,
      "clusters": 16
     }
@@ -55584,7 +55589,7 @@
     },
     "test": {
      "favPct": 63.6,
-     "basePct": 48,
+     "basePct": 47.9,
      "n": 55,
      "clusters": 16
     }
@@ -55598,7 +55603,7 @@
     },
     "test": {
      "favPct": 52.9,
-     "basePct": 48,
+     "basePct": 47.9,
      "n": 314,
      "clusters": 60
     }
@@ -55611,9 +55616,9 @@
      "clusters": 66
     },
     "test": {
-     "favPct": 39.7,
-     "basePct": 48,
-     "n": 290,
+     "favPct": 39.5,
+     "basePct": 47.9,
+     "n": 291,
      "clusters": 53
     }
    }
