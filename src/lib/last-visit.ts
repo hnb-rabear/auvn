@@ -5,7 +5,7 @@
 export const VISIT_KEY = "au-last-visit-v1";
 
 export interface Snapshot {
-  /** ngày dữ liệu VN (analysis.dataDate), không phải giờ máy */
+  /** ngày của số liệu, lấy từ visitDate(), không phải giờ máy */
   date: string;
   /** chế độ chấm lúc đó: đổi kỳ hạn thì tín hiệu không so được với nhau */
   mode: string;
@@ -19,6 +19,12 @@ export interface Visits {
   prev: Snapshot | null;
   cur: Snapshot;
 }
+
+/**
+ * Ngày VN của lần thu thập. KHÔNG dùng dataDate: đó là phiên thế giới cuối, đứng yên cả cuối tuần
+ * và ngày lễ trong khi giá trong nước vẫn đổi, nên câu so sánh biến mất.
+ */
+export const visitDate = (a: { runDate?: string; dataDate: string }) => a.runDate ?? a.dataDate;
 
 const isSnapshot = (s: unknown): s is Snapshot => {
   const o = s as Snapshot | null;

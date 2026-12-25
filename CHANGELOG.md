@@ -18,6 +18,7 @@ All notable changes to this project will be documented in this file.
 - Cảnh báo khi Yahoo sửa ≥5 phiên GC=F quá khứ; cảnh báo Fed ghi tuổi cache (`scripts/run.ts`).
 
 ### Fixed
+- Câu "So với số liệu ngày … bạn đã xem" và ngày của giá SJC lấy theo ngày trong nước, không theo phiên thế giới cuối: cuối tuần và ngày lễ câu này từng biến mất dù giá đã đổi (`src/lib/last-visit.ts`, `src/components/Dashboard.tsx`).
 - Bằng chứng cạnh mức mua theo giai đoạn tính từ timeline mỗi lần build và luôn kèm tài sản: số chép tay cũ ghi nhầm "đợt 2013–2019" trong khi đo trên cả 17 năm, và không cho thấy lúc sụp nhanh tài sản ít hơn mua đều (`src/lib/evidence.ts`, `src/components/BearDcaCard.tsx`).
 - Ngày chưa lấy được tỷ giá, biểu đồ theo ₫ vẫn vẽ giá SJC vì giá đó không cần tỷ giá (`src/lib/price-chart.ts`).
 - README không còn khuyên bán khi chênh lệch SJC cao, trái với kết luận đã đo (`README.md`).

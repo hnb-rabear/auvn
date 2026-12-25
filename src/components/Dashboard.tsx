@@ -13,7 +13,7 @@ import EvidenceTable from "./EvidenceTable";
 import PriceBlock from "./PriceBlock";
 import SettingsSheet, { type SheetTarget } from "./SettingsSheet";
 import { dcaChiThisMonth, fabLabel, HORIZON_LABEL, SETTINGS_KEY, type Settings, DEFAULT_SETTINGS, parseSettings } from "@/lib/settings";
-import { nextVisits, shouldStore, sinceLastVisit, VISIT_KEY } from "@/lib/last-visit";
+import { nextVisits, shouldStore, sinceLastVisit, visitDate, VISIT_KEY } from "@/lib/last-visit";
 import { ringBrand, ringQuoteAt, type RingGoldDay } from "@/lib/ring-gold";
 import { buyCount, consensusZone, presetSignals } from "@/lib/consensus";
 import { deriveGuidance, isPremiumHigh } from "@/lib/guidance";
@@ -340,7 +340,7 @@ export default function Dashboard({
     try {
       const raw = localStorage.getItem(VISIT_KEY);
       const now = {
-        date: analysis.dataDate,
+        date: visitDate(analysis),
         mode: visitMode,
         sjcSell: analysis.prices.sjcSell,
         verdict: liveVerdict,
@@ -601,7 +601,7 @@ export default function Dashboard({
                 <ScoreDetails analysis={analysis} backtest={backtest} weights={weights} asOf={asOf} />
                 <p className="muted small">
                   Vàng thế giới ${fmtNum(analysis.prices.xauUsd, 0)} một ounce{worldAge ? `, ${worldAge}` : ""}. Tỷ giá{" "}
-                  {fmtNum(analysis.prices.usdVnd, 0)} đồng một đô la. Giá SJC ngày {fmtDayMonth(analysis.dataDate)}
+                  {fmtNum(analysis.prices.usdVnd, 0)} đồng một đô la. Giá SJC ngày {fmtDayMonth(analysis.inputDates?.sjc?.date ?? analysis.dataDate)}
                   {vnGoldAge ? `, ${vnGoldAge}` : ""}.
                   {mounted && isGoldMarketClosed(nowMs) && " Thị trường thế giới đang nghỉ cuối tuần nên đây là phiên gần nhất."}
                 </p>

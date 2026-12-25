@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextVisits, shouldStore, sinceLastVisit, type Snapshot } from "./last-visit";
+import { nextVisits, shouldStore, sinceLastVisit, visitDate, type Snapshot } from "./last-visit";
 
 const s = (date: string, o: Partial<Snapshot> = {}): Snapshot => ({
   date,
@@ -54,5 +54,14 @@ describe("so với lần xem trước", () => {
   it("chênh dưới nửa bước hiển thị thì là không đổi, không in \"tăng 0 triệu\"", () => {
     const a = visit(null, s("2026-12-17", { sjcSell: 135_497_000 }));
     expect(visit(a.raw, s("2026-12-24")).text).toMatch(/giá SJC không đổi/);
+  });
+
+  it("thị trường thế giới nghỉ lễ: ngày VN mới vẫn là lần xem mới", () => {
+    const day = (runDate: string) => visitDate({ runDate, dataDate: "2026-12-24" });
+    const a = visit(null, s(day("2026-12-24"), { sjcSell: 134_500_000 }));
+    expect(visit(a.raw, s(day("2026-12-25"))).text).toBe(
+      "So với số liệu ngày 24/12 bạn đã xem: SJC tăng 1 triệu một lượng, lời khuyên vẫn như cũ."
+    );
+    expect(visitDate({ dataDate: "2026-12-24" })).toBe("2026-12-24"); // file dữ liệu cũ chưa có runDate
   });
 });
