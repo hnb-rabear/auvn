@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T14:06:44.579Z",
+ "generatedAt": "2026-12-25T19:57:25.420Z",
  "dataDate": "2026-12-24",
  "stale": false,
  "staleDays": 0,
@@ -8,12 +8,12 @@
   "sjcSell": 135500000,
   "ringBuy": 130400000,
   "ringSell": 134400000,
-  "ringDate": null,
+  "ringDate": "2026-12-25",
   "xauUsd": 3646.699951171875,
-  "usdVnd": 26150,
-  "worldVndPerLuong": 114972521,
-  "premiumPct": 17.85,
-  "premiumVnd": 20527479
+  "usdVnd": 26100,
+  "worldVndPerLuong": 114752688,
+  "premiumPct": 18.08,
+  "premiumVnd": 20747312
  },
  "criteria": [
   {
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,9%, cao hơn 95% số ngày đã ghi (684 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 18,1%, cao hơn 96% số ngày đã ghi (685 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -80,12 +80,12 @@
     {
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
-     "score": 1,
-     "explanation": "Nhẫn rẻ hơn miếng 0,8% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
-     "available": true
+     "score": 0,
+     "explanation": "Không có dữ liệu.",
+     "available": false
     }
    ],
-   "score": -0.6666666666666666,
+   "score": -1.5,
    "available": true,
    "provisional": false
   },
@@ -118,7 +118,7 @@
      "id": "usdvnd",
      "label": "Tỷ giá USD/VND",
      "score": 0,
-     "explanation": "USD/VND 26.150, nhịp +0,6%/tháng: tỷ giá ổn định — trung tính.",
+     "explanation": "USD/VND 26.100, nhịp +0,3%/tháng: tỷ giá ổn định — trung tính.",
      "available": true
     }
    ],
@@ -184,9 +184,9 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": 6.7,
+ "composite": -3.8,
  "zone": "neutral",
- "vnHistoryDays": 684,
+ "vnHistoryDays": 685,
  "warnings": [],
  "premiumSeries": [
   {
@@ -2924,19 +2924,23 @@
   {
    "date": "2026-12-25",
    "value": 17.85
+  },
+  {
+   "date": "2026-12-26",
+   "value": 18.08
   }
  ],
  "premiumPercentiles": {
   "p20": 8.36,
-  "p50": 12.54,
-  "p80": 15.15
+  "p50": 12.55,
+  "p80": 15.17
  },
  "sourceTimes": {
   "world": "2026-12-24T14:30:00.000Z",
   "dxy": "2026-12-24T14:30:00.000Z",
   "yield10y": "2026-12-24T15:30:00.000Z",
-  "vnGold": "2026-12-25T14:06:44.579Z",
-  "usdVnd": "2026-12-25T14:06:44.579Z",
+  "vnGold": "2026-12-25T19:57:25.420Z",
+  "usdVnd": "2026-12-25T19:57:25.420Z",
   "fed": null
  },
  "inputDates": {
@@ -2957,7 +2961,7 @@
    "source": "cache"
   },
   "sjc": {
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "source": "cafef"
   },
   "ring": {
@@ -2965,11 +2969,11 @@
    "source": "history"
   },
   "usdVnd": {
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "source": "vietcombank"
   }
  },
- "runDate": "2026-12-25",
+ "runDate": "2026-12-26",
  "macroLevels": {
   "dxy": 106.05999755859375,
   "us10y": 5.0279998779296875,
