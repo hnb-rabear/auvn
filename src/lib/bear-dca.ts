@@ -2,7 +2,7 @@ import type { BearDcaPoint, BearDcaAnalysis, BearDcaHealth, BearPhase } from "./
 
 const BEAR_DD_THRESHOLD = 0.15;
 const ACUTE_DD_CHANGE   = 0.03;
-const CYCLE_STEP        = 21;
+export const CYCLE_STEP = 21;
 /** Cửa sổ "sụp nhanh" cho cổng hiển thị Bottom Hunter (~2 tháng giao dịch). */
 const CRASH_WINDOW      = 42;
 

@@ -25,11 +25,10 @@ export default function BottomGauges({
 }) {
   return (
     <section className="card">
-      <h2>Giá có đang gần đáy không</h2>
       <dl className="tiers">
         {rows.map((r) => (
           <div key={r.horizon}>
-            <dt>Khả năng gần đáy, nhìn {r.horizon} tới</dt>
+            <dt>Nhìn {r.horizon} tới</dt>
             <dd>
               {r.tier === null ? (
                 <span className="muted">Chưa đủ dữ liệu kiểm chứng</span>

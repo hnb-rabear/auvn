@@ -100,12 +100,12 @@ describe("unitSeries", () => {
     expect(s.sjc.get("2025-02-08")).toBeCloseTo((100_000_000 / 25_000 / 37.5) * 31.1034768, 8);
   });
 
-  it("chi quy đổi cả XAU và SJC sang VND/chỉ, bỏ ngày thiếu tỷ giá", () => {
+  it("chi: XAU bỏ ngày thiếu tỷ giá, SJC vẫn vẽ vì giá gốc đã là ₫", () => {
     const s = unitSeries(pts, rows, "chi");
     expect(s.xau?.get("2025-02-08")).toBeCloseTo((2800 / 31.1034768) * 25_000 * 3.75, 8);
     expect(s.sjc.get("2025-02-08")).toBe(10_000_000);
     expect(s.xau?.has("2025-02-09")).toBe(false);
-    expect(s.sjc.has("2025-02-09")).toBe(false);
+    expect(s.sjc.get("2025-02-09")).toBe(rows.find((r) => r.date === "2025-02-09")!.sjcSell! / 10);
   });
 
   it("giữ nguyên tỷ lệ SJC/XAU giữa hai đơn vị", () => {

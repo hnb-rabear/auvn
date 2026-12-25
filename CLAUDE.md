@@ -73,7 +73,8 @@ Composite: weighted sum normalized to −100..+100. `zoneOf`: ≥+40 buy (≥+70
 
 ### Display policies
 
-- **Sell zone is not an action (do not silently revert):** composite ≤ −40 shows as "quan sát, gió ngược" (level `headwind`, neutral tone), never "VÙNG BÁN" or "bớt mua" to a buyer. The 6-month outcome flips sign with the regime, which nobody knows in advance. Sell zones stay as seller-side reference only (`docs/sell-zone.md`).
+- **The page answers in sentences (2026-12-25):** first how much to buy this month (Bear DCA), then whether there is a buy signal (presets), then the price. A risk that qualifies the amount (recovery ×1.5, degraded layer) stands right under it, never only inside a closed row. Each row opens its own evidence. "Vì sao" holds only what decides (phase, preset signal); bottom tier, premium and outlook sit under "Bối cảnh", because none of them is a gate. When the two answers point different ways, the page says why.
+- **Sell zone is not an action (do not silently revert):** composite ≤ −40 reads as no buy signal, "ngược gió ngắn hạn" (level `headwind`, neutral tone), never "VÙNG BÁN" or "bớt mua" to a buyer. The 6-month outcome flips sign with the regime, which nobody knows in advance. Sell zones stay as seller-side reference only (`docs/sell-zone.md`).
 - **Sellers:** the only supported advice is "do not sell at once inside a ~1-month deadline; sell late in it or on a ≥2σ spike". NEVER say "canh đỉnh". Text only, no %.
 - **Premium ≥p80 is a COST note, not a buy gate (do not re-add the gate):** waiting for the premium to fall was wrong-signed at H=5 with 40 clusters (`scripts/premium-gate-study.ts`). High premium adds a cost sentence; level and tone stay. `premium-wait` and `dca` stay in the union type but never fire.
 - **A shipped gate must clear the same bar as a new one.** Demoting an unproven gate to a note needs no new evidence; removing it entirely does.

@@ -1,6 +1,6 @@
 # Vùng Vàng — trợ lý vùng mua/bán vàng
 
-PWA miễn phí giúp xác nhận **vùng mua / vùng bán** vàng vật chất Việt Nam (SJC, nhẫn) theo xác suất. Không dự đoán giá — chấm điểm 4 nhóm tiêu chí, tổng hợp thành điểm −100..+100 kèm % kiểm chứng lịch sử (backtest 15+ năm giá thế giới).
+PWA miễn phí giúp người mua vàng vật chất Việt Nam (SJC, nhẫn) biết có nên canh mua thêm và tháng này mua bao nhiêu. Không dự đoán giá — chấm điểm 4 nhóm tiêu chí, tổng hợp thành điểm −100..+100 kèm % kiểm chứng lịch sử (backtest 15+ năm giá thế giới).
 
 ## Cách hoạt động
 
@@ -18,10 +18,12 @@ PWA miễn phí giúp xác nhận **vùng mua / vùng bán** vàng vật chất 
 
 ## Hai chế độ sử dụng
 
-- **Toàn cảnh** (mặc định): radar 4 nhóm tiêu chí — nơi duy nhất tiêu chí chênh lệch VN có trọng số (25%) và có cảnh báo vùng bán. Dùng để *hiểu thị trường* và làm phanh an toàn trước khi mua.
-- **Preset theo kỳ hạn**: cò súng MUA chuyên dụng. 3 preset **Sóng 1 tháng / Sóng 3 tháng / Tích lũy 6 tháng** — mỗi bộ tuyển bằng grid search trên 17 năm dữ liệu, điều kiện thắng baseline ở cả 2 giai đoạn độc lập (2009–2018, 2019–2026). Tín hiệu mua đúng 73–96% tùy kỳ hạn so với baseline 52–80%, kèm khoảng tin cậy 95% (block bootstrap). Preset **không hiển thị vùng bán** vì phía bán chưa từng được kiểm chứng đạt.
+- **Cả 3 kỳ hạn** (mặc định): đếm xem mấy trong ba kỳ hạn 1, 3, 6 tháng đang báo mua. Điểm tổng hợp 4 nhóm tiêu chí chỉ để tham khảo, không quyết định báo mua.
+- **Giữ 1, 3 hoặc 6 tháng**: trang chỉ nhìn một kỳ hạn. Công thức của ba kỳ được chọn từ 17 năm dữ liệu; tỉ lệ đúng, mức nền và số đợt độc lập tính lại mỗi lần build và hiện ngay trên trang. Khi chỉ chọn công thức bằng dữ liệu cũ, riêng kỳ 1 tháng còn hơn mức nền ([docs/presets.md](docs/presets.md)).
 
-Quy tắc một dòng: **mua nghe app khi preset + toàn cảnh thuận nhau; bán theo kế hoạch kỳ hạn của bạn hoặc khi biểu đồ chênh lệch báo VÙNG BÁN VN (chênh ≥ p80)**. Tín hiệu bán composite gần như vô giá trị: đúng 49% sau 1 tháng, và ở 6 tháng nó *ngược* — giá tăng trung vị +9,5% sau khi báo bán (vùng bán nổ giữa sóng tăng có quán tính). Tín hiệu bán thật của vàng VN là **chênh lệch cao bất thường**: kiểm chứng 487 ngày SJC, mua lúc chênh ≥ p80 thì sau 2 tháng chỉ +1,5% trung vị (57% số lần), còn chênh ≤ p20 thì +10,4% (90%).
+**Người mua:** mua đều mỗi tháng vào đầu tháng theo số chỉ trang gợi ý; tín hiệu mua là lý do để mua thêm.
+
+**Người bán:** trang không báo điểm bán. Điểm rất thấp chưa từng được kiểm chứng thành tín hiệu bán: sau 6 tháng nó sai gần như mọi lần trong những năm giá tăng. Chênh lệch SJC cao là chi phí của người mua, và chưa đủ dữ liệu để khuyên bán lúc đó. Điều duy nhất có bằng chứng: nếu phải bán trong khoảng 1 tháng thì đừng bán ngay, bán gần cuối hạn hoặc lúc giá bứt mạnh ([docs/sell-zone.md](docs/sell-zone.md)).
 
 Các yếu tố tin tức/địa chính trị (GPR) và VIX đã được test và bị loại vì không cải thiện (hoặc làm giảm) độ chính xác; lợi suất Mỹ 10 năm được giữ vì cải thiện rõ. Phương pháp, bảng số liệu, khoảng tin cậy và các giới hạn cần biết: [docs/presets.md](docs/presets.md).
 

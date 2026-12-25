@@ -32,7 +32,7 @@ describe("so với lần xem trước", () => {
   it("nói rõ lời khuyên đổi từ gì sang gì", () => {
     const a = visit(null, s("2026-12-17"));
     expect(visit(a.raw, s("2026-12-24", { verdict: "GOM", mult: 1.5 })).text).toBe(
-      "So với số liệu ngày 17/12 bạn đã xem: giá SJC không đổi, canh đợt mua đổi từ QUAN SÁT sang GOM, mua đều đổi từ 1 sang 1,5 lần mức thường."
+      "So với số liệu ngày 17/12 bạn đã xem: giá SJC không đổi, mới có tín hiệu mua, mua đều đổi từ 1 sang 1,5 lần mức thường."
     );
   });
 

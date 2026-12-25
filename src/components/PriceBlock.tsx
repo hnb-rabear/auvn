@@ -1,6 +1,5 @@
 "use client";
 import type { RingBrand, RingQuote } from "@/lib/ring-gold";
-import { ringBrand } from "@/lib/ring-gold";
 import { vnStamp } from "@/lib/freshness";
 
 /** Giá VND/lượng → số triệu, vd "131,5" */
@@ -14,7 +13,6 @@ export default function PriceBlock({
   sjcSell,
   spread,
   brand,
-  onBrandChange,
   quote,
   ringStaleDate,
   worldLabel,
@@ -26,7 +24,6 @@ export default function PriceBlock({
   sjcSell: number | null;
   spread: { pct: number; wide: boolean; medianPct: number } | null;
   brand: RingBrand;
-  onBrandChange: (b: RingBrand) => void;
   quote: RingQuote | null;
   /** ngày của giá nhẫn khi nó không phải giá hôm nay */
   ringStaleDate: string | null;
@@ -49,15 +46,7 @@ export default function PriceBlock({
         </div>
         <div>
           <dt>
-            <label htmlFor="ring-brand">Nhẫn trơn</label>
-            <select
-              id="ring-brand"
-              value={brand}
-              onChange={(e) => onBrandChange(ringBrand(e.target.value))}
-            >
-              <option value="btmc">BTMC</option>
-              <option value="btmh">BTMH</option>
-            </select>
+            Nhẫn trơn {brand.toUpperCase()}
           </dt>
           <dd>{quote ? pair(quote.buy, quote.sell) : "chưa có"}</dd>
         </div>

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import tlJson from "../../public/data/timeline.json";
-import { computeEvidence, fusionEvidence, presetEvidence } from "./evidence";
+import { bearDcaEvidence, computeEvidence, fusionEvidence, presetEvidence } from "./evidence";
 import { PRESETS, type Timeline, type TimelinePoint } from "./types";
 
 const { points } = tlJson as unknown as Timeline;
@@ -77,5 +77,21 @@ describe("công thức trên dữ liệu giả", () => {
       pt("2020-01-03", false, 1, 3),
     ]);
     expect([f.testN, f.testFav, f.testClusters]).toEqual([1, 100, 1]);
+  });
+});
+
+describe("mức mua theo giai đoạn so với mua đều", () => {
+  it("tính cả giá vốn lẫn tài sản, theo kỳ 21 phiên", () => {
+    // đỉnh 100, rồi hai kỳ sụp nhanh: 70 (mua ×1) và 50 (mua ×1,5)
+    const price = (i: number) => (i < 21 ? 100 : i < 42 ? 70 : 50);
+    const e = bearDcaEvidence(Array.from({ length: 63 }, (_, i) => ({ date: `d${i}`, price: price(i) }) as unknown as TimelinePoint));
+    expect(e.grind).toBeNull();
+    // giá vốn: 2,5/(1/70+1,5/50)=56,45 so với 2/(1/70+1/50)=58,33; tài sản cuối: 1,714 so với 1,714
+    expect(e.acute).toEqual({ cycles: 2, costPct: 3.2, assetPct: 0 });
+  });
+
+  it("dữ liệu thật: đủ kỳ để in cạnh số", () => {
+    expect(ev.bearDca.acute!.cycles).toBeGreaterThanOrEqual(15);
+    expect(ev.bearDca.grind!.cycles).toBeGreaterThanOrEqual(40);
   });
 });

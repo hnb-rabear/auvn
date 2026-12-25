@@ -70,7 +70,7 @@ export function sinceLastVisit({ prev, cur }: Visits): string | null {
     const sameVerdict = prev.verdict === cur.verdict;
     const sameMult = prev.mult === cur.mult;
     if (sameVerdict && sameMult) parts.push("lời khuyên vẫn như cũ");
-    if (!sameVerdict) parts.push(`canh đợt mua đổi từ ${prev.verdict} sang ${cur.verdict}`);
+    if (!sameVerdict) parts.push((cur.verdict === "GOM" ? "mới có tín hiệu mua" : "không còn tín hiệu mua") + (cur.mode.startsWith("custom") ? " (trọng số của bạn, chưa kiểm chứng)" : ""));
     if (!sameMult) parts.push(`mua đều đổi từ ${num(prev.mult, 2)} sang ${num(cur.mult, 2)} lần mức thường`);
   }
   return parts.length ? `So với số liệu ngày ${day(prev.date)} bạn đã xem: ${parts.join(", ")}.` : null;

@@ -18,6 +18,9 @@ All notable changes to this project will be documented in this file.
 - Cảnh báo khi Yahoo sửa ≥5 phiên GC=F quá khứ; cảnh báo Fed ghi tuổi cache (`scripts/run.ts`).
 
 ### Fixed
+- Bằng chứng cạnh mức mua theo giai đoạn tính từ timeline mỗi lần build và luôn kèm tài sản: số chép tay cũ ghi nhầm "đợt 2013–2019" trong khi đo trên cả 17 năm, và không cho thấy lúc sụp nhanh tài sản ít hơn mua đều (`src/lib/evidence.ts`, `src/components/BearDcaCard.tsx`).
+- Ngày chưa lấy được tỷ giá, biểu đồ theo ₫ vẫn vẽ giá SJC vì giá đó không cần tỷ giá (`src/lib/price-chart.ts`).
+- README không còn khuyên bán khi chênh lệch SJC cao, trái với kết luận đã đo (`README.md`).
 - Lỗi React #418 trên trang công khai khi xem ở múi giờ Việt Nam: giờ build luôn in theo giờ VN (`src/lib/version.ts`).
 - Khi không lấy được tỷ giá USD/VND, tỷ giá hôm trước không còn bị ghi cứng thành số của hôm nay: dòng để trống, premium tính bằng tỷ giá gần nhất, lần chạy sau trong ngày ghi số thật. Trang và `summary.json` báo tỷ giá cũ theo tuổi thật (`src/lib/premium.ts`, `scripts/run.ts`).
 - Khai báo icon của trang nên trình duyệt không còn tìm `favicon.ico` không tồn tại (`src/app/layout.tsx`).
@@ -47,6 +50,7 @@ All notable changes to this project will be documented in this file.
 - Bước commit dữ liệu của workflow rebase bằng `-X ours`: dòng giá nhẫn máy nhà vừa push không còn bị commit của Actions đè (`.github/workflows/update-and-deploy.yml`).
 
 ### Changed
+- Trang mở đầu bằng một hai câu nói: tháng này mua bao nhiêu, có tín hiệu mua thêm không, kèm giá SJC và nhẫn. Mỗi lý do bên dưới mở ra bằng chứng của chính nó; "Vì sao" tách khỏi "Bối cảnh" vì mức gần đáy và chênh lệch SJC không quyết định mua hay không. Lúc hai lời khuyên khác nhau thì trang nói rõ vì sao (`src/components/Dashboard.tsx`, `src/app/globals.css`).
 - Màn hình từ 1000px chia hai cột: câu trả lời và giá bên trái, biểu đồ cao hơn ghim bên phải, nên chọn ngày là thấy ngay câu trả lời đổi (`src/app/globals.css`, `src/components/Dashboard.tsx`).
 - Chữ trên trang nói bằng lời thường, mỗi điều một lần: hết "preset", "percentile", "radar", "Bear", "backtest"; câu miễn trừ chỉ còn ở chân trang; người cần bán có mục riêng; ô giải thích ⓘ thành mục "Cách đọc" ngay dưới số liệu. Màu đỏ chỉ dành cho giá giảm và lỗi. Bảng điểm tổng hợp gọi theo khoảng điểm thay cho "vùng bán" (`src/components/*`, `src/lib/guidance.ts`, `src/lib/bear-dca.ts`, `src/lib/criteria.ts`).
 - Trang chỉ còn một biểu đồ giá: chọn một ngày thì mọi phần, kể cả Triển vọng, lật sang ngày đó; thanh ghim đáy màn hình đổi từng phiên, nhập ngày, cho biết giá thế giới sau 1, 3, 6 tháng và về hôm nay. Bỏ mục Máy thời gian và biểu đồ riêng của Triển vọng; nút nhảy theo đợt báo mua, dấu vùng điểm thấp và ngưỡng thử nằm ngay dưới biểu đồ; thêm khoảng 5 và 10 năm. Phiên mới nhất dùng đúng số của hôm nay, không còn hai điểm khác nhau cho cùng một ngày (`src/components/PriceChart.tsx`, `src/components/AsOfBar.tsx`, `src/components/BearDownsideCard.tsx`, `src/components/Dashboard.tsx`).

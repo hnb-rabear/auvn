@@ -4,9 +4,10 @@
  * kỳ hạn nên số thật trôi khỏi hằng (preset 3m in 99,1% trong khi đo được 97,2%) và test
  * khóa hằng số làm CI đỏ 178 lần liên tiếp. Không chép số trở lại vào code.
  */
+import { classifyPhase, CYCLE_STEP, qtyForPhase } from "./bear-dca";
 import { HIGH_CONFIDENCE_BIN } from "./fusion";
 import { clusterBootstrapCiWeighted, clusterRanges } from "./indicators";
-import { PRESETS, presetComposite, type Preset, type TimelinePoint } from "./types";
+import { PRESETS, presetComposite, type BearPhase, type Preset, type TimelinePoint } from "./types";
 
 /** Ranh giới hai giai đoạn kiểm chứng: 2009–2018 / 2019–nay. */
 const SPLIT = "2019-01-01";
@@ -38,8 +39,27 @@ export interface FusionEvidence {
   orthogonalTrainPt: number | null;
 }
 
+export interface BearDcaPhaseEvidence {
+  /** số kỳ mua (21 phiên một kỳ) rơi vào giai đoạn này */
+  cycles: number;
+  /** giá vốn rẻ hơn mua đều bao nhiêu %; âm = đắt hơn */
+  costPct: number;
+  /** tổng tài sản (vàng + tiền chưa mua) hơn mua đều bao nhiêu %. Phải đi kèm: mua ít lúc giá cao làm giá vốn đẹp mà ít vàng */
+  assetPct: number;
+}
+
+export interface BearDcaEvidence {
+  from: string;
+  to: string;
+  /** null = chưa có kỳ nào */
+  acute: BearDcaPhaseEvidence | null;
+  grind: BearDcaPhaseEvidence | null;
+  recovery: BearDcaPhaseEvidence | null;
+}
+
 export interface Evidence {
   presets: Record<string, PresetEvidence>;
+  bearDca: BearDcaEvidence;
   fusion: FusionEvidence;
 }
 
@@ -120,9 +140,47 @@ export function fusionEvidence(points: TimelinePoint[]): FusionEvidence {
   };
 }
 
+/** Giá vốn của mức mua theo giai đoạn so với mua đều, cùng cách đo với scripts/bear-phase-taxonomy-study.ts. */
+export function bearDcaEvidence(points: TimelinePoint[]): BearDcaEvidence {
+  const by: Partial<Record<BearPhase, { price: number; q: number }[]>> = {};
+  let ath = 0;
+  let prevDd = 0;
+  points.forEach((p, i) => {
+    ath = Math.max(ath, p.price);
+    if (i % CYCLE_STEP !== 0) return;
+    const dd = (ath - p.price) / ath;
+    const phase = classifyPhase(dd, dd - prevDd);
+    prevDd = dd;
+    (by[phase] ??= []).push({ price: p.price, q: qtyForPhase(phase, dd, p.pricePct2y ?? 0.5) });
+  });
+  const stat = (phase: BearPhase): BearDcaPhaseEvidence | null => {
+    const seg = by[phase];
+    if (!seg) return null;
+    const cost = (q: (c: { q: number }) => number) =>
+      seg.reduce((s, c) => s + q(c), 0) / seg.reduce((s, c) => s + q(c) / c.price, 0);
+    const end = seg[seg.length - 1].price;
+    const asset = (q: (c: { q: number }) => number) => seg.reduce((s, c) => s + (q(c) / c.price) * end + 1 - q(c), 0);
+    const flat = () => 1;
+    const byPhase = (c: { q: number }) => c.q;
+    return {
+      cycles: seg.length,
+      costPct: r1((1 - cost(byPhase) / cost(flat)) * 100)!,
+      assetPct: r1((asset(byPhase) / asset(flat) - 1) * 100)!,
+    };
+  };
+  return {
+    from: points[0]?.date ?? "",
+    to: points.at(-1)?.date ?? "",
+    acute: stat("acute"),
+    grind: stat("grind"),
+    recovery: stat("recovery"),
+  };
+}
+
 export function computeEvidence(points: TimelinePoint[]): Evidence {
   return {
     presets: Object.fromEntries(PRESETS.map((p) => [p.id, presetEvidence(points, p)])),
+    bearDca: bearDcaEvidence(points),
     fusion: fusionEvidence(points),
   };
 }

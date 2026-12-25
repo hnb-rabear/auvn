@@ -37,6 +37,10 @@ Thay thế AccumulationCard. Chi tiết thiết kế: `docs/superpowers/specs/20
 | GRIND | 64 | BOOST | +1.85% | +1.35% (thắng cả 2) |
 | RECOVERY | 11 | ×1.5 | ~0% | +10.23% ⚠️ (leverage) |
 
+Bảng trên là số lúc làm study. Trang không chép nó: `bearDcaEvidence()` (`src/lib/evidence.ts`) tính lại mỗi lần
+build trên TOÀN lịch sử, luôn kèm tài sản. Ngày 2026-12-25: ACUTE giá vốn +4,6% nhưng tài sản −0,8% (23 nhịp);
+GRIND +2,6% / +0,5% (66 nhịp).
+
 ## Đã LOẠI bằng bằng chứng (KHÔNG tái thêm khi chưa chạy lại study)
 
 | Hướng | Kết quả | Hồ sơ |

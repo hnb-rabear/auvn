@@ -50,12 +50,7 @@ export default function PremiumChart({ analysis }: { analysis: Analysis }) {
 
   return (
     <section className="card">
-      <div className="card-head">
-        <h2>SJC đắt hơn thế giới bao nhiêu</h2>
-        <span className="muted small">
-          hôm nay <b>{fmtNum(last.value)}%</b>
-        </span>
-      </div>
+      <h2>Chênh lệch qua thời gian</h2>
       <div className="premium-plot">
         <svg
           className="spark premium-spark"

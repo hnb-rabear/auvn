@@ -46,8 +46,6 @@ export interface GuidanceInput {
 export interface Guidance {
   level: GuidanceLevel;
   tone: "buy" | "neutral" | "sell";
-  /** KHI NÀO — tiêu đề hành động ngắn */
-  when: string;
   /** MUA NHƯ THẾ NÀO — cách thực thi */
   how: string;
 }
@@ -101,7 +99,6 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
     return {
       level: "headwind",
       tone: "neutral",
-      when: "Ngược gió ngắn hạn",
       how:
         "Không cần vội: những đợt như thế này giá 1 tháng tới thường đi ngang hoặc giảm nhẹ. " +
         "Đây không phải tín hiệu bán: ai bán theo nó thì sau 6 tháng gần như lần nào cũng sai trong những năm giá tăng, chỉ đúng khi thị trường yếu.",
@@ -126,7 +123,6 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
     return {
       level: "strong",
       tone: "buy",
-      when: "Các tín hiệu thuận để mua, giá có thể đang gần đáy",
       how:
         "Mua theo kế hoạch, chia nhiều đợt như bình thường, không mua mạnh tay hơn: " +
         "trong quá khứ, những lúc trông gần đáy nhất không đúng nhiều hơn lúc khác." +
@@ -137,7 +133,6 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
     return {
       level: "buy",
       tone: "buy",
-      when: "Các tín hiệu đang thuận để mua",
       how:
         "Mua theo kế hoạch, chia nhiều đợt. Chưa có dấu hiệu gần đáy, nên giá vẫn có thể rẻ hơn sau khi bạn mua." +
         premiumNote,
@@ -146,7 +141,6 @@ export function deriveGuidance(inp: GuidanceInput): Guidance {
   return {
     level: "wait",
     tone: "neutral",
-    when: "Chưa có tín hiệu rõ",
     how:
       "Chưa cần mua thêm ngoài mức mua đều. Tín hiệu mua chỉ xuất hiện vài đợt mỗi năm, nên phần lớn thời gian trang sẽ nói như vậy." +
       premiumNote,

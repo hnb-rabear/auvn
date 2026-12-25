@@ -120,7 +120,6 @@ body {
 }
 
 /* ── Câu trả lời đầu trang ── */
-.answer,
 .price-block {
   background: var(--card);
   border: 1px solid var(--border);
@@ -128,70 +127,16 @@ body {
   margin-bottom: 12px;
   font-size: 0.95rem;
 }
-.answer-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.answer-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 14px;
-  background: none;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.answer-cell + .answer-cell {
-  border-left: 1px solid var(--border);
-}
-.answer-cell:hover .answer-main {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
 .iconbtn:focus-visible,
-.answer-cell:focus-visible,
 .answer-more > summary:focus-visible,
 .price-more > summary:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: -2px;
 }
-.answer-q,
-.answer-sub {
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.answer-main {
-  font-size: clamp(1.2rem, 6vw, 1.5rem);
-  white-space: nowrap;
-  line-height: 1.25;
-}
-.answer-edit {
-  margin-top: 4px;
-  font-size: 0.875rem;
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.answer-cell.buy .answer-main {
-  color: var(--buy);
-}
-.answer.stale .answer-main {
-  color: var(--muted);
-}
-.answer-rows,
 .price-block dl {
   margin: 0;
   padding: 0 14px;
 }
-.answer-rows {
-  border-top: 1px solid var(--border);
-  padding-top: 6px;
-}
-.answer-rows > div,
 .price-block dl > div {
   display: flex;
   justify-content: space-between;
@@ -199,18 +144,10 @@ body {
   gap: 12px;
   padding: 5px 0;
 }
-.answer-rows dt,
 .price-block dt {
   color: var(--muted);
 }
 /* giá trị ngắn không xuống dòng, nhãn nhường chỗ trước */
-.answer-rows dt {
-  flex: 1 0 min(8.4rem, 40%);
-}
-.answer-rows dd {
-  flex: 0 1 auto;
-}
-.answer-rows dd,
 .price-block dd {
   margin: 0;
   text-align: right;
@@ -250,7 +187,7 @@ body {
   align-items: center;
   gap: 8px;
 }
-.price-block select {
+.say-price select {
   background: var(--card2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -754,57 +691,6 @@ button.chip {
 }
 
 /* ── Phần gập (Acc) ── */
-.acc {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-bottom: 8px;
-  overflow: hidden;
-}
-.acc[open] {
-  border-color: var(--gold-edge);
-}
-.acc-sum {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 14px;
-  min-height: 44px;
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-.acc-sum::-webkit-details-marker {
-  display: none;
-}
-.acc-sum:hover {
-  border-color: var(--gold);
-}
-.acc-sum-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.acc-sum-title {
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--text);
-}
-.acc-sum-meta {
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.acc-chev {
-  color: var(--muted);
-  font-size: 0.875rem;
-  flex-shrink: 0;
-  transition: transform 0.15s ease;
-}
-.acc[open] .acc-chev {
-  transform: rotate(90deg);
-}
 .acc-body {
   padding: 0 14px 14px;
   font-size: 0.95rem;
@@ -874,14 +760,6 @@ button.chip {
   padding-top: 16px;
   border-top: 1px solid var(--border);
   border-radius: 0;
-}
-.answer-since {
-  margin: 6px 14px 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
-.answer-sell {
-  border-top: 1px solid var(--border);
 }
 /* ── xem một ngày đã qua: thanh ghim đáy màn hình ── */
 .asof-bar {
@@ -1159,6 +1037,97 @@ main.wrap.asof-mode {
   .pc-wheel-hint { display: inline; }
 }
 .pc-note { margin-top: 0.3rem; }
+
+/* ── Câu trả lời: một hai câu nói, rồi từng lý do mở ra bằng chứng của chính nó ── */
+.say {
+  margin-bottom: 16px;
+}
+.say p {
+  margin: 0 0 12px;
+}
+.say > p {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.say-main {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 5.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.say-main.stale,
+.say-main.stale * {
+  color: var(--muted);
+}
+.say-main .buy {
+  color: var(--buy);
+}
+.say-num {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.say-num:focus-visible,
+.why > summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.say > .say-risk {
+  color: var(--warn-text);
+}
+.say-price {
+  font-variant-numeric: tabular-nums;
+}
+.say-price span {
+  white-space: nowrap;
+}
+.say-price b {
+  color: var(--text);
+}
+.say > h3 {
+  margin: 20px 0 4px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.why {
+  border-top: 1px solid var(--border);
+}
+.why:has(+ h3),
+.why:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.why > summary {
+  padding: 12px 0;
+  cursor: pointer;
+}
+.why[open] > summary {
+  font-weight: 600;
+}
+.why > .acc-body {
+  padding: 4px 0 16px;
+}
+.why .answer-more,
+.why .price-more {
+  padding: 0;
+}
+.why .price-block {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.why .price-block > * {
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
 
 /* ── màn rộng: chọn ngày trên biểu đồ (phải) và thấy ngay câu trả lời đổi (trái) ── */
 @media (min-width: 1000px) {

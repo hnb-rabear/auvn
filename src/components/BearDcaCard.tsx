@@ -2,10 +2,15 @@
 import { useState } from "react";
 import { phaseNote, qtyForPhase } from "@/lib/bear-dca";
 import { DCA_PHASE_LABEL } from "@/lib/as-of";
+import type { BearDcaEvidence } from "@/lib/evidence";
 import { dcaChiThisMonth } from "@/lib/settings";
 import type { BearDcaAnalysis, BearDcaHealth, BearPhase } from "@/lib/types";
 
 const fmtNum = (x: number) => x.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+
+const date = (iso: string) => iso.split("-").reverse().join("/");
+const versus = (what: string, pct: number, more: string, less: string) =>
+  pct === 0 ? `${what} ngang nhau` : `${what} ${pct > 0 ? more : less} ${fmtNum(Math.abs(pct))}%`;
 
 const PHASES: BearPhase[] = ["bull", "acute", "grind", "recovery"];
 const ACTION: Record<string, string> = {
@@ -18,11 +23,13 @@ const ACTION: Record<string, string> = {
 export default function BearDcaCard({
   bearDca: a,
   health,
+  evidence,
   baseChi,
   onEditAmount,
 }: {
   bearDca: BearDcaAnalysis;
   health: BearDcaHealth;
+  evidence: BearDcaEvidence;
   baseChi: number;
   onEditAmount: () => void;
 }) {
@@ -73,10 +80,11 @@ export default function BearDcaCard({
           {health.recentImprPct}%, tài sản {health.recentAssetImprPct}%). Bạn có thể bỏ qua nó và mua đúng mức thường.
         </div>
       )}
-      {phase === "recovery" && (
+      {/* đúng giai đoạn trang chọn thì lời cảnh báo này đã đứng ngay dưới câu đầu trang */}
+      {override === "recovery" && (
         <div className="banner warn">
-          ⚠ Mua nhiều khi giá hồi là cược giá còn lên tiếp. Nếu giá hồi giả rồi rơi tiếp, bạn sẽ lỗ. Mới có 11 kỳ mua để
-          kiểm chứng.
+          ⚠ Mua nhiều khi giá hồi là cược giá còn lên tiếp. Nếu giá hồi giả rồi rơi tiếp, bạn sẽ lỗ. Mới có {evidence.recovery?.cycles ?? 0}{" "}
+          kỳ mua để kiểm chứng.
         </div>
       )}
 
@@ -111,8 +119,17 @@ export default function BearDcaCard({
           Mua vào một ngày cố định đầu tháng, không cần canh ngày.
         </p>
         <p className="muted small">
-          Đo trên đợt giảm 2013–2019 so với mua đều: lúc sụp nhanh giá vốn tốt hơn 3,94%; lúc giảm chậm giá vốn tốt hơn
-          1,85% và tài sản nhiều hơn 1,35%.
+          So với mua đều, {date(evidence.from)} đến {date(evidence.to)}, giá thế giới:{" "}
+          {/* "đang hồi" không in: tài sản hơn chỉ vì bỏ vào gấp rưỡi tiền, xem docs/bear-dca.md */}
+          {(["acute", "grind"] as const)
+            .flatMap((k) => {
+              const e = evidence[k];
+              return e
+                ? `${DCA_PHASE_LABEL[k].toLowerCase()} (${e.cycles} kỳ) ${versus("giá vốn", e.costPct, "rẻ hơn", "đắt hơn")}, ${versus("tài sản", e.assetPct, "nhiều hơn", "ít hơn")}`
+                : [];
+            })
+            .join("; ")}
+          . Chênh lệch nhỏ, có chỗ còn kém hơn, và số kỳ ít: đây là cách chia tiền khi giá giảm, không phải lợi thế chắc chắn.
         </p>
       </details>
     </section>

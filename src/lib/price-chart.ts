@@ -82,10 +82,10 @@ export function unitSeries(
   const sjc = new Map<string, number>();
   const xau = new Map<string, number>();
   for (const row of rows) {
+    if (row.sjcSell !== null) sjc.set(row.date, row.sjcSell / 10); // giá SJC vốn là ₫, không cần tỷ giá
     if (row.usdVnd === null) continue;
     const price = prices.get(row.date);
     if (price !== undefined) xau.set(row.date, (price / TROY_OZ_GRAMS) * row.usdVnd * CHI_GRAMS);
-    if (row.sjcSell !== null) sjc.set(row.date, row.sjcSell / 10);
   }
   return { sjc, xau };
 }
