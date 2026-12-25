@@ -1,14 +1,14 @@
 {
- "generatedAt": "2026-12-25T01:19:07.916Z",
+ "generatedAt": "2026-12-25T02:02:00.115Z",
  "dataDate": "2026-12-24",
  "stale": false,
  "staleDays": 0,
  "prices": {
   "sjcBuy": 131500000,
   "sjcSell": 135500000,
-  "ringBuy": 130200000,
-  "ringSell": 134200000,
-  "ringDate": "2026-12-24",
+  "ringBuy": 130400000,
+  "ringSell": 134400000,
+  "ringDate": null,
   "xauUsd": 3646.699951171875,
   "usdVnd": 26150,
   "worldVndPerLuong": 114972521,
@@ -80,12 +80,12 @@
     {
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
-     "score": 0,
-     "explanation": "Không có dữ liệu.",
-     "available": false
+     "score": 1,
+     "explanation": "Nhẫn rẻ hơn miếng 0,8% — rẻ bất thường so với lịch sử, kênh nhẫn đang hấp dẫn hơn.",
+     "available": true
     }
    ],
-   "score": -1.5,
+   "score": -0.6666666666666666,
    "available": true,
    "provisional": false
   },
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": -3.8,
+ "composite": 6.7,
  "zone": "neutral",
  "vnHistoryDays": 684,
  "warnings": [],
@@ -2935,8 +2935,8 @@
   "world": "2026-12-24T14:30:00.000Z",
   "dxy": "2026-12-24T14:30:00.000Z",
   "yield10y": "2026-12-24T15:30:00.000Z",
-  "vnGold": "2026-12-25T01:19:07.916Z",
-  "usdVnd": "2026-12-25T01:19:07.916Z",
+  "vnGold": "2026-12-25T02:02:00.115Z",
+  "usdVnd": "2026-12-25T02:02:00.115Z",
   "fed": null
  },
  "inputDates": {
@@ -2961,7 +2961,7 @@
    "source": "cafef"
   },
   "ring": {
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "source": "history"
   },
   "usdVnd": {
