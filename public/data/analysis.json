@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T23:32:28.150Z",
+ "generatedAt": "2026-12-25T01:19:07.916Z",
  "dataDate": "2026-12-24",
  "stale": false,
  "staleDays": 0,
@@ -18,7 +18,7 @@
  "criteria": [
   {
    "key": "technical",
-   "label": "Kỹ thuật giá thế giới (XAU/USD)",
+   "label": "Kỹ thuật giá thế giới",
    "signals": [
     {
      "id": "rsi-d",
@@ -67,14 +67,14 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,9%, ở percentile 95 so với lịch sử tự thu thập (684 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,9%, cao hơn 95% số ngày đã ghi (684 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
      "id": "spread",
      "label": "Độ rộng chênh mua–bán SJC",
      "score": -1,
-     "explanation": "Chênh mua–bán SJC = 3% giá bán: spread giãn rộng — thị trường biến động/khan hàng, giao dịch bất lợi.",
+     "explanation": "Chênh mua–bán SJC = 3% giá bán: chênh rộng — thị trường biến động/khan hàng, mua bán bất lợi.",
      "available": true
     },
     {
@@ -131,14 +131,14 @@
    "signals": [
     {
      "id": "pct1y",
-     "label": "Percentile giá so với 1 năm",
+     "label": "Giá so với 1 năm qua",
      "score": 2,
      "explanation": "Giá hiện tại cao hơn 4% số phiên trong 1 năm qua: vùng giá thấp lịch sử — thuận mua.",
      "available": true
     },
     {
      "id": "pct3y",
-     "label": "Percentile giá so với 3 năm",
+     "label": "Giá so với 3 năm qua",
      "score": 0,
      "explanation": "Giá hiện tại cao hơn 58% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
      "available": true
@@ -152,9 +152,9 @@
     },
     {
      "id": "vol",
-     "label": "Chế độ biến động 30 ngày",
+     "label": "Biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (annualized) = 30,3%, percentile 95 so với lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (quy ra năm) là 30,3%, mạnh hơn 95% số lần trong lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -163,13 +163,13 @@
   },
   {
    "key": "momentum",
-   "label": "Động lượng XAU 12 tháng",
+   "label": "Đà giá thế giới 12 tháng",
    "signals": [
     {
      "id": "mom12m",
-     "label": "Động lượng XAU 12 tháng",
+     "label": "Đà giá thế giới 12 tháng",
      "score": -1,
-     "explanation": "XAU/USD thay đổi -19,1% so với 12 tháng trước: đà giảm — xu hướng bear 12 tháng.",
+     "explanation": "Giá thế giới thay đổi -19,1% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
      "available": true
     }
    ],
@@ -2935,8 +2935,8 @@
   "world": "2026-12-24T14:30:00.000Z",
   "dxy": "2026-12-24T14:30:00.000Z",
   "yield10y": "2026-12-24T15:30:00.000Z",
-  "vnGold": "2026-12-24T23:32:28.150Z",
-  "usdVnd": "2026-12-24T23:32:28.150Z",
+  "vnGold": "2026-12-25T01:19:07.916Z",
+  "usdVnd": "2026-12-25T01:19:07.916Z",
   "fed": null
  },
  "inputDates": {
