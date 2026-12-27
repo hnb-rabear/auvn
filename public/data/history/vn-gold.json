@@ -7351,8 +7351,8 @@
   "ringBuy": 130400000,
   "ringSell": 134400000,
   "usdVnd": 26150,
-  "xauUsd": 3646.699951171875,
-  "premiumPct": 17.85
+  "xauUsd": 3651.5,
+  "premiumPct": 17.7
  },
  {
   "date": "2026-12-26",
@@ -7361,8 +7361,8 @@
   "ringBuy": 130400000,
   "ringSell": 134400000,
   "usdVnd": 26100,
-  "xauUsd": 3646.699951171875,
-  "premiumPct": 18.08
+  "xauUsd": 3651.5,
+  "premiumPct": 17.92
  },
  {
   "date": "2026-12-27",
@@ -7371,7 +7371,7 @@
   "ringBuy": 130400000,
   "ringSell": 134400000,
   "usdVnd": 26100,
-  "xauUsd": 3646.699951171875,
-  "premiumPct": 18.08
+  "xauUsd": 3651.5,
+  "premiumPct": 17.92
  }
 ]
