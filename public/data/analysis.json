@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-12-28T02:56:11.866Z",
+ "generatedAt": "2026-12-28T06:31:45.768Z",
  "dataDate": "2026-12-28",
  "stale": false,
  "staleDays": 0,
  "prices": {
   "sjcBuy": 130400000,
   "sjcSell": 134400000,
-  "ringBuy": 130400000,
-  "ringSell": 134400000,
+  "ringBuy": 130100000,
+  "ringSell": 134100000,
   "ringDate": null,
-  "xauUsd": 3617,
+  "xauUsd": 3619.300048828125,
   "usdVnd": 26100,
   "worldVndPerLuong": 114752688,
   "premiumPct": 17.12,
@@ -24,21 +24,21 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 40,9: trung tính.",
+     "explanation": "RSI ngày = 41,1: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 32,9: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 33: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 15,4%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 15,3%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 106,2 (trên MA50, +2,5% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 106,3 (trên MA50, +2,6% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Đà giá thế giới 12 tháng",
      "score": -1,
-     "explanation": "Giá thế giới thay đổi -19,7% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
+     "explanation": "Giá thế giới thay đổi -19,6% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
      "available": true
     }
    ],
@@ -2944,11 +2944,11 @@
   "p80": 15.23
  },
  "sourceTimes": {
-  "world": "2026-12-28T02:45:11.000Z",
-  "dxy": "2026-12-28T02:45:09.000Z",
+  "world": "2026-12-28T05:00:00.000Z",
+  "dxy": "2026-12-28T05:00:00.000Z",
   "yield10y": "2026-12-24T15:30:00.000Z",
-  "vnGold": "2026-12-28T02:56:11.866Z",
-  "usdVnd": "2026-12-28T02:56:11.866Z",
+  "vnGold": "2026-12-28T06:31:45.768Z",
+  "usdVnd": "2026-12-28T06:31:45.768Z",
   "fed": null
  },
  "inputDates": {
@@ -2983,7 +2983,7 @@
  },
  "runDate": "2026-12-28",
  "macroLevels": {
-  "dxy": 106.24199676513672,
+  "dxy": 106.31600189208984,
   "us10y": 5.0279998779296875,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
