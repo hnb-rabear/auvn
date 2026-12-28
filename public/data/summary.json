@@ -1,26 +1,26 @@
 {
  "schemaVersion": "1.8",
- "generatedAt": "2026-12-28T11:53:20.346Z",
+ "generatedAt": "2026-12-28T22:45:12.357Z",
  "dataDate": "2026-12-28",
  "stale": false,
  "staleDays": 0,
  "market": {
-  "xauUsd": 3611.699951171875,
+  "xauUsd": 3607,
   "sjcBuy": 130400000,
   "sjcSell": 134400000,
   "ringBuy": 130100000,
   "ringSell": 134100000,
-  "ringDate": null,
-  "usdVnd": 26100,
-  "worldVndPerLuong": 114752688,
-  "vnPremiumPct": 17.12,
-  "vnPremiumVnd": 19647312,
+  "ringDate": "2026-12-28",
+  "usdVnd": 26160,
+  "worldVndPerLuong": 113764356,
+  "vnPremiumPct": 18.14,
+  "vnPremiumVnd": 20635644,
   "changes": {
    "prevDate": "2026-12-27",
-   "xauUsd": -35,
+   "xauUsd": -39.7,
    "sjcSell": -1100000,
    "ringSell": -300000,
-   "vnPremiumPct": -0.96
+   "vnPremiumPct": 0.06
   }
  },
  "changed": {
@@ -32,7 +32,7 @@
  },
  "bottomHunter": {
   "cycle": {
-   "bin": 0,
+   "bin": 1,
    "tier": "low",
    "tierEvidence": {
     "train": {
@@ -48,16 +48,16 @@
      "clusters": 16
     }
    },
-   "prob": 49.1,
+   "prob": 43.1,
    "ci": [
-    22.4,
-    70.5
+    24.1,
+    59.9
    ],
-   "probUnweighted": 35.7,
-   "n": 255
+   "probUnweighted": 32.5,
+   "n": 363
   },
   "swing": {
-   "bin": 0,
+   "bin": 1,
    "tier": "low",
    "tierEvidence": {
     "train": {
@@ -73,13 +73,13 @@
      "clusters": 53
     }
    },
-   "prob": 30.5,
+   "prob": 42.6,
    "ci": [
-    18.7,
-    43.2
+    31.3,
+    54.9
    ],
-   "probUnweighted": 33.5,
-   "n": 263
+   "probUnweighted": 42.4,
+   "n": 370
   },
   "isBottomStart": false,
   "lastBottomStartDate": "2026-08-17",
@@ -125,31 +125,31 @@
    "summary": "Chưa có preset nào vào vùng mua. Giữ quan sát hoặc tích sản định kỳ theo Bear DCA."
   },
   "radarContext": {
-   "composite": 2.5,
+   "composite": -3.8,
    "zone": "neutral",
    "isHeadwind": false,
    "note": "Radar composite chỉ dùng làm ngữ cảnh tham khảo / nhận diện gió ngược (<= -40), không dùng làm tín hiệu mua."
   },
   "premiumGate": {
    "expensiveVsWorld": true,
-   "premiumPct": 17.12,
-   "premiumP80": 15.23,
+   "premiumPct": 18.14,
+   "premiumP80": 15.28,
    "note": "Chênh VN ≥ p80 lịch sử tự thu thập = đang mua đắt hơn giá thế giới quy đổi. Đây là CHI PHÍ, không phải tín hiệu đợi: đo ở kỳ hạn quyết định thật (H=5 phiên, 40 cụm độc lập) cho thấy đợi khi chênh cao KHÔNG mua được rẻ hơn (−5,2pt, sai dấu). Đừng dịch thành 'hoãn mua'."
   }
  },
  "accumulation": {
   "effectiveBuyMultiplier": 1,
   "effectiveBuyMultiplierSource": "bear-dca",
-  "pricePercentile2y": 0.3532,
+  "pricePercentile2y": 0.3512,
   "bearDca": {
-   "generatedAt": "2026-12-28T11:52:05.849Z",
+   "generatedAt": "2026-12-28T22:43:38.327Z",
    "dataDate": "2026-12-28",
    "isBear": true,
-   "ddFromAth": 0.3209,
-   "ddChange": -0.0143,
+   "ddFromAth": 0.3218,
+   "ddChange": -0.0134,
    "phase": "grind",
-   "pricePct2y": 0.3532,
-   "dd42Pct": 12.220196864746635,
+   "pricePct2y": 0.3512,
+   "dd42Pct": 12.334427026370154,
    "mult": 1,
    "recoveryRisk": false,
    "note": "Giá giảm chậm kéo dài, thấp hơn đỉnh 32%. Hôm nay giá cao hơn 35% số ngày trong 2 năm qua; càng rẻ thì mua càng nhiều."
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-28T11:53:19.584Z",
+   "generatedAt": "2026-12-28T22:45:11.489Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-28T11:53:18.953Z",
+   "generatedAt": "2026-12-28T22:45:10.782Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-28T11:52:05.848Z",
+   "generatedAt": "2026-12-28T22:43:38.325Z",
    "recentImprPct": -1.9,
    "recentBrakedMonths": 20,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-28T11:52:14.932Z",
+   "generatedAt": "2026-12-28T22:43:49.442Z",
    "recentImprPct": 0,
    "recentAssetImprPct": 0.6,
    "recentBearCycles": 7,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-28T11:53:20.002Z",
+   "generatedAt": "2026-12-28T22:45:11.959Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -275,42 +275,42 @@
  "sourceFreshness": {
   "world": "2026-12-28T05:00:00.000Z",
   "dxy": "2026-12-28T05:00:00.000Z",
-  "yield10y": "2026-12-24T15:30:00.000Z",
-  "vnGold": "2026-12-28T11:50:07.336Z",
-  "usdVnd": "2026-12-28T11:50:07.336Z",
+  "yield10y": "2026-12-28T13:20:00.000Z",
+  "vnGold": "2026-12-28T22:41:09.545Z",
+  "usdVnd": "2026-12-28T22:41:09.545Z",
   "fed": null
  },
  "dataQuality": {
   "xau": {
    "asOfDate": "2026-12-28",
    "source": "yahoo:GC=F",
-   "ageDays": 0,
+   "ageDays": 1,
    "maxAgeDays": 5,
    "status": "ok"
   },
   "dxy": {
    "asOfDate": "2026-12-28",
    "source": "yahoo:DX-Y.NYB",
-   "ageDays": 0,
+   "ageDays": 1,
    "maxAgeDays": 5,
    "status": "ok"
   },
   "yield10y": {
-   "asOfDate": "2026-12-24",
+   "asOfDate": "2026-12-28",
    "source": "yahoo:^TNX",
-   "ageDays": 4,
+   "ageDays": 1,
    "maxAgeDays": 5,
    "status": "ok"
   },
   "fed": {
    "asOfDate": "2026-12-01",
    "source": "cache",
-   "ageDays": 27,
+   "ageDays": 28,
    "maxAgeDays": 45,
    "status": "ok"
   },
   "sjc": {
-   "asOfDate": "2026-12-28",
+   "asOfDate": "2026-12-29",
    "source": "cafef",
    "ageDays": 0,
    "maxAgeDays": 4,
@@ -319,12 +319,12 @@
   "ring": {
    "asOfDate": "2026-12-28",
    "source": "history",
-   "ageDays": 0,
+   "ageDays": 1,
    "maxAgeDays": 2,
    "status": "ok"
   },
   "usdVnd": {
-   "asOfDate": "2026-12-28",
+   "asOfDate": "2026-12-29",
    "source": "vietcombank",
    "ageDays": 0,
    "maxAgeDays": 4,
@@ -333,8 +333,8 @@
  },
  "macro": {
   "levels": {
-   "dxy": 106.39600372314453,
-   "us10y": 5.0279998779296875,
+   "dxy": 106.41300201416016,
+   "us10y": 5.0360002517700195,
    "fedFunds": 3.88,
    "fedAsOf": "2026-12-01"
   },
@@ -357,14 +357,14 @@
     "id": "yield10y",
     "label": "Lợi suất Mỹ 10 năm",
     "score": 1,
-    "explanation": "Lợi suất danh nghĩa 10 năm = 5,03%, thay đổi 3 tháng -0,16 điểm: lợi suất đang giảm — thuận lợi cho vàng.",
+    "explanation": "Lợi suất danh nghĩa 10 năm = 5,04%, thay đổi 3 tháng -0,2 điểm: lợi suất đang giảm — thuận lợi cho vàng.",
     "available": true
    },
    {
     "id": "usdvnd",
     "label": "Tỷ giá USD/VND",
     "score": 0,
-    "explanation": "USD/VND 26.100, nhịp +0,3%/tháng: tỷ giá ổn định — trung tính.",
+    "explanation": "USD/VND 26.160, nhịp +0,5%/tháng: tỷ giá ổn định — trung tính.",
     "available": true
    }
   ]
