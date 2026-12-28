@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T22:30:03.651Z",
+ "generatedAt": "2026-12-28T02:04:44.684Z",
  "items": [
   {
    "presetId": "1m",
@@ -17,9 +17,9 @@
   },
   {
    "presetId": "3m",
-   "minExcessNowPt": 30.9,
+   "minExcessNowPt": 31,
    "recentFavPct": 90,
-   "recentBaselinePct": 69.4,
+   "recentBaselinePct": 69.7,
    "recentN": 20,
    "testFavCi95": [
     88.6,
@@ -33,7 +33,7 @@
    "presetId": "6m",
    "minExcessNowPt": 9.8,
    "recentFavPct": 99,
-   "recentBaselinePct": 73.4,
+   "recentBaselinePct": 73.1,
    "recentN": 101,
    "testFavCi95": [
     93.7,
