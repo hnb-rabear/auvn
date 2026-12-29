@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T04:44:29.165Z",
+ "generatedAt": "2026-12-29T06:33:57.846Z",
  "dataDate": "2026-12-29",
  "cycle": {
   "prob": 43.1,
@@ -16,28 +16,28 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,9%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,7%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 1,
-    "explanation": "Giá thế giới thay đổi -13,3% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "Giá thế giới thay đổi -13,1% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 41,9: trung tính.",
+    "explanation": "RSI ngày = 42,6: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +0,71: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +1,22: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -51,7 +51,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "Giá thế giới -20,4% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "Giá thế giới -20,3% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -85,28 +85,28 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,9%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,7%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 1,
-    "explanation": "Giá thế giới thay đổi -13,3% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "Giá thế giới thay đổi -13,1% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 41,9: trung tính.",
+    "explanation": "RSI ngày = 42,6: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": 2,
-    "explanation": "MACD histogram +0,71: động lượng đang đảo lên.",
+    "explanation": "MACD histogram +1,22: động lượng đang đảo lên.",
     "available": true
    },
    {
@@ -120,7 +120,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "Giá thế giới -20,4% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "Giá thế giới -20,3% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
