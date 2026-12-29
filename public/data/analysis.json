@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T02:01:54.245Z",
+ "generatedAt": "2026-12-29T04:42:45.740Z",
  "dataDate": "2026-12-29",
  "stale": false,
  "staleDays": 0,
@@ -9,11 +9,11 @@
   "ringBuy": 130100000,
   "ringSell": 134100000,
   "ringDate": null,
-  "xauUsd": 3618.89990234375,
+  "xauUsd": 3622.60009765625,
   "usdVnd": 26160,
-  "worldVndPerLuong": 115016488,
-  "premiumPct": 16.85,
-  "premiumVnd": 19383512
+  "worldVndPerLuong": 113641353,
+  "premiumPct": 18.27,
+  "premiumVnd": 20758647
  },
  "criteria": [
   {
@@ -24,21 +24,21 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 41: trung tính.",
+     "explanation": "RSI ngày = 41,9: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 33: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 37,1: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 15,3%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 15,1%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 16,9%, cao hơn 91% số ngày đã ghi (688 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 18,3%, cao hơn 96% số ngày đã ghi (688 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 106,4 (trên MA50, +2,6% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 106,4 (trên MA50, +2,3% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (quy ra năm) là 29,3%, mạnh hơn 94% số lần trong lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (quy ra năm) là 29,5%, mạnh hơn 95% số lần trong lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Đà giá thế giới 12 tháng",
      "score": -1,
-     "explanation": "Giá thế giới thay đổi -19,6% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
+     "explanation": "Giá thế giới thay đổi -20,4% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
      "available": true
     }
    ],
@@ -2939,7 +2939,7 @@
   },
   {
    "date": "2026-12-29",
-   "value": 16.85
+   "value": 18.27
   }
  ],
  "premiumPercentiles": {
@@ -2948,11 +2948,11 @@
   "p80": 15.28
  },
  "sourceTimes": {
-  "world": "2026-12-29T01:50:51.000Z",
-  "dxy": "2026-12-29T01:50:51.000Z",
+  "world": "2026-12-29T04:31:40.000Z",
+  "dxy": "2026-12-29T04:31:43.000Z",
   "yield10y": "2026-12-28T13:20:00.000Z",
-  "vnGold": "2026-12-29T02:01:54.245Z",
-  "usdVnd": "2026-12-29T02:01:54.245Z",
+  "vnGold": "2026-12-29T04:42:45.740Z",
+  "usdVnd": "2026-12-29T04:42:45.740Z",
   "fed": null
  },
  "inputDates": {
@@ -2987,7 +2987,7 @@
  },
  "runDate": "2026-12-29",
  "macroLevels": {
-  "dxy": 106.36599731445312,
+  "dxy": 106.44300079345703,
   "us10y": 5.0360002517700195,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
