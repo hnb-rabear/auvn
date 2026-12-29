@@ -1,49 +1,49 @@
 {
- "generatedAt": "2026-12-29T06:33:57.846Z",
+ "generatedAt": "2026-12-29T13:42:46.900Z",
  "dataDate": "2026-12-29",
  "cycle": {
-  "prob": 43.1,
+  "prob": 49.1,
   "ci": [
-   24.1,
-   59.9
+   22.4,
+   70.5
   ],
-  "probUnweighted": 32.5,
-  "ess": 136,
-  "bin": 1,
-  "n": 363,
+  "probUnweighted": 35.7,
+  "ess": 107,
+  "bin": 0,
+  "n": 255,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,7%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 32,2%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 1,
-    "explanation": "Giá thế giới thay đổi -13,1% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "Giá thế giới thay đổi -13,8% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 42,6: trung tính.",
+    "explanation": "RSI ngày = 40,2: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
-    "score": 2,
-    "explanation": "MACD histogram +1,22: động lượng đang đảo lên.",
+    "score": 0,
+    "explanation": "MACD histogram -0,44: chưa có dấu đảo chiều.",
     "available": true
    },
    {
     "id": "macro",
     "label": "Vĩ mô đảo chiều",
-    "score": -1,
+    "score": -2,
     "explanation": "USD trên MA50, lợi suất -0,2đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
     "available": true
    },
@@ -51,7 +51,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "Giá thế giới -20,3% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "Giá thế giới -20,8% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -71,48 +71,48 @@
   ]
  },
  "swing": {
-  "prob": 42.6,
+  "prob": 30.5,
   "ci": [
-   31.3,
-   54.9
+   18.7,
+   43.2
   ],
-  "probUnweighted": 42.4,
-  "ess": 132,
-  "bin": 1,
-  "n": 370,
+  "probUnweighted": 33.5,
+  "ess": 97,
+  "bin": 0,
+  "n": 263,
   "drivers": [
    {
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 31,7%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 32,2%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 1,
-    "explanation": "Giá thế giới thay đổi -13,1% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "Giá thế giới thay đổi -13,8% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 0,
-    "explanation": "RSI ngày = 42,6: trung tính.",
+    "explanation": "RSI ngày = 40,2: trung tính.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
-    "score": 2,
-    "explanation": "MACD histogram +1,22: động lượng đang đảo lên.",
+    "score": 0,
+    "explanation": "MACD histogram -0,44: chưa có dấu đảo chiều.",
     "available": true
    },
    {
     "id": "macro",
     "label": "Vĩ mô đảo chiều",
-    "score": -1,
+    "score": -2,
     "explanation": "USD trên MA50, lợi suất -0,2đ/3 tháng, Fed +0,25đ: vĩ mô bất lợi.",
     "available": true
    },
@@ -120,7 +120,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "Giá thế giới -20,3% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "Giá thế giới -20,8% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -22789,8 +22789,8 @@
   },
   {
    "date": "2026-12-29",
-   "cycleBin": 1,
-   "swingBin": 1
+   "cycleBin": 0,
+   "swingBin": 0
   }
  ],
  "bottomHistory": [
@@ -55469,24 +55469,24 @@
   {
    "date": "2026-12-29",
    "cycle": {
-    "bin": 1,
-    "prob": 43.1,
+    "bin": 0,
+    "prob": 49.1,
     "ci": [
-     24.1,
-     59.9
+     22.4,
+     70.5
     ],
-    "probUnweighted": 32.5,
-    "n": 363
+    "probUnweighted": 35.7,
+    "n": 255
    },
    "swing": {
-    "bin": 1,
-    "prob": 42.6,
+    "bin": 0,
+    "prob": 30.5,
     "ci": [
-     31.3,
-     54.9
+     18.7,
+     43.2
     ],
-    "probUnweighted": 42.4,
-    "n": 370
+    "probUnweighted": 33.5,
+    "n": 263
    }
   }
  ],
