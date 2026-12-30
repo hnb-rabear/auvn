@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T02:02:02.612Z",
+ "generatedAt": "2026-12-30T06:32:04.698Z",
  "fromDate": "2009-09-25",
  "toDate": "2026-12-30",
  "observations": 1448,
@@ -54,21 +54,21 @@
   {
    "zone": "neutral",
    "horizonDays": 21,
-   "count": 1267,
+   "count": 1268,
    "pctFavorable": null,
    "medianReturnPct": 0.6
   },
   {
    "zone": "neutral",
    "horizonDays": 63,
-   "count": 1253,
+   "count": 1254,
    "pctFavorable": null,
    "medianReturnPct": 2.1
   },
   {
    "zone": "neutral",
    "horizonDays": 126,
-   "count": 1232,
+   "count": 1233,
    "pctFavorable": null,
    "medianReturnPct": 3.8
   },
