@@ -1,26 +1,26 @@
 {
  "schemaVersion": "1.8",
- "generatedAt": "2026-12-30T17:49:37.160Z",
+ "generatedAt": "2026-12-30T23:48:08.028Z",
  "dataDate": "2026-12-30",
  "stale": false,
  "staleDays": 0,
  "market": {
-  "xauUsd": 3529.5,
+  "xauUsd": 3534.5,
   "sjcBuy": 129199999.99999999,
   "sjcSell": 133199999.99999999,
   "ringBuy": 129500000,
   "ringSell": 133500000,
   "ringDate": "2026-12-30",
   "usdVnd": 26140,
-  "worldVndPerLuong": 111234908,
-  "vnPremiumPct": 19.75,
-  "vnPremiumVnd": 21965092,
+  "worldVndPerLuong": 111392487,
+  "vnPremiumPct": 19.58,
+  "vnPremiumVnd": 21807513,
   "changes": {
    "prevDate": "2026-12-29",
-   "xauUsd": -73.6,
+   "xauUsd": -68.6,
    "sjcSell": -1200000.000000015,
    "ringSell": -700000,
-   "vnPremiumPct": 1.48
+   "vnPremiumPct": 1.31
   }
  },
  "changed": {
@@ -132,7 +132,7 @@
   },
   "premiumGate": {
    "expensiveVsWorld": true,
-   "premiumPct": 19.75,
+   "premiumPct": 19.58,
    "premiumP80": 15.28,
    "note": "Chênh VN ≥ p80 lịch sử tự thu thập = đang mua đắt hơn giá thế giới quy đổi. Đây là CHI PHÍ, không phải tín hiệu đợi: đo ở kỳ hạn quyết định thật (H=5 phiên, 40 cụm độc lập) cho thấy đợi khi chênh cao KHÔNG mua được rẻ hơn (−5,2pt, sai dấu). Đừng dịch thành 'hoãn mua'."
   }
@@ -142,14 +142,14 @@
   "effectiveBuyMultiplierSource": "bear-dca",
   "pricePercentile2y": 0.3393,
   "bearDca": {
-   "generatedAt": "2026-12-30T17:48:17.993Z",
+   "generatedAt": "2026-12-30T23:47:08.353Z",
    "dataDate": "2026-12-30",
    "isBear": true,
-   "ddFromAth": 0.3364,
-   "ddChange": 0.0256,
+   "ddFromAth": 0.3354,
+   "ddChange": 0.0247,
    "phase": "grind",
    "pricePct2y": 0.3393,
-   "dd42Pct": 14.218009478672988,
+   "dd42Pct": 14.096488030137323,
    "mult": 1,
    "recoveryRisk": false,
    "note": "Giá giảm chậm kéo dài, thấp hơn đỉnh 34%. Hôm nay giá cao hơn 34% số ngày trong 2 năm qua; càng rẻ thì mua càng nhiều."
@@ -173,7 +173,7 @@
   "insufficientLayers": [],
   "note": "`overall` = degraded khi một lớp sinh kết luận (preset 1m/3m/6m, fusion 3m, Bear DCA) mất phong độ trên dữ liệu mới; = insufficient khi thiếu bằng chứng preset. Lớp ở trạng thái insufficient (chưa đủ chu kỳ để chấm) và lớp ngữ cảnh (Bottom Hunter, phanh 2 năm) không ghim overall — đọc riêng ở hai danh sách lớp.",
   "presets": {
-   "generatedAt": "2026-12-30T17:49:36.251Z",
+   "generatedAt": "2026-12-30T23:48:07.406Z",
    "items": [
     {
      "presetId": "1m",
@@ -220,7 +220,7 @@
    ]
   },
   "bottomHunter": {
-   "generatedAt": "2026-12-30T17:49:35.515Z",
+   "generatedAt": "2026-12-30T23:48:06.837Z",
    "items": [
     {
      "tier": "cycle",
@@ -239,20 +239,20 @@
    ]
   },
   "accumulationBrake": {
-   "generatedAt": "2026-12-30T17:48:17.991Z",
+   "generatedAt": "2026-12-30T23:47:08.351Z",
    "recentImprPct": -1.9,
    "recentBrakedMonths": 20,
    "status": "degraded"
   },
   "bearDca": {
-   "generatedAt": "2026-12-30T17:48:29.025Z",
+   "generatedAt": "2026-12-30T23:47:16.319Z",
    "recentImprPct": 0,
    "recentAssetImprPct": 0.7,
    "recentBearCycles": 7,
    "status": "ok"
   },
   "fusion3m": {
-   "generatedAt": "2026-12-30T17:49:36.755Z",
+   "generatedAt": "2026-12-30T23:48:07.744Z",
    "item": {
     "presetId": "3m",
     "bTrainFav": 93.3,
@@ -276,8 +276,8 @@
   "world": "2026-12-30T05:00:00.000Z",
   "dxy": "2026-12-30T05:00:00.000Z",
   "yield10y": "2026-12-30T13:20:00.000Z",
-  "vnGold": "2026-12-30T17:46:12.104Z",
-  "usdVnd": "2026-12-30T17:46:12.104Z",
+  "vnGold": "2026-12-30T23:45:32.735Z",
+  "usdVnd": "2026-12-30T23:45:32.735Z",
   "fed": null
  },
  "dataQuality": {
@@ -333,8 +333,8 @@
  },
  "macro": {
   "levels": {
-   "dxy": 106.9739990234375,
-   "us10y": 5.059999942779541,
+   "dxy": 106.98100280761719,
+   "us10y": 5.056000232696533,
    "fedFunds": 3.88,
    "fedAsOf": "2026-12-01"
   },
@@ -357,7 +357,7 @@
     "id": "yield10y",
     "label": "Lợi suất Mỹ 10 năm",
     "score": 1,
-    "explanation": "Lợi suất danh nghĩa 10 năm = 5,06%, thay đổi 3 tháng -0,23 điểm: lợi suất đang giảm — thuận lợi cho vàng.",
+    "explanation": "Lợi suất danh nghĩa 10 năm = 5,06%, thay đổi 3 tháng -0,24 điểm: lợi suất đang giảm — thuận lợi cho vàng.",
     "available": true
    },
    {
