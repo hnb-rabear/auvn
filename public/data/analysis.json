@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T06:45:55.093Z",
+ "generatedAt": "2026-12-31T15:26:30.417Z",
  "dataDate": "2026-12-31",
  "stale": false,
  "staleDays": 0,
@@ -9,7 +9,7 @@
   "ringBuy": 129600000,
   "ringSell": 133600000,
   "ringDate": null,
-  "xauUsd": 3576.10009765625,
+  "xauUsd": 3603.199951171875,
   "usdVnd": 26140,
   "worldVndPerLuong": 111364126,
   "premiumPct": 19.52,
@@ -24,28 +24,28 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 40,2: trung tính.",
+     "explanation": "RSI ngày = 42,6: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 35: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 35,6: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 15,9%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 15,2%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
      "id": "pos52w",
      "label": "Vị trí trong biên độ 52 tuần",
      "score": 2,
-     "explanation": "Giá ở mức 3% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
+     "explanation": "Giá ở mức 5% biên độ 52 tuần (đáy 3.515 — đỉnh 5.318): sát đáy 52 tuần — vùng mua thống kê tốt.",
      "available": true
     },
     {
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 107 (trên MA50, +2,2% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 107,2 (trên MA50, +2,3% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -110,8 +110,8 @@
     {
      "id": "yield10y",
      "label": "Lợi suất Mỹ 10 năm",
-     "score": 1,
-     "explanation": "Lợi suất danh nghĩa 10 năm = 5,06%, thay đổi 3 tháng -0,24 điểm: lợi suất đang giảm — thuận lợi cho vàng.",
+     "score": 0,
+     "explanation": "Lợi suất danh nghĩa 10 năm = 5,17%, thay đổi 3 tháng -0,07 điểm: lợi suất đi ngang.",
      "available": true
     },
     {
@@ -122,7 +122,7 @@
      "available": true
     }
    ],
-   "score": -0.75,
+   "score": -1,
    "available": true
   },
   {
@@ -140,7 +140,7 @@
      "id": "pct3y",
      "label": "Giá so với 3 năm qua",
      "score": 0,
-     "explanation": "Giá hiện tại cao hơn 56% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
+     "explanation": "Giá hiện tại cao hơn 57% số phiên trong 3 năm qua: vùng giữa, không có lợi thế thống kê.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (quy ra năm) là 29,8%, mạnh hơn 95% số lần trong lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (quy ra năm) là 30,2%, mạnh hơn 95% số lần trong lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Đà giá thế giới 12 tháng",
      "score": -1,
-     "explanation": "Giá thế giới thay đổi -18,5% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
+     "explanation": "Giá thế giới thay đổi -17,9% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
      "available": true
     }
    ],
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": 2.5,
+ "composite": 0,
  "zone": "neutral",
  "vnHistoryDays": 690,
  "warnings": [],
@@ -2958,9 +2958,9 @@
  "sourceTimes": {
   "world": "2026-12-31T05:00:00.000Z",
   "dxy": "2026-12-31T05:00:00.000Z",
-  "yield10y": "2026-12-30T13:20:00.000Z",
-  "vnGold": "2026-12-31T06:45:55.093Z",
-  "usdVnd": "2026-12-31T06:45:55.093Z",
+  "yield10y": "2026-12-31T13:20:00.000Z",
+  "vnGold": "2026-12-31T15:26:30.417Z",
+  "usdVnd": "2026-12-31T15:26:30.417Z",
   "fed": null
  },
  "inputDates": {
@@ -2973,7 +2973,7 @@
    "source": "yahoo:DX-Y.NYB"
   },
   "yield10y": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "yahoo:^TNX"
   },
   "fed": {
@@ -2995,8 +2995,8 @@
  },
  "runDate": "2026-12-31",
  "macroLevels": {
-  "dxy": 107.03099822998047,
-  "us10y": 5.056000232696533,
+  "dxy": 107.16999816894531,
+  "us10y": 5.171000003814697,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
  }
