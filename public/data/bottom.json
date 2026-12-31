@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-30T23:47:08.341Z",
- "dataDate": "2026-12-30",
+ "generatedAt": "2026-12-31T02:04:19.977Z",
+ "dataDate": "2026-12-31",
  "cycle": {
   "prob": 49.7,
   "ci": [
@@ -16,28 +16,28 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 33,5%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 33,8%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "Giá thế giới thay đổi -15,6% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "Giá thế giới thay đổi -15,9% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 1,
-    "explanation": "RSI ngày = 35,9: đà giảm cạn dần.",
+    "explanation": "RSI ngày = 35,2: đà giảm cạn dần.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": -1,
-    "explanation": "MACD histogram -6,06: chưa có dấu đảo chiều.",
+    "explanation": "MACD histogram -6,89: chưa có dấu đảo chiều.",
     "available": true
    },
    {
@@ -51,7 +51,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "Giá thế giới -18,6% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "Giá thế giới -18,9% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -85,28 +85,28 @@
     "id": "dd",
     "label": "Độ sâu dưới đỉnh 1 năm",
     "score": 2,
-    "explanation": "Giá đang thấp hơn đỉnh 1 năm 33,5%: vùng chiết khấu sâu.",
+    "explanation": "Giá đang thấp hơn đỉnh 1 năm 33,8%: vùng chiết khấu sâu.",
     "available": true
    },
    {
     "id": "spd",
     "label": "Tốc độ rơi 3 tháng",
     "score": 2,
-    "explanation": "Giá thế giới thay đổi -15,6% trong 3 tháng: đang rơi, vùng dò đáy.",
+    "explanation": "Giá thế giới thay đổi -15,9% trong 3 tháng: đang rơi, vùng dò đáy.",
     "available": true
    },
    {
     "id": "rsi",
     "label": "Quá bán & phân kỳ RSI",
     "score": 1,
-    "explanation": "RSI ngày = 35,9: đà giảm cạn dần.",
+    "explanation": "RSI ngày = 35,2: đà giảm cạn dần.",
     "available": true
    },
    {
     "id": "macd",
     "label": "MACD đảo chiều",
     "score": -1,
-    "explanation": "MACD histogram -6,06: chưa có dấu đảo chiều.",
+    "explanation": "MACD histogram -6,89: chưa có dấu đảo chiều.",
     "available": true
    },
    {
@@ -120,7 +120,7 @@
     "id": "mom",
     "label": "Động lượng 12 tháng",
     "score": 2,
-    "explanation": "Giá thế giới -18,6% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
+    "explanation": "Giá thế giới -18,9% so với 12 tháng trước: đã giảm dài, gần vùng kiệt.",
     "available": true
    },
    {
@@ -22793,7 +22793,7 @@
    "swingBin": 1
   },
   {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "cycleBin": 2,
    "swingBin": 2
   }
@@ -55472,7 +55472,7 @@
    }
   },
   {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "cycle": {
     "bin": 2,
     "prob": 49.7,
