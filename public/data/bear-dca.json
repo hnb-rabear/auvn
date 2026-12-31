@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-31T02:04:19.993Z",
+ "generatedAt": "2026-12-31T06:33:38.409Z",
  "dataDate": "2026-12-31",
  "isBear": true,
- "ddFromAth": 0.3378459687123947,
- "ddChange": 0.02711341756919383,
+ "ddFromAth": 0.3275985258724428,
+ "ddChange": 0.00970216606498192,
  "phase": "grind",
- "pricePct2y": 0.3392857142857143,
- "dd42Pct": 14.410013367359342,
+ "pricePct2y": 0.34523809523809523,
+ "dd42Pct": 13.085429578320573,
  "mult": 1,
  "recoveryRisk": false,
- "note": "Giá giảm chậm kéo dài, thấp hơn đỉnh 34%. Hôm nay giá cao hơn 34% số ngày trong 2 năm qua; càng rẻ thì mua càng nhiều."
+ "note": "Giá giảm chậm kéo dài, thấp hơn đỉnh 33%. Hôm nay giá cao hơn 35% số ngày trong 2 năm qua; càng rẻ thì mua càng nhiều."
 }
