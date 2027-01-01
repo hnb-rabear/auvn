@@ -7418,10 +7418,10 @@
   "date": "2027-01-01",
   "sjcBuy": 129100000,
   "sjcSell": 133100000,
-  "ringBuy": null,
-  "ringSell": null,
+  "ringBuy": 129900000,
+  "ringSell": 133900000,
   "usdVnd": 26200,
-  "xauUsd": 3584.800048828125,
-  "premiumPct": 17.54
+  "xauUsd": 3588.89990234375,
+  "premiumPct": 17.41
  }
 ]
