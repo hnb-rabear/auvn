@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T11:23:26.439Z",
+ "generatedAt": "2027-01-01T18:57:19.450Z",
  "dataDate": "2026-12-31",
  "stale": false,
  "staleDays": 0,
@@ -8,7 +8,7 @@
   "sjcSell": 133100000,
   "ringBuy": 129900000,
   "ringSell": 133900000,
-  "ringDate": null,
+  "ringDate": "2027-01-01",
   "xauUsd": 3596.699951171875,
   "usdVnd": 26200,
   "worldVndPerLuong": 113612948,
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,2%, cao hơn 92% số ngày đã ghi (691 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,2%, cao hơn 92% số ngày đã ghi (692 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -81,11 +81,11 @@
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
      "score": 0,
-     "explanation": "Nhẫn và miếng ở tương quan bình thường (thường nhẫn đắt hơn miếng 0–2%).",
-     "available": true
+     "explanation": "Không có dữ liệu.",
+     "available": false
     }
    ],
-   "score": -1,
+   "score": -1.5,
    "available": true,
    "provisional": false
   },
@@ -117,12 +117,12 @@
     {
      "id": "usdvnd",
      "label": "Tỷ giá USD/VND",
-     "score": 0,
-     "explanation": "USD/VND 26.200, nhịp -0%/tháng: tỷ giá ổn định — trung tính.",
+     "score": -1,
+     "explanation": "USD/VND 26.200, nhịp -1,1%/tháng: tỷ giá giảm — bớt lực đẩy nội tệ cho giá vàng VN.",
      "available": true
     }
    ],
-   "score": -1,
+   "score": -1.25,
    "available": true
   },
   {
@@ -184,9 +184,9 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": 0,
+ "composite": -8.7,
  "zone": "neutral",
- "vnHistoryDays": 691,
+ "vnHistoryDays": 692,
  "warnings": [],
  "premiumSeries": [
   {
@@ -2952,6 +2952,10 @@
   {
    "date": "2027-01-01",
    "value": 17.15
+  },
+  {
+   "date": "2027-01-02",
+   "value": 17.15
   }
  ],
  "premiumPercentiles": {
@@ -2963,8 +2967,8 @@
   "world": "2026-12-31T05:00:00.000Z",
   "dxy": "2026-12-31T05:00:00.000Z",
   "yield10y": "2026-12-31T13:20:00.000Z",
-  "vnGold": "2027-01-01T11:23:26.439Z",
-  "usdVnd": "2027-01-01T11:23:26.439Z",
+  "vnGold": "2027-01-01T18:57:19.450Z",
+  "usdVnd": "2027-01-01T18:57:19.450Z",
   "fed": null
  },
  "inputDates": {
@@ -2985,7 +2989,7 @@
    "source": "cache"
   },
   "sjc": {
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "source": "cafef"
   },
   "ring": {
@@ -2993,11 +2997,11 @@
    "source": "history"
   },
   "usdVnd": {
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "source": "vietcombank"
   }
  },
- "runDate": "2027-01-01",
+ "runDate": "2027-01-02",
  "macroLevels": {
   "dxy": 107.44000244140625,
   "us10y": 5.199999809265137,
