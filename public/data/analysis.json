@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-31T21:57:01.054Z",
+ "generatedAt": "2027-01-01T02:01:40.292Z",
  "dataDate": "2026-12-31",
  "stale": false,
  "staleDays": 0,
  "prices": {
   "sjcBuy": 129100000,
   "sjcSell": 133100000,
-  "ringBuy": 129600000,
-  "ringSell": 133600000,
-  "ringDate": "2026-12-31",
-  "xauUsd": 3584.800048828125,
+  "ringBuy": 129900000,
+  "ringSell": 133900000,
+  "ringDate": null,
+  "xauUsd": 3588.89990234375,
   "usdVnd": 26200,
-  "worldVndPerLuong": 113237053,
-  "premiumPct": 17.54,
-  "premiumVnd": 19862947
+  "worldVndPerLuong": 113366560,
+  "premiumPct": 17.41,
+  "premiumVnd": 19733440
  },
  "criteria": [
   {
@@ -24,21 +24,21 @@
      "id": "rsi-d",
      "label": "RSI(14) khung ngày",
      "score": 0,
-     "explanation": "RSI ngày = 41: trung tính.",
+     "explanation": "RSI ngày = 41,3: trung tính.",
      "available": true
     },
     {
      "id": "rsi-w",
      "label": "RSI(14) khung tuần",
      "score": 1,
-     "explanation": "RSI tuần = 35,2: yếu — nghiêng về mua.",
+     "explanation": "RSI tuần = 35,3: yếu — nghiêng về mua.",
      "available": true
     },
     {
      "id": "ma200",
      "label": "Giá so với MA200",
      "score": 2,
-     "explanation": "Giá thấp hơn MA200 15,7%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
+     "explanation": "Giá thấp hơn MA200 15,6%: thấp hơn MA200 đáng kể — vùng chiết khấu sâu, thuận mua dài hạn.",
      "available": true
     },
     {
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,5%, cao hơn 93% số ngày đã ghi (691 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,4%, cao hơn 93% số ngày đã ghi (691 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -81,11 +81,11 @@
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
      "score": 0,
-     "explanation": "Không có dữ liệu.",
-     "available": false
+     "explanation": "Nhẫn và miếng ở tương quan bình thường (thường nhẫn đắt hơn miếng 0–2%).",
+     "available": true
     }
    ],
-   "score": -1.5,
+   "score": -1,
    "available": true,
    "provisional": false
   },
@@ -97,7 +97,7 @@
      "id": "dxy",
      "label": "Chỉ số USD (DXY)",
      "score": -2,
-     "explanation": "DXY = 107,5 (trên MA50, +2,6% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
+     "explanation": "DXY = 107,4 (trên MA50, +2,6% trong 1 tháng): USD mạnh và đang tăng tốc — sức ép giảm lên giá vàng.",
      "available": true
     },
     {
@@ -154,7 +154,7 @@
      "id": "vol",
      "label": "Biến động 30 ngày",
      "score": -1,
-     "explanation": "Biến động 30 ngày (quy ra năm) là 29,9%, mạnh hơn 95% số lần trong lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
+     "explanation": "Biến động 30 ngày (quy ra năm) là 30%, mạnh hơn 95% số lần trong lịch sử: thị trường đang sốt nóng — xác suất quyết định sai cao, nên chờ.",
      "available": true
     }
    ],
@@ -169,7 +169,7 @@
      "id": "mom12m",
      "label": "Đà giá thế giới 12 tháng",
      "score": -1,
-     "explanation": "Giá thế giới thay đổi -18,3% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
+     "explanation": "Giá thế giới thay đổi -18,2% so với 12 tháng trước: đà giảm — xu hướng xuống 12 tháng.",
      "available": true
     }
    ],
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": -6.3,
+ "composite": 0,
  "zone": "neutral",
  "vnHistoryDays": 691,
  "warnings": [],
@@ -2951,7 +2951,7 @@
   },
   {
    "date": "2027-01-01",
-   "value": 17.54
+   "value": 17.41
   }
  ],
  "premiumPercentiles": {
@@ -2963,8 +2963,8 @@
   "world": "2026-12-31T05:00:00.000Z",
   "dxy": "2026-12-31T05:00:00.000Z",
   "yield10y": "2026-12-31T13:20:00.000Z",
-  "vnGold": "2026-12-31T21:57:01.054Z",
-  "usdVnd": "2026-12-31T21:57:01.054Z",
+  "vnGold": "2027-01-01T02:01:40.292Z",
+  "usdVnd": "2027-01-01T02:01:40.292Z",
   "fed": null
  },
  "inputDates": {
@@ -2989,7 +2989,7 @@
    "source": "cafef"
   },
   "ring": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "source": "history"
   },
   "usdVnd": {
@@ -2999,7 +2999,7 @@
  },
  "runDate": "2027-01-01",
  "macroLevels": {
-  "dxy": 107.46700286865234,
+  "dxy": 107.4469985961914,
   "us10y": 5.199999809265137,
   "fedFunds": 3.88,
   "fedAsOf": "2026-12-01"
