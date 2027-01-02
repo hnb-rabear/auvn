@@ -1,19 +1,19 @@
 {
- "generatedAt": "2027-01-02T00:48:33.224Z",
+ "generatedAt": "2027-01-02T02:02:08.795Z",
  "dataDate": "2026-12-31",
  "stale": false,
  "staleDays": 0,
  "prices": {
-  "sjcBuy": 129100000,
-  "sjcSell": 133100000,
+  "sjcBuy": 129500000,
+  "sjcSell": 133500000,
   "ringBuy": 129900000,
   "ringSell": 133900000,
-  "ringDate": "2027-01-01",
+  "ringDate": null,
   "xauUsd": 3596.699951171875,
   "usdVnd": 26200,
   "worldVndPerLuong": 113612948,
-  "premiumPct": 17.15,
-  "premiumVnd": 19487052
+  "premiumPct": 17.5,
+  "premiumVnd": 19887052
  },
  "criteria": [
   {
@@ -67,7 +67,7 @@
      "id": "premium",
      "label": "Chênh SJC so với giá thế giới quy đổi",
      "score": -2,
-     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,2%, cao hơn 92% số ngày đã ghi (692 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
+     "explanation": "Vàng SJC đắt hơn giá thế giới quy đổi 17,5%, cao hơn 93% số ngày đã ghi (692 ngày): chênh cao — chi phí mua vàng VN đang đắt so với thế giới.",
      "available": true
     },
     {
@@ -81,11 +81,11 @@
      "id": "ring",
      "label": "Tương quan nhẫn — miếng",
      "score": 0,
-     "explanation": "Không có dữ liệu.",
-     "available": false
+     "explanation": "Nhẫn và miếng ở tương quan bình thường (thường nhẫn đắt hơn miếng 0–2%).",
+     "available": true
     }
    ],
-   "score": -1.5,
+   "score": -1,
    "available": true,
    "provisional": false
   },
@@ -184,7 +184,7 @@
   "stats": 0.2,
   "momentum": 0
  },
- "composite": -8.7,
+ "composite": -2.5,
  "zone": "neutral",
  "vnHistoryDays": 692,
  "warnings": [],
@@ -2955,7 +2955,7 @@
   },
   {
    "date": "2027-01-02",
-   "value": 17.15
+   "value": 17.5
   }
  ],
  "premiumPercentiles": {
@@ -2967,8 +2967,8 @@
   "world": "2026-12-31T05:00:00.000Z",
   "dxy": "2026-12-31T05:00:00.000Z",
   "yield10y": "2026-12-31T13:20:00.000Z",
-  "vnGold": "2027-01-02T00:48:33.224Z",
-  "usdVnd": "2027-01-02T00:48:33.224Z",
+  "vnGold": "2027-01-02T02:02:08.795Z",
+  "usdVnd": "2027-01-02T02:02:08.795Z",
   "fed": null
  },
  "inputDates": {
@@ -2993,7 +2993,7 @@
    "source": "cafef"
   },
   "ring": {
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "source": "history"
   },
   "usdVnd": {
